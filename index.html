@@ -33,6 +33,104 @@ h2.section-title{text-align:center;color:#f4bd42;margin-bottom:25px}
 .contact{text-align:center;background:#142743;border-radius:12px;padding:30px}
 .contact a{color:#f4bd42}
 footer{text-align:center;padding:25px;background:#050c17;color:#bbb}
+  
+/* AMELIORATION PROFESSIONNELLE DU SITE */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    line-height: 1.7;
+}
+
+header {
+    text-align: center;
+    border-bottom: 3px solid #f4bd42;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+nav a {
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #f4bd42;
+    color: #101f36;
+}
+
+.hero {
+    max-width: 1100px;
+    margin: auto;
+    padding: 65px 20px;
+}
+
+.hero img {
+    display: block;
+    width: 200px;
+    max-width: 75%;
+    height: auto;
+    border: 4px solid #f4bd42;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+    margin: 0 auto 25px;
+}
+
+.btn {
+    border: 2px solid #f4bd42;
+    border-radius: 8px;
+    padding: 12px 22px;
+    margin: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #f4bd42;
+    color: #101f36 !important;
+}
+
+@media screen and (max-width: 600px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    nav {
+        gap: 5px;
+    }
+
+    nav a {
+        padding: 9px;
+        font-size: 14px;
+    }
+
+    .hero {
+        padding: 40px 15px;
+    }
+
+    .hero h2 {
+        font-size: 26px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .btn {
+        display: block;
+        margin: 12px auto;
+        max-width: 240px;
+    }
+}
+
 </style>
 </head>
 <body>
@@ -58,7 +156,11 @@ footer{text-align:center;padding:25px;background:#050c17;color:#bbb}
 >
 
 <h2>BIENVENUE CHEZ INGÉNIEUR BAWES</h2>
-<p>Rocher des Ages Etana Emmanuel, ingénieur informaticien, entrepreneur et créateur digital.</p>
+
+<h3 style="color:#f4bd42;font-size:25px;margin:25px 0 10px;">ROCHER DES AGES ETANA EMMANUEL</h3>
+<p style="color:white;font-size:18px;font-weight:bold;">Fondateur et Directeur général de BAWES</p>
+<p style="color:#ddd;font-size:16px;">Ingénieur informaticien • Entrepreneur • Innovateur</p>
+
 <p>La technologie au service de votre vision et de votre réussite.</p>
 <a class="btn" href="#services">Découvrir mes services</a>
 <a class="btn" href="#contact">Me contacter</a>
