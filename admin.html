@@ -169,14 +169,17 @@ a{color:#075bbb}
   <div class="table-wrap">
     <table>
       <thead>
-        <tr>
-          <th>Nom</th>
-          <th>WhatsApp</th>
-          <th>Formation</th>
-          <th>Monnaie</th>
-          <th>Message</th>
-          <th>Date</th>
-        </tr>
+        
+<tr>
+  <th>Nom</th>
+  <th>WhatsApp</th>
+  <th>Formation</th>
+  <th>Monnaie</th>
+  <th>Message</th>
+  <th>Date</th>
+  <th>Action</th>
+</tr>
+
       </thead>
 
 <div class="stats-container">
@@ -347,6 +350,35 @@ function afficherDemandes(demandes){
       td.textContent = valeur || "";
       tr.appendChild(td);
     });
+
+    
+const tdWhatsApp = document.createElement("td");
+const boutonWhatsApp = document.createElement("a");
+
+let numero = (demande.whatsapp || "").replace(/\D/g, "");
+
+if (numero.startsWith("00")) {
+  numero = numero.slice(2);
+}
+
+boutonWhatsApp.href = "https://wa.me/" + numero;
+boutonWhatsApp.target = "_blank";
+boutonWhatsApp.rel = "noopener noreferrer";
+boutonWhatsApp.textContent = "Contacter sur WhatsApp";
+boutonWhatsApp.style.display = "inline-block";
+boutonWhatsApp.style.padding = "8px 12px";
+boutonWhatsApp.style.background = "#25D366";
+boutonWhatsApp.style.color = "#ffffff";
+boutonWhatsApp.style.borderRadius = "6px";
+boutonWhatsApp.style.textDecoration = "none";
+
+if (numero.length >= 8) {
+  tdWhatsApp.appendChild(boutonWhatsApp);
+} else {
+  tdWhatsApp.textContent = "Numéro invalide";
+}
+
+tr.appendChild(tdWhatsApp);
 
     liste.appendChild(tr);
   });
