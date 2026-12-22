@@ -34,6 +34,17 @@
     footer a{color:#f5bd45}
     .small{font-size:13px;color:#68758a}
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+  const SUPABASE_URL = "https://roxtrumhnfvkjrspeyol.supabase.co";
+
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_n4gkHNv7XbQt4ivMwVDylA_c_xpyjT1";
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+</script>
 </head>
 <body>
 
