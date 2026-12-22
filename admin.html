@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administration | BAWES DIGITAL ACADEMY</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f4f6fb;
+  color:#182238
+}
+header{
+  background:#101a35;
+  color:white;
+  text-align:center;
+  padding:25px 15px
+}
+header h1{color:#f5bd45}
+.container{
+  max-width:1000px;
+  margin:25px auto;
+  padding:15px
+}
+.card{
+  background:white;
+  padding:22px;
+  border-radius:12px;
+  box-shadow:0 4px 15px #17274712;
+  margin-bottom:20px
+}
+label{
+  display:block;
+  margin:12px 0 6px;
+  font-weight:bold
+}
+input{
+  width:100%;
+  padding:12px;
+  border:1px solid #cbd2df;
+  border-radius:7px;
+  font-size:16px
+}
+button{
+  background:#e7a928;
+  color:#172238;
+  padding:12px 17px;
+  border:0;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:15px
+}
+.logout{background:#172747;color:white}
+.hidden{display:none}
+.message{padding:12px;border-radius:8px;margin:12px 0}
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:white
+}
+th,td{
+  border:1px solid #ddd;
+  padding:10px;
+  text-align:left;
+  font-size:14px
+}
+th{background:#172747;color:white}
+.table-wrap{overflow-x:auto}
+a{color:#075bbb}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>BAWES DIGITAL ACADEMY</h1>
+  <p>Administration des inscriptions</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="login">
+  <h2>🔐 Connexion administrateur</h2>
+
+  <label for="email">Adresse e-mail</label>
+  <input id="email" type="email" required
+         placeholder="Votre adresse e-mail">
+
+  <label for="password">Mot de passe</label>
+  <input id="password" type="password" required
+         placeholder="Votre mot de passe">
+
+  <button onclick="connexion()">Se connecter</button>
+
+  <div id="loginMessage"></div>
+</section>
+
+<section class="card hidden" id="dashboard">
+  <h2>📋 Tableau de bord</h2>
+
+  <p id="welcome"></p>
+
+  <button onclick="chargerDemandes()">
+    Actualiser les inscriptions
+  </button>
+
+  <button class="logout" onclick="deconnexion()">
+    Se déconnecter
+  </button>
+
+  <div id="status"></div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>WhatsApp</th>
+          <th>Formation</th>
+          <th>Monnaie</th>
+          <th>Message</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody id="liste"></tbody>
+    </table>
+  </div>
+</section>
+
+</div>
+
+<script>
+const SUPABASE_URL =
+"https://roxtrumhnfvkjrspeyol.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_n4gkHNv7XbQt4ivMwVDylA_c_xpyjT1";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+async function connexion(){
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("loginMessage");
+
+  message.textContent = "Connexion en cours...";
+
+  const {data,error} = await supabaseClient.auth
+    .signInWithPassword({email,password});
+
+  if(error){
+    message.textContent = "Erreur : " + error.message;
+    return;
+  }
+
+  afficherDashboard(data.user);
+}
+
+function afficherDashboard(user){
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+
+  document.getElementById("welcome").textContent =
+    "Connecté : " + user.email;
+
+  chargerDemandes();
+}
+
+async function chargerDemandes(){
+  const status = document.getElementById("status");
+  const liste = document.getElementById("liste");
+
+  status.textContent = "Chargement des inscriptions...";
+  liste.replaceChildren();
+
+  const {data,error} = await supabaseClient
+    .from("registration_requests")
+    .select("id,full_name,whatsapp,desired_course,currency,message,created_at")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    status.textContent =
+      "Erreur de lecture : " + error.message +
+      " Vérifiez la politique RLS de lecture.";
+    return;
+  }
+
+  status.textContent = data.length +
+    " demande(s) d'inscription trouvée(s).";
+
+  data.forEach(demande=>{
+    const tr = document.createElement("tr");
+
+    const valeurs = [
+      demande.full_name,
+      demande.whatsapp,
+      demande.desired_course,
+      demande.currency,
+      demande.message,
+      demande.created_at
+        ? new Date(demande.created_at).toLocaleString("fr-FR")
+        : ""
+    ];
+
+    valeurs.forEach(valeur=>{
+      const td = document.createElement("td");
+      td.textContent = valeur || "";
+      tr.appendChild(td);
+    });
+
+    liste.appendChild(tr);
+  });
+}
+
+async function deconnexion(){
+  await supabaseClient.auth.signOut();
+
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("login").classList.remove("hidden");
+  document.getElementById("password").value = "";
+}
+
+async function verifierSession(){
+  const {data} = await supabaseClient.auth.getSession();
+
+  if(data.session){
+    afficherDashboard(data.session.user);
+  }
+}
+
+verifierSession();
+</script>
+
+</body>
+</html>
