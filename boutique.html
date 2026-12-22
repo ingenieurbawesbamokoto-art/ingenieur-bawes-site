@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BAWES DIGITAL ACADEMY - Formations en informatique, intelligence artificielle, design et création de sites web.">
+  <title>BAWES DIGITAL ACADEMY | Ingénieur BAWES</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#182238}
+    header{background:#101a35;color:white;padding:24px 16px;text-align:center}
+    header h1{margin:8px 0;color:#f5bd45;font-size:29px}
+    header p{margin:8px 0}
+    nav{background:#172747;padding:13px;text-align:center}
+    nav a{color:white;text-decoration:none;margin:0 10px;font-weight:bold}
+    .hero{padding:45px 18px;text-align:center;background:linear-gradient(135deg,#172747,#263f70);color:white}
+    .hero h2{font-size:30px;margin:0 0 12px}
+    .hero p{line-height:1.6;max-width:650px;margin:auto}
+    .container{max-width:1050px;margin:28px auto;padding:0 15px}
+    .section-title{text-align:center;color:#172747}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+    .course{background:white;border-radius:13px;padding:20px;box-shadow:0 4px 15px #17274712}
+    .course .emoji{font-size:35px}
+    .course h3{color:#172747;margin:12px 0}
+    .course p{line-height:1.5;color:#536078}
+    button,.btn{display:inline-block;background:#e7a928;color:#172238;border:0;border-radius:8px;padding:12px 17px;font-weight:bold;text-decoration:none;cursor:pointer}
+    .order{background:white;padding:22px;border-radius:13px;box-shadow:0 4px 15px #17274712;margin-top:28px}
+    label{display:block;font-weight:bold;margin:14px 0 6px}
+    input,select,textarea{width:100%;padding:12px;border:1px solid #cbd2df;border-radius:7px;font-size:16px}
+    textarea{min-height:95px}
+    .payments{background:#e9eef8;padding:17px;border-radius:10px;line-height:1.8;margin-top:18px}
+    footer{margin-top:35px;background:#101a35;color:white;text-align:center;padding:23px;line-height:1.7}
+    footer a{color:#f5bd45}
+    .small{font-size:13px;color:#68758a}
+  </style>
+</head>
+<body>
+
+<header>
+  <div>💻 INGÉNIEUR BAWES</div>
+  <h1>BAWES DIGITAL ACADEMY</h1>
+  <p>Apprendre aujourd'hui, réussir dans le numérique demain.</p>
+</header>
+
+<nav>
+  <a href="index.html">Accueil</a>
+  <a href="#formations">Formations</a>
+  <a href="#inscription">Inscription</a>
+</nav>
+
+<section class="hero">
+  <h2>Bienvenue dans notre académie numérique</h2>
+  <p>Développez vos compétences avec des formations pratiques en informatique, intelligence artificielle, création numérique et technologies modernes.</p>
+  <p style="margin-top:22px"><a class="btn" href="#formations">Découvrir les formations</a></p>
+</section>
+
+<main class="container">
+  <section id="formations">
+    <h2 class="section-title">📚 Nos formations</h2>
+    <div class="grid">
+      <article class="course">
+        <div class="emoji">💻</div>
+        <h3>Informatique de base</h3>
+        <p>Découverte de l'ordinateur, Windows, clavier, souris, fichiers et logiciels.</p>
+        <button onclick="choisir('Informatique de base')">Choisir cette formation</button>
+      </article>
+
+      <article class="course">
+        <div class="emoji">🤖</div>
+        <h3>Intelligence artificielle</h3>
+        <p>Apprendre à utiliser les outils IA et à rédiger des prompts efficaces.</p>
+        <button onclick="choisir('Intelligence artificielle')">Choisir cette formation</button>
+      </article>
+
+      <article class="course">
+        <div class="emoji">🎬</div>
+        <h3>Création vidéo avec IA</h3>
+        <p>Créer des vidéos, publicités et contenus numériques avec des outils IA.</p>
+        <button onclick="choisir('Création vidéo avec IA')">Choisir cette formation</button>
+      </article>
+
+      <article class="course">
+        <div class="emoji">🎨</div>
+        <h3>Design graphique</h3>
+        <p>Conception d'affiches, flyers, logos et visuels pour les réseaux sociaux.</p>
+        <button onclick="choisir('Design graphique')">Choisir cette formation</button>
+      </article>
+
+      <article class="course">
+        <div class="emoji">🌐</div>
+        <h3>Création de sites web</h3>
+        <p>Apprendre les bases pour créer et publier un site internet.</p>
+        <button onclick="choisir('Création de sites web')">Choisir cette formation</button>
+      </article>
+
+      <article class="course">
+        <div class="emoji">🧑‍🏫</div>
+        <h3>Accompagnement numérique</h3>
+        <p>Assistance et conseils pour vos projets informatiques et numériques.</p>
+        <button onclick="choisir('Accompagnement numérique')">Choisir cette formation</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="order" id="inscription">
+    <h2 class="section-title">📝 Demande d'inscription</h2>
+    <p>Remplissez les informations ci-dessous. Votre demande sera envoyée à notre équipe sur WhatsApp.</p>
+
+    <form onsubmit="envoyerDemande(event)">
+      <label for="nom">Nom complet</label>
+      <input id="nom" required placeholder="Votre nom complet">
+
+      <label for="telephone">Votre numéro WhatsApp</label>
+      <input id="telephone" required placeholder="+243...">
+
+      <label for="formation">Formation souhaitée</label>
+      <select id="formation" required>
+        <option value="">Choisir une formation</option>
+        <option>Informatique de base</option>
+        <option>Intelligence artificielle</option>
+        <option>Création vidéo avec IA</option>
+        <option>Design graphique</option>
+        <option>Création de sites web</option>
+        <option>Accompagnement numérique</option>
+      </select>
+
+      <label for="monnaie">Monnaie souhaitée</label>
+      <select id="monnaie">
+        <option>USD - Dollar américain</option>
+        <option>CDF - Franc congolais</option>
+      </select>
+
+      <label for="message">Votre message (facultatif)</label>
+      <textarea id="message" placeholder="Posez votre question ou précisez votre demande..."></textarea>
+
+      <p style="margin-top:18px">
+        <button type="submit">Envoyer ma demande sur WhatsApp</button>
+      </p>
+    </form>
+
+    <div class="payments">
+      <strong>💳 Moyens de paiement souhaités</strong><br>
+      Orange Money · Airtel Money · M-Pesa · Visa · Mastercard
+      <p class="small">Les modalités de paiement et les coordonnées seront communiquées après confirmation de votre inscription. Le paiement en ligne n'est pas encore activé sur cette page.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>BAWES DIGITAL ACADEMY</strong><br>
+  Une initiative d'INGÉNIEUR BAWES<br>
+  WhatsApp : +243 818 098 049<br>
+  <a href="index.html">Retour au site principal</a>
+  <p class="small" style="color:#d5dced">© 2026 BAWES DIGITAL ACADEMY. Tous droits réservés.</p>
+</footer>
+
+<script>
+  function choisir(nom){
+    document.getElementById('formation').value=nom;
+    document.getElementById('inscription').scrollIntoView({behavior:'smooth'});
+  }
+
+  function envoyerDemande(event){
+    event.preventDefault();
+    const nom=document.getElementById('nom').value.trim();
+    const telephone=document.getElementById('telephone').value.trim();
+    const formation=document.getElementById('formation').value;
+    const monnaie=document.getElementById('monnaie').value;
+    const message=document.getElementById('message').value.trim();
+
+    const texte=
+      "Bonjour BAWES DIGITAL ACADEMY !\n"+
+      "Je souhaite demander une inscription.\n"+
+      "Nom : "+nom+"\n"+
+      "Mon WhatsApp : "+telephone+"\n"+
+      "Formation : "+formation+"\n"+
+      "Monnaie : "+monnaie+"\n"+
+      "Message : "+message;
+
+    window.open("https://wa.me/243818098049?text="+encodeURIComponent(texte),"_blank");
+  }
+</script>
+
+</body>
+</html>
