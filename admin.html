@@ -178,14 +178,27 @@ a{color:#075bbb}
           <th>Date</th>
         </tr>
       </thead>
-      <tbody id="liste"></tbody>
-    </table>
+
+<div class="card">
+  <label for="rechercheDemandes">Rechercher une inscription</label>
+  <input
+    id="rechercheDemandes"
+    type="search"
+    placeholder="Nom, WhatsApp ou formation..."
+    oninput="filtrerDemandes()"
+  />
+</div>
+  <table>
+  <tbody id="liste"></tbody>
+</table>
+
   </div>
 </section>
 
 </div>
 
 <script>
+  let toutesLesDemandes = [];
 const SUPABASE_URL =
 "https://roxtrumhnfvkjrspeyol.supabase.co";
 
@@ -244,10 +257,21 @@ async function chargerDemandes(){
     return;
   }
 
+toutesLesDemandes = data;
+
   status.textContent = data.length +
     " demande(s) d'inscription trouvée(s).";
 
-  data.forEach(demande=>{
+  afficherDemandes(toutesLesDemandes);
+
+  
+}
+
+function afficherDemandes(demandes){
+  const liste = document.getElementById("liste");
+  liste.innerHTML = "";
+
+  demandes.forEach(demande => {
     const tr = document.createElement("tr");
 
     const valeurs = [
@@ -261,7 +285,7 @@ async function chargerDemandes(){
         : ""
     ];
 
-    valeurs.forEach(valeur=>{
+    valeurs.forEach(valeur => {
       const td = document.createElement("td");
       td.textContent = valeur || "";
       tr.appendChild(td);
@@ -271,6 +295,30 @@ async function chargerDemandes(){
   });
 }
 
+function filtrerDemandes(){
+  const recherche = document
+    .getElementById("rechercheDemandes")
+    .value
+    .trim()
+    .toLowerCase();
+
+  const resultats = toutesLesDemandes.filter(demande =>
+    [
+      demande.full_name,
+      demande.whatsapp,
+      demande.desired_course
+    ].some(valeur =>
+      String(valeur || "").toLowerCase().includes(recherche)
+    )
+  );
+
+  afficherDemandes(resultats);
+
+  document.getElementById("status").textContent =
+    resultats.length + " inscription(s) trouvée(s).";
+}
+
+    
 async function deconnexion(){
   await supabaseClient.auth.signOut();
 
