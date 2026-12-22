@@ -179,6 +179,24 @@ a{color:#075bbb}
         </tr>
       </thead>
 
+<div class="stats-container">
+  <div class="card">
+    <h3>Total des inscriptions</h3>
+    <p id="totalInscriptions">0</p>
+  </div>
+
+  <div class="card">
+    <h3>Formation la plus demandée</h3>
+    <p id="formationPopulaire">En attente...</p>
+  </div>
+
+  <div class="card">
+    <h3>Inscriptions par formation</h3>
+    <ul id="statsFormations"></ul>
+  </div>
+</div>
+
+      
 <div class="card">
   <label for="rechercheDemandes">Rechercher une inscription</label>
   <input
@@ -249,6 +267,45 @@ async function chargerDemandes(){
     .from("registration_requests")
     .select("id,full_name,whatsapp,desired_course,currency,message,created_at")
     .order("created_at",{ascending:false});
+  
+if (error) {
+  status.textContent = "Erreur de lecture : " + error.message;
+  return;
+}
+
+// Calculer le nombre total d'inscriptions
+document.getElementById("totalInscriptions").textContent = data.length;
+
+// Compter les inscriptions par formation
+const compteFormations = {};
+
+data.forEach(demande => {
+  const formation = demande.desired_course || "Non précisée";
+  compteFormations[formation] = (compteFormations[formation] || 0) + 1;
+});
+
+// Afficher les formations les plus demandées
+const classement = Object.entries(compteFormations)
+  .sort((a, b) => b[1] - a[1]);
+
+const formationPopulaire = document.getElementById("formationPopulaire");
+const statsFormations = document.getElementById("statsFormations");
+
+statsFormations.innerHTML = "";
+
+if (classement.length > 0) {
+  formationPopulaire.textContent =
+    classement[0][0] + " (" + classement[0][1] + ")";
+
+  classement.forEach(([formation, nombre]) => {
+    const li = document.createElement("li");
+    li.textContent = formation + " : " + nombre + " inscription(s)";
+    statsFormations.appendChild(li);
+  });
+} else {
+  formationPopulaire.textContent = "Aucune inscription";
+}
+
 
   if(error){
     status.textContent =
