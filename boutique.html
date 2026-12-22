@@ -172,25 +172,64 @@
     document.getElementById('inscription').scrollIntoView({behavior:'smooth'});
   }
 
-  function envoyerDemande(event){
-    event.preventDefault();
-    const nom=document.getElementById('nom').value.trim();
-    const telephone=document.getElementById('telephone').value.trim();
-    const formation=document.getElementById('formation').value;
-    const monnaie=document.getElementById('monnaie').value;
-    const message=document.getElementById('message').value.trim();
+  
+async function envoyerDemande(event){
+  event.preventDefault();
 
-    const texte=
-      "Bonjour BAWES DIGITAL ACADEMY !\n"+
-      "Je souhaite demander une inscription.\n"+
-      "Nom : "+nom+"\n"+
-      "Mon WhatsApp : "+telephone+"\n"+
-      "Formation : "+formation+"\n"+
-      "Monnaie : "+monnaie+"\n"+
-      "Message : "+message;
+  const nom = document.getElementById('nom').value.trim();
+  const telephone = document.getElementById('telephone').value.trim();
+  const formation = document.getElementById('formation').value;
+  const monnaie = document.getElementById('monnaie').value;
+  const message = document.getElementById('message').value.trim();
 
-    window.open("https://wa.me/243818098049?text="+encodeURIComponent(texte),"_blank");
+  const texte =
+    "Bonjour BAWES DIGITAL ACADEMY !\n" +
+    "Je souhaite demander une inscription.\n" +
+    "Nom : " + nom + "\n" +
+    "Mon WhatsApp : " + telephone + "\n" +
+    "Formation : " + formation + "\n" +
+    "Monnaie : " + monnaie + "\n" +
+    "Message : " + message;
+
+  const lienWhatsApp =
+    "https://wa.me/243818098049?text=" +
+    encodeURIComponent(texte);
+
+  // Préparer WhatsApp pour éviter le blocage des fenêtres
+  const ongletWhatsApp = window.open("about:blank", "_blank");
+
+  try {
+    const { error } = await supabaseClient
+      .from('registration_requests')
+      .insert([{
+        full_name: nom,
+        whatsapp: telephone,
+        desired_course: formation,
+        currency: monnaie,
+        message: message
+      }]);
+
+    if (error) {
+      if (ongletWhatsApp) ongletWhatsApp.close();
+      alert("Erreur d'enregistrement : " + error.message);
+      return;
+    }
+
+    alert("Félicitations ! Votre demande a été enregistrée avec succès.");
+
+    if (ongletWhatsApp) {
+      ongletWhatsApp.location.href = lienWhatsApp;
+    } else {
+      window.location.href = lienWhatsApp;
+    }
+
+  } catch (erreur) {
+    if (ongletWhatsApp) ongletWhatsApp.close();
+    alert("Impossible de contacter Supabase. Vérifiez votre connexion Internet et réessayez.");
+    console.error(erreur);
   }
+}
+
 </script>
 
 </body>
