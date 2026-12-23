@@ -148,7 +148,9 @@ a{color:#075bbb}
 
   <button onclick="connexion()">Se connecter</button>
 
-  <div id="loginMessage"></div>
+  <div id="loginMessage">
+    
+  </div>
 </section>
 
 <section class="card hidden" id="dashboard">
@@ -197,6 +199,13 @@ a{color:#075bbb}
     <h3>Inscriptions par formation</h3>
     <ul id="statsFormations"></ul>
   </div>
+  
+<div class="card">
+  <button type="button" onclick="exporterInscriptions()">
+    📥 Exporter les inscriptions (Excel)
+  </button>
+</div>
+
 </div>
 
       
@@ -425,6 +434,56 @@ async function verifierSession(){
 }
 
 verifierSession();
+  
+function exporterInscriptions() {
+  const tableau = document.getElementById("liste");
+
+  if (!tableau || tableau.rows.length === 0) {
+    alert("Aucune inscription à exporter.");
+    return;
+  }
+
+  const entetes = [
+    "Nom",
+    "WhatsApp",
+    "Formation",
+    "Monnaie",
+    "Message",
+    "Date"
+  ];
+
+  const lignes = [entetes];
+
+  Array.from(tableau.rows).forEach(ligne => {
+    const valeurs = Array.from(ligne.cells)
+      .slice(0, 6)
+      .map(cellule => cellule.innerText.trim());
+
+    lignes.push(valeurs);
+  });
+
+  const csv = "\uFEFF" + lignes.map(ligne =>
+    ligne.map(valeur =>
+      '"' + String(valeur).replace(/"/g, '""') + '"'
+    ).join(";")
+  ).join("\r\n");
+
+  const fichier = new Blob([csv], {
+    type: "text/csv;charset=utf-8;"
+  });
+
+  const lien = document.createElement("a");
+  const url = URL.createObjectURL(fichier);
+
+  lien.href = url;
+  lien.download = "inscriptions_bawes_digital_academy.csv";
+  document.body.appendChild(lien);
+  lien.click();
+  lien.remove();
+
+  URL.revokeObjectURL(url);
+}
+
 </script>
 
 </body>
