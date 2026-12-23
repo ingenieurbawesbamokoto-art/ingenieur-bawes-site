@@ -357,19 +357,59 @@ async function envoyerDemande(event){
   const formation = document.getElementById('formation').value;
   const monnaie = document.getElementById('monnaie').value;
   const message = document.getElementById('message').value.trim();
+  
 
+  const modulesChoisis = Array.from(
+    document.querySelectorAll(
+      '#modulesFormation input[type="checkbox"]:checked'
+    )
+  ).map(caseModule => {
+    const bloc = caseModule.closest("div");
+
+    return {
+      nom: bloc.querySelector("strong").textContent,
+      prix: Number(caseModule.dataset.prix || 0),
+      monnaie: caseModule.dataset.monnaie || "USD"
+    };
+  });
+
+  const totalModules = modulesChoisis.reduce(
+    (total, module) => total + module.prix,
+    0
+  );
+
+  const monnaieModules =
+    modulesChoisis.length > 0
+      ? modulesChoisis[0].monnaie
+      : "";
+
+  
   const texte =
     "Bonjour BAWES DIGITAL ACADEMY !\n" +
     "Je souhaite demander une inscription.\n" +
     "Nom : " + nom + "\n" +
     "Mon WhatsApp : " + telephone + "\n" +
     "Formation : " + formation + "\n" +
-    "Monnaie : " + monnaie + "\n" +
+    "Modules sélectionnés :\n" +
+    (
+      modulesChoisis.length > 0
+        ? modulesChoisis.map(module =>
+            "- " + module.nom + " : " +
+            module.prix.toLocaleString("fr-FR") +
+            " " + module.monnaie
+          ).join("\n")
+        : "Aucun module sélectionné"
+    ) + "\n" +
+    "Total des modules : " +
+    totalModules.toLocaleString("fr-FR") +
+    (monnaieModules ? " " + monnaieModules : "") + "\n" +
+    "Monnaie souhaitée : " + monnaie + "\n" +
     "Message : " + message;
 
   const lienWhatsApp =
     "https://wa.me/243818098049?text=" +
     encodeURIComponent(texte);
+
 
   // Préparer WhatsApp pour éviter le blocage des fenêtres
   const ongletWhatsApp = window.open("about:blank", "_blank");
