@@ -194,6 +194,104 @@ a{color:#075bbb}
 }
 
 
+/* Design professionnel BAWES DIGITAL ACADEMY */
+:root {
+  --bawes-navy: #101a35;
+  --bawes-blue: #172747;
+  --bawes-gold: #e7a928;
+  --bawes-border: #e0e5ef;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  line-height: 1.6;
+}
+
+header {
+  background: linear-gradient(135deg, #101a35, #243d68);
+  border-bottom: 4px solid var(--bawes-gold);
+  box-shadow: 0 4px 18px #101a3520;
+}
+
+header h1 {
+  letter-spacing: 0.4px;
+}
+
+.container {
+  max-width: 1200px;
+}
+
+.card {
+  border: 1px solid var(--bawes-border);
+  box-shadow: 0 5px 20px #1727470d;
+}
+
+.card h2,
+.card h3 {
+  color: var(--bawes-navy);
+  margin-top: 0;
+}
+
+input,
+select,
+textarea {
+  border: 1px solid #cbd2df;
+  border-radius: 8px;
+  padding: 11px 12px;
+  background: white;
+  color: #182238;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #e7a92880;
+  border-color: var(--bawes-gold);
+}
+
+button {
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+  filter: brightness(0.96);
+  transform: translateY(-1px);
+}
+
+.table-wrap {
+  border-radius: 8px;
+}
+
+th {
+  background: var(--bawes-blue);
+  padding: 12px 10px;
+}
+
+td {
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #f7f9fd;
+}
+
+tbody tr:hover {
+  background: #fff8e7;
+}
+
+@media (max-width: 600px) {
+  .card {
+    border-radius: 10px;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+
 
 </style>
 </head>
