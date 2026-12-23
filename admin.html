@@ -424,33 +424,7 @@ td a {
   <div id="status"></div>
 
   <div class="table-wrap">
-    <table>
-      <thead>
-
-
-
-<tr>
-  <th>Nom</th>
-  <th>WhatsApp</th>
-  <th>Formation</th>
-  <th>Monnaie</th>
-  <th>Message</th>
-  <th>Modules sélectionnés</th>
-  <th>Total des modules</th>
-  <th>Date</th>
-  <th>Prix de la formation</th>
-  <th>Total à payer</th>
-  <th>Montant payé</th>
-  <th>Solde restant</th>
-  <th>Statut</th>
-  <th>Paiement</th>
-  <th>Action</th>
-</tr>
-
-
-
-      </thead>
-
+    
 <div class="stats-container">
   <div class="card">
     <h3>Total des inscriptions</h3>
@@ -466,20 +440,18 @@ td a {
     <h3>Inscriptions par formation</h3>
     <ul id="statsFormations"></ul>
   </div>
-  
-<div class="card">
-  <button type="button" onclick="exporterInscriptions()">
-    📥 Exporter les inscriptions (Excel)
-  </button>
-</div>
-  
 
-<div class="card">
-  <button type="button" onclick="window.print()">
-    🖨️ Imprimer le rapport / Enregistrer en PDF
-  </button>
-</div>
+  <div class="card">
+    <button type="button" onclick="exporterInscriptions()">
+      📥 Exporter les inscriptions (Excel)
+    </button>
+  </div>
 
+  <div class="card">
+    <button type="button" onclick="window.print()">
+      🖨️ Imprimer le rapport / Enregistrer en PDF
+    </button>
+  </div>
 </div>
 
 <div class="card" id="graphiqueInscriptions">
@@ -491,7 +463,6 @@ td a {
   <p id="messageGraphique"></p>
 </div>
 
-      
 <div class="card">
   <label for="rechercheDemandes">Rechercher une inscription</label>
   <input
@@ -501,9 +472,32 @@ td a {
     oninput="filtrerDemandes()"
   />
 </div>
-  <table>
-  <tbody id="liste"></tbody>
-</table>
+
+<div style="width:100%;overflow-x:auto;">
+  <table style="min-width:1500px;width:100%;border-collapse:collapse;">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>WhatsApp</th>
+        <th>Formation</th>
+        <th>Monnaie</th>
+        <th>Message</th>
+        <th>Modules sélectionnés</th>
+        <th>Total des modules</th>
+        <th>Date</th>
+        <th>Prix de la formation</th>
+        <th>Total à payer</th>
+        <th>Montant payé</th>
+        <th>Solde restant</th>
+        <th>Statut</th>
+        <th>Paiement</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="liste"></tbody>
+  </table>
+</div>
+
 
   </div>
 </section>
