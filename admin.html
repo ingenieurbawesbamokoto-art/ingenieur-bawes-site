@@ -123,7 +123,20 @@ a{color:#075bbb}
   }
 }
 
+
 @media print {
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 9px !important;
+    margin: 0 !important;
+  }
+
   button,
   input,
   select,
@@ -131,29 +144,75 @@ a{color:#075bbb}
     display: none !important;
   }
 
-  body {
-    background: white !important;
+  .statutImpression {
+    display: inline !important;
     color: black !important;
-    font-size: 12px;
+    font-size: 9px !important;
   }
 
   .card {
     box-shadow: none !important;
     border: 1px solid #ccc !important;
+    padding: 6px !important;
+    margin-bottom: 8px !important;
     break-inside: avoid;
   }
 
   table {
-    width: 100%;
-    border-collapse: collapse;
+    width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    font-size: 8px !important;
   }
 
   th,
   td {
     border: 1px solid #999 !important;
     color: black !important;
-    padding: 6px;
-    overflow-wrap: anywhere;
+    padding: 3px !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    white-space: normal !important;
+  }
+
+  th:nth-child(1),
+  td:nth-child(1) {
+    width: 12%;
+  }
+
+  th:nth-child(2),
+  td:nth-child(2) {
+    width: 12%;
+  }
+
+  th:nth-child(3),
+  td:nth-child(3) {
+    width: 14%;
+  }
+
+  th:nth-child(4),
+  td:nth-child(4) {
+    width: 7%;
+  }
+
+  th:nth-child(5),
+  td:nth-child(5) {
+    width: 20%;
+  }
+
+  th:nth-child(6),
+  td:nth-child(6) {
+    width: 16%;
+  }
+
+  th:nth-child(7),
+  td:nth-child(7) {
+    width: 9%;
+  }
+
+  th:nth-child(8),
+  td:nth-child(8) {
+    width: 10%;
   }
 
   a {
@@ -161,6 +220,7 @@ a{color:#075bbb}
     text-decoration: none !important;
   }
 }
+
 
 </style>
 </head>
