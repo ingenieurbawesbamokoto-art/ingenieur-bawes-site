@@ -271,6 +271,7 @@ a{color:#075bbb}
     <table>
       <thead>
 
+
 <tr>
   <th>Nom</th>
   <th>WhatsApp</th>
@@ -279,8 +280,10 @@ a{color:#075bbb}
   <th>Message</th>
   <th>Date</th>
   <th>Statut</th>
+  <th>Paiement</th>
   <th>Action</th>
 </tr>
+
 
 
       </thead>
@@ -513,6 +516,43 @@ valeurs.forEach(valeur => {
   tdStatut.appendChild(texteStatut);
   tr.appendChild(tdStatut);
 
+  // Colonne Paiement
+  const tdPaiement = document.createElement("td");
+  const selectPaiement = document.createElement("select");
+
+  ["Non payé", "Acompte payé", "Partiellement payé", "Payé"].forEach(statut => {
+    const option = document.createElement("option");
+    option.value = statut;
+    option.textContent = statut;
+    selectPaiement.appendChild(option);
+  });
+
+  selectPaiement.value = demande.payment_status || "Non payé";
+
+  selectPaiement.addEventListener("change", async () => {
+    const ancienStatut = demande.payment_status || "Non payé";
+    selectPaiement.disabled = true;
+
+    const { error } = await supabaseClient
+      .from("registration_requests")
+      .update({ payment_status: selectPaiement.value })
+      .eq("id", demande.id);
+
+    selectPaiement.disabled = false;
+
+    if (error) {
+      alert("Erreur lors de l'enregistrement du paiement : " + error.message);
+      selectPaiement.value = ancienStatut;
+      return;
+    }
+
+    demande.payment_status = selectPaiement.value;
+  });
+
+  tdPaiement.appendChild(selectPaiement);
+  tr.appendChild(tdPaiement);
+
+    
 // Colonne WhatsApp
 const tdWhatsApp = document.createElement("td");
 const boutonWhatsApp = document.createElement("a");
