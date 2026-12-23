@@ -110,8 +110,8 @@ async function afficherDetailsFormation() {
   titre.textContent = formation.title;
 
   prix.textContent =
-    Number(formation.price).toLocaleString("fr-FR") +
-    " " + formation.currency;
+  "Total des modules sélectionnés : 0 " +
+  formation.currency;
 
   modules.textContent = "Chargement des modules...";
 
@@ -193,14 +193,16 @@ async function afficherDetailsFormation() {
     monnaie = module.dataset.monnaie || monnaie;
   });
 
-  const prix = document.getElementById("prixDetailsFormation");
+const prix = document.getElementById("prixDetailsFormation");
 
-  if (prix) {
-    prix.textContent =
-      total.toLocaleString("fr-FR") +
-      (monnaie ? " " + monnaie : "");
-  }
-}            
+if (prix) {
+  prix.textContent =
+    "Total des modules sélectionnés : " +
+    total.toLocaleString("fr-FR") +
+    (monnaie ? " " + monnaie : "");
+}
+}
+
 
 document.addEventListener("DOMContentLoaded", chargerFormationsPubliees);
 </script>
