@@ -8,6 +8,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -438,6 +440,15 @@ tbody tr:hover {
   </button>
 </div>
 
+</div>
+
+<div class="card" id="graphiqueInscriptions">
+  <h2>📊 Inscriptions par formation</h2>
+  <p>Visualisez les formations les plus demandées.</p>
+  <div style="position:relative;width:100%;max-width:800px;margin:auto;height:320px;">
+    <canvas id="graphiqueFormations"></canvas>
+  </div>
+  <p id="messageGraphique"></p>
 </div>
 
       
