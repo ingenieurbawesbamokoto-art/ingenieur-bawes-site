@@ -409,40 +409,49 @@ valeurs.forEach(valeur => {
   tr.appendChild(td);
 });
 
-// Colonne Statut
-const tdStatut = document.createElement("td");
-const selectStatut = document.createElement("select");
 
-["Nouveau", "Contacté", "Inscrit", "Terminé"].forEach(statut => {
-  const option = document.createElement("option");
-  option.value = statut;
-  option.textContent = statut;
-  selectStatut.appendChild(option);
-});
+  // Colonne Statut
+  const tdStatut = document.createElement("td");
+  const selectStatut = document.createElement("select");
+  const texteStatut = document.createElement("span");
 
-selectStatut.value = demande.status || "Nouveau";
+  texteStatut.className = "statutImpression";
 
-selectStatut.addEventListener("change", async () => {
-  selectStatut.disabled = true;
+  ["Nouveau", "Contacté", "Inscrit", "Terminé"].forEach(statut => {
+    const option = document.createElement("option");
+    option.value = statut;
+    option.textContent = statut;
+    selectStatut.appendChild(option);
+  });
 
-  const { error } = await supabaseClient
-    .from("registration_requests")
-    .update({ status: selectStatut.value })
-    .eq("id", demande.id);
+  selectStatut.value = demande.status || "Nouveau";
+  texteStatut.textContent = selectStatut.value;
 
-  selectStatut.disabled = false;
+  selectStatut.addEventListener("change", async () => {
+    const ancienStatut = demande.status || "Nouveau";
+    selectStatut.disabled = true;
 
-  if (error) {
-    alert("Erreur lors de l'enregistrement du statut : " + error.message);
-    selectStatut.value = demande.status || "Nouveau";
-    return;
-  }
+    const { error } = await supabaseClient
+      .from("registration_requests")
+      .update({ status: selectStatut.value })
+      .eq("id", demande.id);
 
-  demande.status = selectStatut.value;
-});
+    selectStatut.disabled = false;
 
-tdStatut.appendChild(selectStatut);
-tr.appendChild(tdStatut);
+    if (error) {
+      alert("Erreur lors de l'enregistrement du statut : " + error.message);
+      selectStatut.value = ancienStatut;
+      texteStatut.textContent = ancienStatut;
+      return;
+    }
+
+    demande.status = selectStatut.value;
+    texteStatut.textContent = selectStatut.value;
+  });
+
+  tdStatut.appendChild(selectStatut);
+  tdStatut.appendChild(texteStatut);
+  tr.appendChild(tdStatut);
 
 // Colonne WhatsApp
 const tdWhatsApp = document.createElement("td");
