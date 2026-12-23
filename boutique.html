@@ -55,7 +55,7 @@ async function chargerFormationsPubliees() {
 
   const { data, error } = await supabaseClient
     .from("courses")
-    .select("title,description,price,currency")
+    .select("id,title,description,price,currency")
     .eq("published", true)
     .order("title");
 
@@ -89,7 +89,8 @@ data.forEach(formation => {
   
 let formationsDisponibles = [];
 
-function afficherDetailsFormation() {
+
+async function afficherDetailsFormation() {
   const select = document.getElementById("formation");
   const details = document.getElementById("detailsFormation");
   const titre = document.getElementById("titreDetailsFormation");
@@ -105,18 +106,65 @@ function afficherDetailsFormation() {
     return;
   }
 
+  details.style.display = "block";
   titre.textContent = formation.title;
 
-modules.textContent = formation.description ||
-  "Les modules seront bientôt disponibles.";
+  prix.textContent =
+    Number(formation.price).toLocaleString("fr-FR") +
+    " " + formation.currency;
 
-modules.style.whiteSpace = "pre-line";
+  modules.textContent = "Chargement des modules...";
 
-prix.textContent =
-  Number(formation.price).toLocaleString("fr-FR") +
-  " " + formation.currency;
+  const { data, error } = await supabaseClient
+    .from("course_modules")
+    .select("title,description,price,currency")
+    .eq("course_id", formation.id)
+    .order("sort_order");
 
-details.style.display = "block";
+  if (error) {
+    modules.textContent =
+      "Erreur de chargement : " + error.message;
+    return;
+  }
+
+  modules.replaceChildren();
+
+  if (!data || data.length === 0) {
+    modules.textContent =
+      formation.description ||
+      "Les modules seront bientôt disponibles.";
+    modules.style.whiteSpace = "pre-line";
+    return;
+  }
+
+  data.forEach((module, index) => {
+    const bloc = document.createElement("div");
+    bloc.style.cssText =
+      "padding:12px;margin:10px 0;background:white;" +
+      "border:1px solid #cfe2ff;border-radius:8px;";
+
+    const nom = document.createElement("strong");
+    nom.textContent = (index + 1) + ". " + module.title;
+    bloc.appendChild(nom);
+
+    if (module.description) {
+      const description = document.createElement("p");
+      description.textContent = module.description;
+      bloc.appendChild(description);
+    }
+
+    const prixModule = document.createElement("p");
+    prixModule.style.cssText =
+      "font-weight:bold;color:#2563eb;";
+
+    prixModule.textContent =
+      "Prix du module : " +
+      Number(module.price).toLocaleString("fr-FR") +
+      " " + module.currency;
+
+    bloc.appendChild(prixModule);
+    modules.appendChild(bloc);
+  });
 }
 
 document.addEventListener("DOMContentLoaded", chargerFormationsPubliees);
