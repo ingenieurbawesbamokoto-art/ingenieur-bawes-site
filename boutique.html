@@ -418,12 +418,16 @@ async function envoyerDemande(event){
     const { error } = await supabaseClient
       .from('registration_requests')
       .insert([{
-        full_name: nom,
-        whatsapp: telephone,
-        desired_course: formation,
-        currency: monnaie,
-        message: message
-      }]);
+  full_name: nom,
+  whatsapp: telephone,
+  desired_course: formation,
+  currency: monnaie,
+  message: message,
+  selected_modules: modulesChoisis,
+  total_modules: totalModules,
+  modules_currency: monnaieModules || monnaie
+}]);
+
 
     if (error) {
       if (ongletWhatsApp) ongletWhatsApp.close();
