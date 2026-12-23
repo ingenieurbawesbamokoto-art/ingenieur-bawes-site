@@ -412,8 +412,7 @@ async function envoyerDemande(event){
 
 
   // Préparer WhatsApp pour éviter le blocage des fenêtres
-  const ongletWhatsApp = window.open("about:blank", "_blank");
-
+  const ongletWhatsApp = null;
   try {
     const { error } = await supabaseClient
       .from('registration_requests')
