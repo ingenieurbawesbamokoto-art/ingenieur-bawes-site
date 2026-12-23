@@ -662,25 +662,49 @@ const valeurs = [
   demande.currency,
   demande.message,
   Array.isArray(demande.selected_modules)
-    ? demande.selected_modules.map(module =>
-        module.nom + " : " +
-        Number(module.prix || 0).toLocaleString("fr-FR") +
-        " " + (module.monnaie || demande.modules_currency || "USD")
-      ).join(", ")
+  
+const valeurs = [
+  demande.full_name,
+  demande.whatsapp,
+  demande.desired_course,
+  demande.currency,
+  demande.message,
+
+  Array.isArray(demande.selected_modules)
+    ? demande.selected_modules.map(module => {
+        const nomModule =
+          module.nom || module.title || module.module || "Module";
+
+        const prixModule =
+          Number(module.prix ?? module.price ?? 0);
+
+        const monnaieModule =
+          module.monnaie ||
+          module.currency ||
+          demande.modules_currency ||
+          demande.currency ||
+          "USD";
+
+        return nomModule + " : " +
+          prixModule.toLocaleString("fr-FR") +
+          " " + monnaieModule;
+      }).join(", ")
     : "",
+
   Number(demande.total_modules || 0).toLocaleString("fr-FR") +
     " " + (demande.modules_currency || demande.currency || "USD"),
+
   demande.created_at
     ? new Date(demande.created_at).toLocaleString("fr-FR")
     : ""
 ];
-
 
 valeurs.forEach(valeur => {
   const td = document.createElement("td");
   td.textContent = valeur || "";
   tr.appendChild(td);
 });
+
 
     // Prix de la formation
 const tdPrixFormation = document.createElement("td");
