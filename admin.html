@@ -327,6 +327,56 @@ tbody tr:hover {
   <h2>📋 Tableau de bord</h2>
 
   <p id="welcome"></p>
+  
+
+<div class="card" id="gestionFormations">
+  <h2>🎓 Gestion des formations</h2>
+  <p>Ajoutez et gérez les formations de BAWES DIGITAL ACADEMY.</p>
+
+  <form id="formFormation" onsubmit="enregistrerFormation(event)">
+    <input type="hidden" id="formationId">
+
+    <label for="titreFormation">Nom de la formation</label>
+    <input id="titreFormation" type="text" placeholder="Ex. Informatique" required>
+
+    <label for="descriptionFormation">Description</label>
+    <textarea id="descriptionFormation" rows="3" placeholder="Description de la formation"></textarea>
+
+    <label for="prixFormation">Prix</label>
+    <input id="prixFormation" type="number" min="0" step="0.01" value="0" required>
+
+    <label for="monnaieFormation">Monnaie</label>
+    <select id="monnaieFormation">
+      <option value="USD">USD</option>
+      <option value="CDF">CDF</option>
+    </select>
+
+    <label>
+      <input id="publierFormation" type="checkbox" style="width:auto">
+      Publier la formation
+    </label>
+
+    <button type="submit">💾 Enregistrer la formation</button>
+    <button type="button" onclick="annulerModificationFormation()">Annuler</button>
+  </form>
+
+  <p id="messageFormations"></p>
+
+  <h3>Formations enregistrées</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Formation</th>
+          <th>Prix</th>
+          <th>Publication</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="listeFormations"></tbody>
+    </table>
+  </div>
+</div>
 
   <button onclick="chargerDemandes()">
     Actualiser les inscriptions
@@ -448,6 +498,7 @@ function afficherDashboard(user){
     "Connecté : " + user.email;
 
   chargerDemandes();
+  chargerFormations();
 }
 
 async function chargerDemandes(){
@@ -752,6 +803,188 @@ function exporterInscriptions() {
   lien.remove();
 
   URL.revokeObjectURL(url);
+}
+
+async function chargerFormations() {
+  const message = document.getElementById("messageFormations");
+  const liste = document.getElementById("listeFormations");
+
+  message.textContent = "Chargement des formations...";
+  liste.replaceChildren();
+
+  const { data, error } = await supabaseClient
+    .from("courses")
+    .select("id,title,description,price,currency,published,trainer_id,created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    message.textContent =
+      "Erreur de chargement : " + error.message;
+    return;
+  }
+
+  message.textContent = data.length +
+    " formation(s) enregistrée(s).";
+
+  data.forEach(formation => {
+    const tr = document.createElement("tr");
+
+    const titre = document.createElement("td");
+    titre.textContent = formation.title;
+
+    const prix = document.createElement("td");
+    prix.textContent =
+      Number(formation.price).toLocaleString("fr-FR") +
+      " " + formation.currency;
+
+    const publication = document.createElement("td");
+    publication.textContent = formation.published
+      ? "Publiée"
+      : "Non publiée";
+
+    const actions = document.createElement("td");
+
+    const boutonModifier = document.createElement("button");
+    boutonModifier.type = "button";
+    boutonModifier.textContent = "✏️ Modifier";
+
+    boutonModifier.addEventListener("click", () => {
+      document.getElementById("formationId").value =
+        formation.id;
+
+      document.getElementById("titreFormation").value =
+        formation.title;
+
+      document.getElementById("descriptionFormation").value =
+        formation.description || "";
+
+      document.getElementById("prixFormation").value =
+        formation.price;
+
+      document.getElementById("monnaieFormation").value =
+        formation.currency;
+
+      document.getElementById("publierFormation").checked =
+        formation.published;
+
+      document.getElementById("messageFormations").textContent =
+        "Modification de : " + formation.title;
+
+      document.getElementById("formFormation")
+        .scrollIntoView({ behavior: "smooth" });
+    });
+
+    const boutonSupprimer = document.createElement("button");
+    boutonSupprimer.type = "button";
+    boutonSupprimer.textContent = "🗑️ Supprimer";
+    boutonSupprimer.style.background = "#dc3545";
+    boutonSupprimer.style.color = "white";
+
+    boutonSupprimer.addEventListener("click", async () => {
+      if (!confirm(
+        "Voulez-vous vraiment supprimer la formation « " +
+        formation.title + " » ?"
+      )) {
+        return;
+      }
+
+      boutonSupprimer.disabled = true;
+
+      const { error } = await supabaseClient
+        .from("courses")
+        .delete()
+        .eq("id", formation.id);
+
+      boutonSupprimer.disabled = false;
+
+      if (error) {
+        message.textContent =
+          "Erreur de suppression : " + error.message;
+        return;
+      }
+
+      message.textContent = "Formation supprimée.";
+      await chargerFormations();
+    });
+
+    actions.append(boutonModifier, boutonSupprimer);
+    tr.append(titre, prix, publication, actions);
+    liste.appendChild(tr);
+  });
+}
+
+async function enregistrerFormation(event) {
+  event.preventDefault();
+
+  const message = document.getElementById("messageFormations");
+  const bouton = document.querySelector(
+    '#formFormation button[type="submit"]'
+  );
+
+  const id = document.getElementById("formationId").value;
+
+  const formation = {
+    title: document.getElementById("titreFormation")
+      .value.trim(),
+
+    description: document.getElementById("descriptionFormation")
+      .value.trim(),
+
+    price: Number(document.getElementById("prixFormation").value),
+
+    currency: document.getElementById("monnaieFormation").value,
+
+    published: document.getElementById("publierFormation").checked
+  };
+
+  if (!formation.title) {
+    message.textContent = "Le nom de la formation est obligatoire.";
+    return;
+  }
+
+  if (!Number.isFinite(formation.price) || formation.price < 0) {
+    message.textContent = "Veuillez saisir un prix valide.";
+    return;
+  }
+
+  bouton.disabled = true;
+  message.textContent = "Enregistrement en cours...";
+
+  let resultat;
+
+  if (id) {
+    resultat = await supabaseClient
+      .from("courses")
+      .update(formation)
+      .eq("id", id);
+  } else {
+    resultat = await supabaseClient
+      .from("courses")
+      .insert([formation]);
+  }
+
+  bouton.disabled = false;
+
+  if (resultat.error) {
+    message.textContent =
+      "Erreur d'enregistrement : " + resultat.error.message;
+    return;
+  }
+
+  annulerModificationFormation();
+
+  message.textContent = id
+    ? "Formation modifiée avec succès !"
+    : "Formation ajoutée avec succès !";
+
+  await chargerFormations();
+}
+
+function annulerModificationFormation() {
+  document.getElementById("formFormation").reset();
+  document.getElementById("formationId").value = "";
+  document.getElementById("prixFormation").value = "0";
+  document.getElementById("messageFormations").textContent = "";
 }
 
 </script>
