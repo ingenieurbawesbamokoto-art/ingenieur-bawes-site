@@ -45,6 +45,42 @@
     SUPABASE_PUBLISHABLE_KEY
   );
 </script>
+  
+<script>
+async function chargerFormationsPubliees() {
+  const select = document.getElementById("formation");
+
+  if (!select) return;
+
+  const { data, error } = await supabaseClient
+    .from("courses")
+    .select("title")
+    .eq("published", true)
+    .order("title");
+
+  if (error) {
+    console.error("Erreur de chargement des formations :", error.message);
+    return;
+  }
+
+  select.replaceChildren();
+
+  const optionInitiale = document.createElement("option");
+  optionInitiale.value = "";
+  optionInitiale.textContent = "Choisir une formation";
+  select.appendChild(optionInitiale);
+
+  data.forEach(formation => {
+    const option = document.createElement("option");
+    option.value = formation.title;
+    option.textContent = formation.title;
+    select.appendChild(option);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", chargerFormationsPubliees);
+</script>
+  
 </head>
 <body>
 
