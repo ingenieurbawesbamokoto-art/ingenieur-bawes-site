@@ -171,7 +171,7 @@ a{color:#075bbb}
   <div class="table-wrap">
     <table>
       <thead>
-        
+
 <tr>
   <th>Nom</th>
   <th>WhatsApp</th>
@@ -179,8 +179,10 @@ a{color:#075bbb}
   <th>Monnaie</th>
   <th>Message</th>
   <th>Date</th>
+  <th>Statut</th>
   <th>Action</th>
 </tr>
+
 
       </thead>
 
@@ -277,7 +279,7 @@ async function chargerDemandes(){
 
   const {data,error} = await supabaseClient
     .from("registration_requests")
-    .select("id,full_name,whatsapp,desired_course,currency,message,created_at")
+    .select("id,full_name,whatsapp,desired_course,currency,message,created_at,status")
     .order("created_at",{ascending:false});
   
 if (error) {
@@ -343,24 +345,60 @@ function afficherDemandes(demandes){
   demandes.forEach(demande => {
     const tr = document.createElement("tr");
 
-    const valeurs = [
-      demande.full_name,
-      demande.whatsapp,
-      demande.desired_course,
-      demande.currency,
-      demande.message,
-      demande.created_at
-        ? new Date(demande.created_at).toLocaleString("fr-FR")
-        : ""
-    ];
-
-    valeurs.forEach(valeur => {
-      const td = document.createElement("td");
-      td.textContent = valeur || "";
-      tr.appendChild(td);
-    });
-
     
+const valeurs = [
+  demande.full_name,
+  demande.whatsapp,
+  demande.desired_course,
+  demande.currency,
+  demande.message,
+  demande.created_at
+    ? new Date(demande.created_at).toLocaleString("fr-FR")
+    : ""
+];
+
+valeurs.forEach(valeur => {
+  const td = document.createElement("td");
+  td.textContent = valeur || "";
+  tr.appendChild(td);
+});
+
+// Colonne Statut
+const tdStatut = document.createElement("td");
+const selectStatut = document.createElement("select");
+
+["Nouveau", "Contacté", "Inscrit", "Terminé"].forEach(statut => {
+  const option = document.createElement("option");
+  option.value = statut;
+  option.textContent = statut;
+  selectStatut.appendChild(option);
+});
+
+selectStatut.value = demande.status || "Nouveau";
+
+selectStatut.addEventListener("change", async () => {
+  selectStatut.disabled = true;
+
+  const { error } = await supabaseClient
+    .from("registration_requests")
+    .update({ status: selectStatut.value })
+    .eq("id", demande.id);
+
+  selectStatut.disabled = false;
+
+  if (error) {
+    alert("Erreur lors de l'enregistrement du statut : " + error.message);
+    selectStatut.value = demande.status || "Nouveau";
+    return;
+  }
+
+  demande.status = selectStatut.value;
+});
+
+tdStatut.appendChild(selectStatut);
+tr.appendChild(tdStatut);
+
+// Colonne WhatsApp
 const tdWhatsApp = document.createElement("td");
 const boutonWhatsApp = document.createElement("a");
 
@@ -389,7 +427,8 @@ if (numero.length >= 8) {
 
 tr.appendChild(tdWhatsApp);
 
-    liste.appendChild(tr);
+liste.appendChild(tr);
+
   });
 }
 
