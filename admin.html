@@ -397,17 +397,22 @@ tbody tr:hover {
 
 
 <tr>
-  <th>Nom</th>
-  <th>WhatsApp</th>
-  <th>Formation</th>
-  <th>Monnaie</th>
-  <th>Message</th>
-  <th>Modules sélectionnés</th>
-  <th>Total des modules</th>
+
+  <th>Nom</th>  
+  <th>WhatsApp</th>  
+  <th>Formation</th>  
+  <th>Monnaie</th>  
+  <th>Message</th>  
+  <th>Modules sélectionnés</th>  
+  <th>Total des modules</th>  
   <th>Date</th>
+  <th>Prix de la formation</th>
+  <th>Total à payer</th>
   <th>Montant payé</th>
   <th>Solde restant</th>
-  <th>Statut</th>
+   <th>Solde paiement</th>
+  <th>Statut</th>  
+   <th>Action</th>
 </tr>
 
 
@@ -647,6 +652,18 @@ valeurs.forEach(valeur => {
   td.textContent = valeur || "";
   tr.appendChild(td);
 });
+
+    // Prix de la formation
+const tdPrixFormation = document.createElement("td");
+tdPrixFormation.textContent =
+  prixFormation.toLocaleString("fr-FR") + " " + monnaiePaiement;
+tr.appendChild(tdPrixFormation);
+
+// Total formation + modules
+const tdTotalAPayer = document.createElement("td");
+tdTotalAPayer.textContent =
+  totalAPayer.toLocaleString("fr-FR") + " " + monnaiePaiement;
+tr.appendChild(tdTotalAPayer);
     // Colonne : montant payé
 const tdMontantPaye = document.createElement("td");
 
