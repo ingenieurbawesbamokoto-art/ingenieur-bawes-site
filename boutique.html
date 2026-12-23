@@ -54,7 +54,7 @@ async function chargerFormationsPubliees() {
 
   const { data, error } = await supabaseClient
     .from("courses")
-    .select("title")
+    .select("title,price,currency")
     .eq("published", true)
     .order("title");
 
@@ -70,12 +70,20 @@ async function chargerFormationsPubliees() {
   optionInitiale.textContent = "Choisir une formation";
   select.appendChild(optionInitiale);
 
-  data.forEach(formation => {
-    const option = document.createElement("option");
-    option.value = formation.title;
-    option.textContent = formation.title;
-    select.appendChild(option);
-  });
+  
+data.forEach(formation => {
+  const option = document.createElement("option");
+
+  option.value = formation.title;
+
+  option.textContent =
+    formation.title + " — " +
+    Number(formation.price).toLocaleString("fr-FR") +
+    " " + formation.currency;
+
+  select.appendChild(option);
+});
+
 }
 
 document.addEventListener("DOMContentLoaded", chargerFormationsPubliees);
