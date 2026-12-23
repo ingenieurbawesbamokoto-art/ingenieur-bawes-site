@@ -532,7 +532,7 @@ async function chargerPrixFormations() {
   prixFormations = {};
 
   data.forEach(formation => {
-    prixFormations[formation.title] = {
+    prixFormations[(formation.title || "").trim().toLowerCase()] = {
       prix: Number(formation.price || 0),
       monnaie: formation.currency || "USD"
     };
@@ -615,7 +615,9 @@ function afficherDemandes(demandes){
   demandes.forEach(demande => {
     const tr = document.createElement("tr");
 
-const formation = prixFormations[demande.desired_course] || {
+const formation = prixFormations[
+  (demande.desired_course || "").trim().toLowerCase()
+] || {
   prix: 0,
   monnaie: demande.currency || "USD"
 };
