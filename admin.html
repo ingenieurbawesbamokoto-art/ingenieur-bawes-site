@@ -294,6 +294,39 @@ tbody tr:hover {
   }
 }
 
+/* Tableau admin : alignement et affichage mobile */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+th,
+td {
+  padding: 10px;
+  border: 1px solid #ddd;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  white-space: nowrap;
+}
+
+td {
+  overflow-wrap: anywhere;
+}
+
+td select,
+td input {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+td a {
+  white-space: nowrap;
+}
+
 
 </style>
 </head>
