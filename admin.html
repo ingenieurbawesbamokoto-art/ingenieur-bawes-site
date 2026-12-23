@@ -444,8 +444,7 @@ valeurs.forEach(valeur => {
   td.textContent = valeur || "";
   tr.appendChild(td);
 });
-
-
+    
   // Colonne Statut
   const tdStatut = document.createElement("td");
   const selectStatut = document.createElement("select");
@@ -492,6 +491,9 @@ valeurs.forEach(valeur => {
   // Colonne Paiement
   const tdPaiement = document.createElement("td");
   const selectPaiement = document.createElement("select");
+  const textePaiement = document.createElement("span");
+
+  textePaiement.className = "statutImpression";
 
   ["Non payé", "Acompte payé", "Partiellement payé", "Payé"].forEach(statut => {
     const option = document.createElement("option");
@@ -501,6 +503,7 @@ valeurs.forEach(valeur => {
   });
 
   selectPaiement.value = demande.payment_status || "Non payé";
+  textePaiement.textContent = selectPaiement.value;
 
   selectPaiement.addEventListener("change", async () => {
     const ancienStatut = demande.payment_status || "Non payé";
@@ -516,15 +519,17 @@ valeurs.forEach(valeur => {
     if (error) {
       alert("Erreur lors de l'enregistrement du paiement : " + error.message);
       selectPaiement.value = ancienStatut;
+      textePaiement.textContent = ancienStatut;
       return;
     }
 
     demande.payment_status = selectPaiement.value;
+    textePaiement.textContent = selectPaiement.value;
   });
 
   tdPaiement.appendChild(selectPaiement);
+  tdPaiement.appendChild(textePaiement);
   tr.appendChild(tdPaiement);
-
     
 // Colonne WhatsApp
 const tdWhatsApp = document.createElement("td");
