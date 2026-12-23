@@ -395,18 +395,20 @@ tbody tr:hover {
       <thead>
 
 
+
 <tr>
   <th>Nom</th>
   <th>WhatsApp</th>
   <th>Formation</th>
   <th>Monnaie</th>
   <th>Message</th>
+  <th>Modules sélectionnés</th>
+  <th>Total des modules</th>
   <th>Date</th>
   <th>Statut</th>
   <th>Paiement</th>
   <th>Action</th>
 </tr>
-
 
 
       </thead>
@@ -521,7 +523,7 @@ async function chargerDemandes(){
 
   const {data,error} = await supabaseClient
     .from("registration_requests")
-    .select("id,full_name,whatsapp,desired_course,currency,message,created_at,status,payment_status")
+    .select("id,full_name,whatsapp,desired_course,currency,message,created_at,status,payment_status,selected_modules,total_modules,modules_currency")
     .order("created_at",{ascending:false});
   
 if (error) {
@@ -588,17 +590,27 @@ function afficherDemandes(demandes){
   demandes.forEach(demande => {
     const tr = document.createElement("tr");
 
-    
+
 const valeurs = [
   demande.full_name,
   demande.whatsapp,
   demande.desired_course,
   demande.currency,
   demande.message,
+  Array.isArray(demande.selected_modules)
+    ? demande.selected_modules.map(module =>
+        module.nom + " : " +
+        Number(module.prix || 0).toLocaleString("fr-FR") +
+        " " + (module.monnaie || demande.modules_currency || "USD")
+      ).join(", ")
+    : "",
+  Number(demande.total_modules || 0).toLocaleString("fr-FR") +
+    " " + (demande.modules_currency || demande.currency || "USD"),
   demande.created_at
     ? new Date(demande.created_at).toLocaleString("fr-FR")
     : ""
 ];
+
 
 valeurs.forEach(valeur => {
   const td = document.createElement("td");
