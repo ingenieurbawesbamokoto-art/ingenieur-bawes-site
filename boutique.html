@@ -175,16 +175,19 @@ async function afficherDetailsFormation() {
     Number(module.price).toLocaleString("fr-FR") +
     " " + module.currency;
 
+  
   bloc.appendChild(prixModule);
 
   choixModule.addEventListener("change", calculerTotalModules);
   modules.appendChild(bloc);
-
+  });
 }
-   function calculerTotalModules() {
+
+function calculerTotalModules() {
   const modules = document.querySelectorAll(
     '#modulesFormation input[type="checkbox"]:checked'
   );
+
 
   let total = 0;
   let monnaie = "";
