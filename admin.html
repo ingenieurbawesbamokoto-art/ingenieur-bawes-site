@@ -405,9 +405,9 @@ tbody tr:hover {
   <th>Modules sélectionnés</th>
   <th>Total des modules</th>
   <th>Date</th>
+  <th>Montant payé</th>
+  <th>Solde restant</th>
   <th>Statut</th>
-  <th>Paiement</th>
-  <th>Action</th>
 </tr>
 
 
@@ -474,6 +474,7 @@ tbody tr:hover {
 
 <script>
   let toutesLesDemandes = [];
+  let prixFormations = {};
 const SUPABASE_URL =
 "https://roxtrumhnfvkjrspeyol.supabase.co";
 
@@ -510,10 +511,29 @@ function afficherDashboard(user){
   document.getElementById("welcome").textContent =
     "Connecté : " + user.email;
 
-  chargerDemandes();
-  chargerFormations();
+  chargerPrixFormations().then(() => chargerDemandes());
+chargerFormations();
 }
+async function chargerPrixFormations() {
+  const { data, error } = await supabaseClient
+    .from("courses")
+    .select("title,price,currency");
 
+  if (error) {
+    console.error("Erreur de chargement des prix :", error.message);
+    return;
+  }
+
+  prixFormations = {};
+
+  data.forEach(formation => {
+    prixFormations[formation.title] = {
+      prix: Number(formation.price || 0),
+      monnaie: formation.currency || "USD"
+    };
+  });
+}
+  
 async function chargerDemandes(){
   const status = document.getElementById("status");
   const liste = document.getElementById("liste");
@@ -523,7 +543,7 @@ async function chargerDemandes(){
 
   const {data,error} = await supabaseClient
     .from("registration_requests")
-    .select("id,full_name,whatsapp,desired_course,currency,message,created_at,status,payment_status,selected_modules,total_modules,modules_currency")
+    .select("id,full_name,whatsapp,desired_course,currency,message,created_at,status,payment_status,selected_modules,total_modules,modules_currency,amount_paid,payment_currency")
     .order("created_at",{ascending:false});
   
 if (error) {
@@ -590,7 +610,17 @@ function afficherDemandes(demandes){
   demandes.forEach(demande => {
     const tr = document.createElement("tr");
 
+const formation = prixFormations[demande.desired_course] || {
+  prix: 0,
+  monnaie: demande.currency || "USD"
+};
 
+const prixFormation = Number(formation.prix || 0);
+const totalModules = Number(demande.total_modules || 0);
+const totalAPayer = prixFormation + totalModules;
+const montantPaye = Number(demande.amount_paid || 0);
+const soldeRestant = Math.max(0, totalAPayer - montantPaye);
+const monnaiePaiement = formation.monnaie || "USD";
 const valeurs = [
   demande.full_name,
   demande.whatsapp,
@@ -617,6 +647,68 @@ valeurs.forEach(valeur => {
   td.textContent = valeur || "";
   tr.appendChild(td);
 });
+    // Colonne : montant payé
+const tdMontantPaye = document.createElement("td");
+
+const inputMontantPaye = document.createElement("input");
+inputMontantPaye.type = "number";
+inputMontantPaye.min = "0";
+inputMontantPaye.step = "0.01";
+inputMontantPaye.value = montantPaye;
+inputMontantPaye.style.width = "100px";
+
+const texteMonnaie = document.createElement("span");
+texteMonnaie.textContent = " " + monnaiePaiement;
+
+const tdSolde = document.createElement("td");
+tdSolde.textContent =
+  soldeRestant.toLocaleString("fr-FR") + " " + monnaiePaiement;
+
+tdMontantPaye.appendChild(inputMontantPaye);
+tdMontantPaye.appendChild(texteMonnaie);
+
+tr.appendChild(tdMontantPaye);
+tr.appendChild(tdSolde);
+
+   
+inputMontantPaye.addEventListener("change", async () => {
+  const nouveauMontant = Number(inputMontantPaye.value);
+
+  if (!Number.isFinite(nouveauMontant) || nouveauMontant < 0) {
+    alert("Veuillez saisir un montant valide.");
+    inputMontantPaye.value = montantPaye;
+    return;
+  }
+
+  inputMontantPaye.disabled = true;
+
+  const { error } = await supabaseClient
+    .from("registration_requests")
+    .update({
+      amount_paid: nouveauMontant,
+      payment_currency: monnaiePaiement
+    })
+    .eq("id", demande.id);
+
+  inputMontantPaye.disabled = false;
+
+  if (error) {
+    alert("Erreur d'enregistrement du paiement : " + error.message);
+    inputMontantPaye.value = montantPaye;
+    return;
+  }
+
+  demande.amount_paid = nouveauMontant;
+  demande.payment_currency = monnaiePaiement;
+
+  const nouveauSolde = Math.max(0, totalAPayer - nouveauMontant);
+
+  tdSolde.textContent =
+    nouveauSolde.toLocaleString("fr-FR") + " " + monnaiePaiement;
+
+  alert("Montant payé enregistré avec succès !");
+});
+ 
     
   // Colonne Statut
   const tdStatut = document.createElement("td");
@@ -703,7 +795,8 @@ valeurs.forEach(valeur => {
   tdPaiement.appendChild(selectPaiement);
   tdPaiement.appendChild(textePaiement);
   tr.appendChild(tdPaiement);
-    
+  
+  
 // Colonne WhatsApp
 const tdWhatsApp = document.createElement("td");
 const boutonWhatsApp = document.createElement("a");
