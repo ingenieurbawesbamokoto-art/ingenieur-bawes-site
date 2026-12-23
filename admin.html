@@ -655,14 +655,7 @@ const totalAPayer = prixFormation + totalModules;
 const montantPaye = Number(demande.amount_paid || 0);
 const soldeRestant = Math.max(0, totalAPayer - montantPaye);
 const monnaiePaiement = formation.monnaie || "USD";
-const valeurs = [
-  demande.full_name,
-  demande.whatsapp,
-  demande.desired_course,
-  demande.currency,
-  demande.message,
-  Array.isArray(demande.selected_modules)
-  
+
 const valeurs = [
   demande.full_name,
   demande.whatsapp,
