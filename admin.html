@@ -385,7 +385,7 @@ async function chargerDemandes(){
 
   const {data,error} = await supabaseClient
     .from("registration_requests")
-    .select("id,full_name,whatsapp,desired_course,currency,message,created_at,status")
+    .select("id,full_name,whatsapp,desired_course,currency,message,created_at,status,payment_status")
     .order("created_at",{ascending:false});
   
 if (error) {
