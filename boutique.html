@@ -117,7 +117,7 @@ async function afficherDetailsFormation() {
 
   const { data, error } = await supabaseClient
     .from("course_modules")
-    .select("title,description,price,currency")
+    .select("id,title,description,price,currency")
     .eq("course_id", formation.id)
     .order("sort_order");
 
@@ -138,34 +138,69 @@ async function afficherDetailsFormation() {
   }
 
   data.forEach((module, index) => {
-    const bloc = document.createElement("div");
-    bloc.style.cssText =
-      "padding:12px;margin:10px 0;background:white;" +
-      "border:1px solid #cfe2ff;border-radius:8px;";
+  
+  const bloc = document.createElement("div");
+  bloc.style.cssText =
+    "padding:12px;margin:10px 0;background:white;" +
+    "border:1px solid #cfe2ff;border-radius:8px;";
 
-    const nom = document.createElement("strong");
-    nom.textContent = (index + 1) + ". " + module.title;
-    bloc.appendChild(nom);
+  const choixModule = document.createElement("input");
+  choixModule.type = "checkbox";
+  choixModule.value = module.id;
+  choixModule.dataset.prix = module.price;
+  choixModule.dataset.monnaie = module.currency;
+  choixModule.style.marginRight = "10px";
 
-    if (module.description) {
-      const description = document.createElement("p");
-      description.textContent = module.description;
-      bloc.appendChild(description);
-    }
+  const nom = document.createElement("strong");
+  nom.textContent = module.title;
 
-    const prixModule = document.createElement("p");
-    prixModule.style.cssText =
-      "font-weight:bold;color:#2563eb;";
+  const ligneTitre = document.createElement("label");
+  ligneTitre.style.cursor = "pointer";
+  ligneTitre.append(choixModule, nom);
+  bloc.appendChild(ligneTitre);
 
-    prixModule.textContent =
-      "Prix du module : " +
-      Number(module.price).toLocaleString("fr-FR") +
-      " " + module.currency;
+  if (module.description) {
+    const description = document.createElement("p");
+    description.textContent = module.description;
+    bloc.appendChild(description);
+  }
 
-    bloc.appendChild(prixModule);
-    modules.appendChild(bloc);
-  });
+  const prixModule = document.createElement("p");
+  prixModule.style.cssText =
+    "font-weight:bold;color:#2563eb;margin-bottom:0;";
+
+  prixModule.textContent =
+    "Prix : " +
+    Number(module.price).toLocaleString("fr-FR") +
+    " " + module.currency;
+
+  bloc.appendChild(prixModule);
+
+  choixModule.addEventListener("change", calculerTotalModules);
+  modules.appendChild(bloc);
+
 }
+   function calculerTotalModules() {
+  const modules = document.querySelectorAll(
+    '#modulesFormation input[type="checkbox"]:checked'
+  );
+
+  let total = 0;
+  let monnaie = "";
+
+  modules.forEach(module => {
+    total += Number(module.dataset.prix || 0);
+    monnaie = module.dataset.monnaie || monnaie;
+  });
+
+  const prix = document.getElementById("prixDetailsFormation");
+
+  if (prix) {
+    prix.textContent =
+      total.toLocaleString("fr-FR") +
+      (monnaie ? " " + monnaie : "");
+  }
+}            
 
 document.addEventListener("DOMContentLoaded", chargerFormationsPubliees);
 </script>
