@@ -436,11 +436,7 @@ async function envoyerDemande(event){
 
     alert("Félicitations ! Votre demande a été enregistrée avec succès.");
 
-    if (ongletWhatsApp) {
-      ongletWhatsApp.location.href = lienWhatsApp;
-    } else {
-      window.location.href = lienWhatsApp;
-    }
+    window.location.assign(lienWhatsApp);
 
   } catch (erreur) {
     if (ongletWhatsApp) ongletWhatsApp.close();
