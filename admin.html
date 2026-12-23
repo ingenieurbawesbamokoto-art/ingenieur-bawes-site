@@ -919,7 +919,22 @@ async function chargerFormations() {
       await chargerFormations();
     });
 
-    actions.append(boutonModifier, boutonSupprimer);
+const boutonModules = document.createElement("button");
+boutonModules.type = "button";
+boutonModules.textContent = "📚 Gérer les modules";
+boutonModules.style.background = "#2563eb";
+boutonModules.style.color = "white";
+
+boutonModules.addEventListener("click", () => {
+  ouvrirGestionModules(formation);
+});
+
+actions.append(
+  boutonModifier,
+  boutonModules,
+  boutonSupprimer
+);
+
     tr.append(titre, prix, publication, actions);
     liste.appendChild(tr);
   });
@@ -1063,7 +1078,167 @@ function afficherGraphiqueFormations(demandes) {
     }
   });
 }
-  
+ 
+async function ouvrirGestionModules(formation) {
+  let continuer = true;
+
+  while (continuer) {
+    const { data, error } = await supabaseClient
+      .from("course_modules")
+      .select("id,title,description,price,currency,sort_order")
+      .eq("course_id", formation.id)
+      .order("sort_order");
+
+    if (error) {
+      alert("Erreur de chargement des modules : " + error.message);
+      return;
+    }
+
+    const liste = data.length
+      ? data.map((m, i) =>
+          (i + 1) + ". " + m.title + " — " +
+          m.price + " " + m.currency
+        ).join("\n")
+      : "Aucun module enregistré.";
+
+    const choix = prompt(
+      "📚 MODULES : " + formation.title + "\n\n" +
+      liste +
+      "\n\nTapez :\nA = Ajouter un module\n" +
+      "M = Modifier un module\nS = Supprimer un module\nQ = Quitter",
+      "A"
+    );
+
+    if (choix === null || choix.trim().toUpperCase() === "Q") {
+      continuer = false;
+      continue;
+    }
+
+    const action = choix.trim().toUpperCase();
+
+    if (action === "A") {
+      const titre = prompt("Nom du module :");
+      if (!titre || !titre.trim()) continue;
+
+      const description = prompt("Description du module :", "") || "";
+      const prixTexte = prompt("Prix du module :", "0");
+      if (prixTexte === null || prixTexte.trim() === "") continue;
+
+      const prix = Number(prixTexte.replace(",", "."));
+      if (!Number.isFinite(prix) || prix < 0) {
+        alert("Veuillez saisir un prix valide.");
+        continue;
+      }
+
+      const monnaie = prompt(
+        "Monnaie (USD, CDF, etc.) :",
+        formation.currency || "USD"
+      );
+
+      if (!monnaie || !monnaie.trim()) continue;
+
+      const { error: erreurAjout } = await supabaseClient
+        .from("course_modules")
+        .insert([{
+          course_id: formation.id,
+          title: titre.trim(),
+          description: description.trim(),
+          price: prix,
+          currency: monnaie.trim().toUpperCase(),
+          sort_order: data.length
+        }]);
+
+      if (erreurAjout) {
+        alert("Erreur d'ajout : " + erreurAjout.message);
+      } else {
+        alert("Module ajouté avec succès !");
+      }
+
+    } else if (action === "M") {
+      if (!data.length) {
+        alert("Aucun module à modifier.");
+        continue;
+      }
+
+      const numero = Number(prompt("Numéro du module à modifier :"));
+      const module = data[numero - 1];
+      if (!module) {
+        alert("Numéro invalide.");
+        continue;
+      }
+
+      const titre = prompt("Nom du module :", module.title);
+      if (titre === null || !titre.trim()) continue;
+
+      const description = prompt(
+        "Description :",
+        module.description || ""
+      );
+      if (description === null) continue;
+
+      const prixTexte = prompt("Prix :", String(module.price));
+      if (prixTexte === null || prixTexte.trim() === "") continue;
+
+      const prix = Number(prixTexte.replace(",", "."));
+      if (!Number.isFinite(prix) || prix < 0) {
+        alert("Veuillez saisir un prix valide.");
+        continue;
+      }
+
+      const monnaie = prompt("Monnaie :", module.currency);
+      if (!monnaie || !monnaie.trim()) continue;
+
+      const { error: erreurModification } = await supabaseClient
+        .from("course_modules")
+        .update({
+          title: titre.trim(),
+          description: description.trim(),
+          price: prix,
+          currency: monnaie.trim().toUpperCase()
+        })
+        .eq("id", module.id);
+
+      if (erreurModification) {
+        alert("Erreur de modification : " + erreurModification.message);
+      } else {
+        alert("Module modifié avec succès !");
+      }
+
+    } else if (action === "S") {
+      if (!data.length) {
+        alert("Aucun module à supprimer.");
+        continue;
+      }
+
+      const numero = Number(prompt("Numéro du module à supprimer :"));
+      const module = data[numero - 1];
+
+      if (!module) {
+        alert("Numéro invalide.");
+        continue;
+      }
+
+      if (!confirm("Supprimer le module « " + module.title + " » ?")) {
+        continue;
+      }
+
+      const { error: erreurSuppression } = await supabaseClient
+        .from("course_modules")
+        .delete()
+        .eq("id", module.id);
+
+      if (erreurSuppression) {
+        alert("Erreur de suppression : " + erreurSuppression.message);
+      } else {
+        alert("Module supprimé.");
+      }
+
+    } else {
+      alert("Choix invalide. Tapez A, M, S ou Q.");
+    }
+  }
+}
+ 
 </script>
 
 </body>
