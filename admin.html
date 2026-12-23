@@ -571,6 +571,7 @@ if (classement.length > 0) {
   }
 
 toutesLesDemandes = data;
+afficherGraphiqueFormations(data);
 
   status.textContent = data.length +
     " demande(s) d'inscription trouvée(s).";
@@ -997,7 +998,72 @@ function annulerModificationFormation() {
   document.getElementById("prixFormation").value = "0";
   document.getElementById("messageFormations").textContent = "";
 }
+let graphiqueFormations = null;
 
+function afficherGraphiqueFormations(demandes) {
+  const canvas = document.getElementById("graphiqueFormations");
+  const message = document.getElementById("messageGraphique");
+
+  if (!canvas || typeof Chart === "undefined") {
+    if (message) {
+      message.textContent = "Le graphique n'est pas disponible.";
+    }
+    return;
+  }
+
+  const comptage = {};
+
+  demandes.forEach(demande => {
+    const formation = (demande.desired_course || "").trim() || "Non précisée";
+    comptage[formation] = (comptage[formation] || 0) + 1;
+  });
+
+  const formations = Object.keys(comptage);
+  const nombres = formations.map(nom => comptage[nom]);
+
+  if (graphiqueFormations) {
+    graphiqueFormations.destroy();
+    graphiqueFormations = null;
+  }
+
+  if (formations.length === 0) {
+    message.textContent = "Aucune inscription à afficher pour le moment.";
+    return;
+  }
+
+  message.textContent = "";
+
+  graphiqueFormations = new Chart(canvas, {
+    type: "bar",
+    data: {
+      labels: formations,
+      datasets: [{
+        label: "Nombre d'inscriptions",
+        data: nombres,
+        backgroundColor: "#2563eb",
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          display: false
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: {
+            precision: 0
+          }
+        }
+      }
+    }
+  });
+}
+  
 </script>
 
 </body>
