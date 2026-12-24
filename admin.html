@@ -1132,8 +1132,24 @@ if (numero.length >= 8) {
 } else {
   tdWhatsApp.textContent = "Numéro invalide";
 }
-
 tr.appendChild(tdWhatsApp);
+
+// Colonne Actions
+const tdActions = document.createElement("td");
+
+// Bouton Modifier
+const boutonModifierInscription = document.createElement("button");
+boutonModifierInscription.type = "button";
+boutonModifierInscription.textContent = "✏️ Modifier";
+boutonModifierInscription.style.background = "#2563eb";
+boutonModifierInscription.style.color = "white";
+
+boutonModifierInscription.addEventListener("click", () => {
+  alert("Modification de l'inscription : " + demande.full_name);
+});
+
+tdActions.appendChild(boutonModifierInscription);
+tr.appendChild(tdActions);
 
 liste.appendChild(tr);
 
