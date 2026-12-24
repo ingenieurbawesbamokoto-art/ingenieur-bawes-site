@@ -767,6 +767,7 @@ async function connexion() {
   const message = document.getElementById("loginMessage");
 
   message.textContent = "Connexion en cours...";
+  alert("La fonction connexion() est bien lancée");
 
   if (!email || !password) {
     message.textContent = "Veuillez remplir tous les champs.";
