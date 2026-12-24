@@ -503,10 +503,39 @@ td a {
     }
 
     .bawes-section table {
-        font-size: 13px;
-    }
+    font-size: 13px;
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+}
+
+#rechercheInscriptions {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
 }
   
+  /* Présentation des montants BAWES */
+.montant-total {
+    font-weight: bold;
+    color: #1e40af;
+    background: #eff6ff;
+    white-space: nowrap;
+}
+
+.montant-paye {
+    font-weight: bold;
+    color: #15803d;
+    background: #f0fdf4;
+    white-space: nowrap;
+}
+
+.montant-solde {
+    font-weight: bold;
+    color: #dc2626;
+    background: #fef2f2;
+    white-space: nowrap;
+}
 
 </style>
 </head>
@@ -649,7 +678,7 @@ td a {
   <p id="messageGraphique"></p>
 </div>
 
-<div class="card">
+<div class="card bawes-section" id="rechercheInscriptions">
   <label for="rechercheDemandes">Rechercher une inscription</label>
   <input
     id="rechercheDemandes"
@@ -893,12 +922,13 @@ tr.appendChild(tdPrixFormation);
 
 // Total formation + modules
 const tdTotalAPayer = document.createElement("td");
+tdTotalAPayer.className = "montant-total"; 
 tdTotalAPayer.textContent =
   totalAPayer.toLocaleString("fr-FR") + " " + monnaiePaiement;
 tr.appendChild(tdTotalAPayer);
     // Colonne : montant payé
 const tdMontantPaye = document.createElement("td");
-
+tdMontantPaye.className = "montant-paye";
 const inputMontantPaye = document.createElement("input");
 inputMontantPaye.type = "number";
 inputMontantPaye.min = "0";
@@ -910,6 +940,7 @@ const texteMonnaie = document.createElement("span");
 texteMonnaie.textContent = " " + monnaiePaiement;
 
 const tdSolde = document.createElement("td");
+tdSolde.className = "montant-solde";
 tdSolde.textContent =
   soldeRestant.toLocaleString("fr-FR") + " " + monnaiePaiement;
 
