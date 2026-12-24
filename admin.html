@@ -1218,7 +1218,7 @@ boutonSupprimerInscription.addEventListener("click", async () => {
 }
 
   alert("Inscription supprimée avec succès !");
-  chargerDemandes();
+  await chargerDemandes();
 });
 
 tdActions.appendChild(boutonSupprimerInscription);
