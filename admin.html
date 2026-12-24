@@ -1286,16 +1286,30 @@ async function deconnexion(){
   document.getElementById("password").value = "";
 }
 
-async function verifierSession(){
-  const {data} = await supabaseClient.auth.getSession();
+async function verifierSession() {
+  const message = document.getElementById("loginMessage");
 
-  if(data.session){
-    afficherDashboard(data.session.user);
+  try {
+    const { data, error } = await supabaseClient.auth.getSession();
+
+    if (error) {
+      message.textContent = "Erreur de session : " + error.message;
+      return;
+    }
+
+    if (data.session) {
+      afficherDashboard(data.session.user);
+    } else {
+      console.log("Aucune session administrateur active.");
+    }
+
+  } catch (error) {
+    message.textContent =
+      "Erreur technique de session : " + error.message;
   }
 }
 
 verifierSession();
-  
 function exporterInscriptions() {
   const tableau = document.getElementById("liste");
 
