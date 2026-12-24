@@ -758,23 +758,44 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY
 );
-
-async function connexion(){
+async function connexion() {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
   const message = document.getElementById("loginMessage");
 
   message.textContent = "Connexion en cours...";
 
-  const {data,error} = await supabaseClient.auth
-    .signInWithPassword({email,password});
-
-  if(error){
-    message.textContent = "Erreur : " + error.message;
+  if (!email || !password) {
+    message.textContent = "Veuillez remplir tous les champs.";
     return;
   }
 
-  afficherDashboard(data.user);
+  try {
+    const { data, error } = await supabaseClient.auth
+      .signInWithPassword({
+        email: email,
+        password: password
+      });
+
+    if (error) {
+      message.textContent = "Erreur : " + error.message;
+      return;
+    }
+
+    if (!data.user) {
+      message.textContent = "Utilisateur non trouvé.";
+      return;
+    }
+
+    message.textContent = "Connexion réussie !";
+
+    afficherDashboard(data.user);
+
+  } catch (error) {
+    message.textContent =
+      "Erreur technique : " + error.message;
+  }
+}
 }
 
 function afficherDashboard(user){
