@@ -871,29 +871,7 @@ async function chargerDemandes() {
   // Actualiser le tableau
   afficherDemandes(toutesLesDemandes);
 
-  status.textContent =
-    toutesLesDemandes.length +
-    " demande(s) d'inscription trouvée(s).";
-}
-
-}
-
-
-  if(error){
-    status.textContent =
-      "Erreur de lecture : " + error.message +
-      " Vérifiez la politique RLS de lecture.";
-    return;
-  }
-
-toutesLesDemandes = data;
-afficherGraphiqueFormations(data);
-
-  status.textContent = data.length +
-    " demande(s) d'inscription trouvée(s).";
-
-  afficherDemandes(toutesLesDemandes);
-
+  
   
 }
 
