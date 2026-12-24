@@ -1180,6 +1180,37 @@ boutonModifierInscription.addEventListener("click", async () => {
 });
 
 tdActions.appendChild(boutonModifierInscription);
+// Bouton Supprimer
+const boutonSupprimerInscription = document.createElement("button");
+boutonSupprimerInscription.type = "button";
+boutonSupprimerInscription.textContent = "🗑️ Supprimer";
+boutonSupprimerInscription.style.background = "#dc2626";
+boutonSupprimerInscription.style.color = "white";
+
+boutonSupprimerInscription.addEventListener("click", async () => {
+  const confirmation = confirm(
+    "Voulez-vous vraiment supprimer l'inscription de " +
+    demande.full_name + " ? Cette action est irréversible."
+  );
+
+  if (!confirmation) return;
+
+  const { error } = await supabase
+    .from("registration_requests")
+    .delete()
+    .eq("id", demande.id);
+
+  if (error) {
+    alert("Erreur de suppression : " + error.message);
+    return;
+  }
+
+  alert("Inscription supprimée avec succès !");
+  chargerDemandes();
+});
+
+tdActions.appendChild(boutonSupprimerInscription);
+    
 tr.appendChild(tdActions);
 
 liste.appendChild(tr);
