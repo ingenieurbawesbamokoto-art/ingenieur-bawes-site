@@ -1160,17 +1160,17 @@ boutonModifierInscription.addEventListener("click", async () => {
   );
   if (statut === null) return;
 
-  const { error } = await supabaseClient
-    .from("registration_requests")
-    .update({
-      full_name: nom,
-      whatsapp: whatsapp,
-      desired_course: formation,
-      status: statut
-    })
-    .eq("id", demande.id); statut
-    })
-    .eq("id", demande.id);
+  
+const { error } = await supabaseClient
+  .from("registration_requests")
+  .update({
+    full_name: nom,
+    whatsapp: whatsapp,
+    desired_course: formation,
+    status: statut
+  })
+  .eq("id", demande.id);
+
 
   if (error) {
   alert(
