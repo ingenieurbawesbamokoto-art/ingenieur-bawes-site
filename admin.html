@@ -1171,9 +1171,14 @@ boutonModifierInscription.addEventListener("click", async () => {
     .eq("id", demande.id);
 
   if (error) {
-    alert("Erreur lors de la modification : " + error.message);
-    return;
-  }
+  alert(
+    "ÉCHEC DE MODIFICATION\n\n" +
+    error.message + "\n\n" +
+    error.details + "\n\n" +
+    error.hint
+  );
+  return;
+}
 
   alert("Inscription modifiée avec succès !");
   chargerDemandes();
@@ -1201,9 +1206,14 @@ boutonSupprimerInscription.addEventListener("click", async () => {
     .eq("id", demande.id);
 
   if (error) {
-    alert("Erreur de suppression : " + error.message);
-    return;
-  }
+  alert(
+    "ÉCHEC DE SUPPRESSION\n\n" +
+    error.message + "\n\n" +
+    error.details + "\n\n" +
+    error.hint
+  );
+  return;
+}
 
   alert("Inscription supprimée avec succès !");
   chargerDemandes();
