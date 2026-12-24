@@ -806,55 +806,76 @@ async function chargerPrixFormations() {
     };
   });
 }
-  
-async function chargerDemandes(){
+
+async function chargerDemandes() {
   const status = document.getElementById("status");
   const liste = document.getElementById("liste");
 
   status.textContent = "Chargement des inscriptions...";
   liste.replaceChildren();
 
-  const {data,error} = await supabaseClient
+  const { data, error } = await supabaseClient
     .from("registration_requests")
     .select("id,full_name,whatsapp,desired_course,currency,message,created_at,status,payment_status,selected_modules,total_modules,modules_currency,amount_paid,payment_currency")
-    .order("created_at",{ascending:false});
-  
-if (error) {
-  status.textContent = "Erreur de lecture : " + error.message;
-  return;
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    status.textContent = "Erreur de lecture : " + error.message;
+    return;
+  }
+
+  // Actualiser les données
+  toutesLesDemandes = data || [];
+
+  // Actualiser le nombre total
+  document.getElementById("totalInscriptions").textContent =
+    toutesLesDemandes.length;
+
+  // Compter les inscriptions par formation
+  const compteFormations = {};
+
+  toutesLesDemandes.forEach(demande => {
+    const formation = demande.desired_course || "Non précisée";
+    compteFormations[formation] =
+      (compteFormations[formation] || 0) + 1;
+  });
+
+  const classement = Object.entries(compteFormations)
+    .sort((a, b) => b[1] - a[1]);
+
+  const formationPopulaire =
+    document.getElementById("formationPopulaire");
+
+  const statsFormations =
+    document.getElementById("statsFormations");
+
+  statsFormations.replaceChildren();
+
+  if (classement.length > 0) {
+    formationPopulaire.textContent =
+      classement[0][0] + " (" + classement[0][1] + ")";
+
+    classement.forEach(([formation, nombre]) => {
+      const li = document.createElement("li");
+      li.textContent =
+        formation + " : " + nombre + " inscription(s)";
+      statsFormations.appendChild(li);
+    });
+  } else {
+    formationPopulaire.textContent = "Aucune inscription";
+  }
+
+  // Actualiser le graphique
+  afficherGraphiqueFormations(toutesLesDemandes);
+
+  // Actualiser le tableau
+  afficherDemandes(toutesLesDemandes);
+
+  status.textContent =
+    toutesLesDemandes.length +
+    " demande(s) d'inscription trouvée(s).";
 }
 
-// Calculer le nombre total d'inscriptions
-document.getElementById("totalInscriptions").textContent = data.length;
-
-// Compter les inscriptions par formation
-const compteFormations = {};
-
-data.forEach(demande => {
-  const formation = demande.desired_course || "Non précisée";
-  compteFormations[formation] = (compteFormations[formation] || 0) + 1;
-});
-
-// Afficher les formations les plus demandées
-const classement = Object.entries(compteFormations)
-  .sort((a, b) => b[1] - a[1]);
-
-const formationPopulaire = document.getElementById("formationPopulaire");
-const statsFormations = document.getElementById("statsFormations");
-
-statsFormations.innerHTML = "";
-
-if (classement.length > 0) {
-  formationPopulaire.textContent =
-    classement[0][0] + " (" + classement[0][1] + ")";
-
-  classement.forEach(([formation, nombre]) => {
-    const li = document.createElement("li");
-    li.textContent = formation + " : " + nombre + " inscription(s)";
-    statsFormations.appendChild(li);
-  });
-} else {
-  formationPopulaire.textContent = "Aucune inscription";
 }
 
 
