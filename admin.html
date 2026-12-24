@@ -1222,11 +1222,11 @@ boutonSupprimerInscription.addEventListener("click", async () => {
   );
 
   if (!confirmation) return;
-
-  const { error } = await supabaseClient
+const { data, error } = await supabaseClient
     .from("registration_requests")
     .delete()
-    .eq("id", demande.id);
+.eq("id", demande.id)
+.select("id");
 
   if (error) {
   alert(
@@ -1235,6 +1235,10 @@ boutonSupprimerInscription.addEventListener("click", async () => {
     error.details + "\n\n" +
     error.hint
   );
+  return;
+}
+  if (!data || data.length === 0) {
+  alert("Aucune inscription n'a été supprimée. Vérifiez l'identifiant et les permissions.");
   return;
 }
 
