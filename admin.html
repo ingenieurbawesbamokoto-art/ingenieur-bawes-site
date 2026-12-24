@@ -1144,8 +1144,39 @@ boutonModifierInscription.textContent = "✏️ Modifier";
 boutonModifierInscription.style.background = "#2563eb";
 boutonModifierInscription.style.color = "white";
 
-boutonModifierInscription.addEventListener("click", () => {
-  alert("Modification de l'inscription : " + demande.full_name);
+boutonModifierInscription.addEventListener("click", async () => {
+  const nom = prompt("Nom complet :", demande.full_name);
+  if (nom === null) return;
+
+  const whatsapp = prompt("Numéro WhatsApp :", demande.whatsapp);
+  if (whatsapp === null) return;
+
+  const formation = prompt("Formation :", demande.desired_course);
+  if (formation === null) return;
+
+  const statut = prompt(
+    "Statut (Nouveau, Contacté, Inscrit, Terminé) :",
+    demande.status
+  );
+  if (statut === null) return;
+
+  const { error } = await supabase
+    .from("registration_requests")
+    .update({
+      full_name: nom,
+      whatsapp: whatsapp,
+      desired_course: formation,
+      status: statut
+    })
+    .eq("id", demande.id);
+
+  if (error) {
+    alert("Erreur lors de la modification : " + error.message);
+    return;
+  }
+
+  alert("Inscription modifiée avec succès !");
+  chargerDemandes();
 });
 
 tdActions.appendChild(boutonModifierInscription);
