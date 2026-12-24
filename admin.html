@@ -355,6 +355,108 @@ td a {
         grid-template-columns: repeat(3, 1fr);
     }
 }
+.dashboard-header {
+    background: linear-gradient(135deg, #071a33, #123b68);
+    color: white;
+    padding: 25px 20px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    border-left: 5px solid #d4af37;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.15);
+}
+
+.dashboard-header h2 {
+    margin: 0 0 10px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.dashboard-header p {
+    margin: 0;
+    color: #e0e8f2;
+    font-size: 14px;
+}
+  .bawes-section {
+    border-top: 4px solid #d4af37;
+    border-radius: 15px;
+    padding: 22px;
+    margin-top: 25px;
+    background: #ffffff;
+    box-shadow: 0 6px 20px rgba(7, 26, 51, 0.08);
+}
+
+.bawes-section h2 {
+    color: #102b50;
+    font-weight: bold;
+}
+
+.bawes-section p {
+    color: #5b6472;
+    line-height: 1.6;
+}
+.bawes-section button {
+    background: linear-gradient(135deg, #102b50, #1d4778);
+    color: white;
+    border: 1px solid #d4af37;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.bawes-section button:hover {
+    background: #d4af37;
+    color: #071a33;
+    transform: translateY(-2px);
+}
+.bawes-section input,
+.bawes-section textarea,
+.bawes-section select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #d0d7e2;
+    border-radius: 9px;
+    background: #f8fafc;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.bawes-section input:focus,
+.bawes-section textarea:focus,
+.bawes-section select:focus {
+    border-color: #d4af37;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+}  
+.bawes-section table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: white;
+}
+
+.bawes-section th {
+    background: #102b50;
+    color: white;
+    padding: 13px;
+    text-align: left;
+}
+
+.bawes-section td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.bawes-section tr:hover {
+    background: #f1f5f9;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    border-radius: 10px;
+}
+  
 
 </style>
 </head>
@@ -387,12 +489,15 @@ td a {
 </section>
 
 <section class="card hidden" id="dashboard">
-  <h2>📋 Tableau de bord</h2>
+  <div class="dashboard-header">
+  <h2>📊 BAWES DIGITAL ACADEMY</h2>
+  <p>Administration et gestion de votre plateforme de formation</p>
+</div>
 
   <p id="welcome"></p>
   
 
-<div class="card" id="gestionFormations">
+<div class="card bawes-section" id="gestionFormations">
   <h2>🎓 Gestion des formations</h2>
   <p>Ajoutez et gérez les formations de BAWES DIGITAL ACADEMY.</p>
 
