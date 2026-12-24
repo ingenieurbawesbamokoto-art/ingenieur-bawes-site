@@ -326,7 +326,35 @@ td input {
 td a {
   white-space: nowrap;
 }
+/* Organisation professionnelle des boutons BAWES */
+.bawes-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+}
 
+.bawes-buttons button {
+    width: 100%;
+    padding: 14px 10px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #102b50;
+    color: white;
+    border: 1px solid #d4af37;
+}
+
+.bawes-buttons button:hover {
+    background: #1d4778;
+}
+
+@media (min-width: 768px) {
+    .bawes-buttons {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
 
 </style>
 </head>
@@ -412,6 +440,7 @@ td a {
     </table>
   </div>
 </div>
+<div class="bawes-buttons">
 
   <button onclick="chargerDemandes()">
     Actualiser les inscriptions
@@ -420,6 +449,8 @@ td a {
   <button class="logout" onclick="deconnexion()">
     Se déconnecter
   </button>
+
+</div>
 
   <div id="status"></div>
 
