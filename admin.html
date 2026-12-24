@@ -1160,13 +1160,15 @@ boutonModifierInscription.addEventListener("click", async () => {
   );
   if (statut === null) return;
 
-  const { error } = await supabase
+  const { error } = await supabaseClient
     .from("registration_requests")
     .update({
       full_name: nom,
       whatsapp: whatsapp,
       desired_course: formation,
       status: statut
+    })
+    .eq("id", demande.id); statut
     })
     .eq("id", demande.id);
 
@@ -1200,7 +1202,7 @@ boutonSupprimerInscription.addEventListener("click", async () => {
 
   if (!confirmation) return;
 
-  const { error } = await supabase
+  const { error } = await supabaseClient
     .from("registration_requests")
     .delete()
     .eq("id", demande.id);
