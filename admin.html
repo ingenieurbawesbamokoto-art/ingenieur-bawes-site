@@ -536,6 +536,32 @@ td a {
     background: #fef2f2;
     white-space: nowrap;
 }
+/* Sélecteur de statut de paiement */
+.bawes-payment-select {
+    width: 100%;
+    min-width: 150px;
+    padding: 10px;
+    border: 2px solid #d4af37;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1e293b;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+}
+  /* Champ de saisie du montant payé */
+.bawes-amount-input {
+    width: 110px !important;
+    padding: 10px;
+    border: 2px solid #16a34a;
+    border-radius: 8px;
+    background: #f0fdf4;
+    color: #166534;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+}
+  
 
 </style>
 </head>
@@ -930,6 +956,7 @@ tr.appendChild(tdTotalAPayer);
 const tdMontantPaye = document.createElement("td");
 tdMontantPaye.className = "montant-paye";
 const inputMontantPaye = document.createElement("input");
+inputMontantPaye.className = "bawes-amount-input"; 
 inputMontantPaye.type = "number";
 inputMontantPaye.min = "0";
 inputMontantPaye.step = "0.01";
@@ -1036,6 +1063,7 @@ inputMontantPaye.addEventListener("change", async () => {
   // Colonne Paiement
   const tdPaiement = document.createElement("td");
   const selectPaiement = document.createElement("select");
+   selectPaiement.className = "bawes-payment-select"; 
   const textePaiement = document.createElement("span");
 
   textePaiement.className = "statutImpression";
