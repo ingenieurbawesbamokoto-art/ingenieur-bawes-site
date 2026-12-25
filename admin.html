@@ -764,9 +764,9 @@ td a {
   <label for="password">Mot de passe</label>
   <input id="password" type="password" required
          placeholder="Votre mot de passe">
-  
-<button type="button" onclick="alert(typeof window.connexion)">
-  TEST CONNEXION
+
+  <button type="button" onclick="connexion()">
+  Se connecter
 </button>
   
 
@@ -1116,6 +1116,7 @@ alert("LA FONCTION CONNEXION EST APPELÉE !");
       "ERREUR TECHNIQUE : " + e.message;
   }
 }
+  window.connexion = connexion;
 
 function afficherDashboard(user){
   document.getElementById("login").classList.add("hidden");
