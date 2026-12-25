@@ -2231,12 +2231,28 @@ async function chargerPaiements() {
 }
 
   
+
 async function modifierStatutPaiement(id, nouveauStatut) {
   const message = document.getElementById("messagePaiements");
 
   message.textContent = "Modification du statut en cours...";
 
-  const { error } = await supabaseClient
+  // 1. Récupérer les informations de la transaction
+  const { data: paiement, error: erreurLecture } =
+    await supabaseClient
+      .from("payment_transactions")
+      .select("registration_id, amount, currency")
+      .eq("id", id)
+      .single();
+
+  if (erreurLecture) {
+    message.textContent =
+      "Erreur de lecture : " + erreurLecture.message;
+    return;
+  }
+
+  // 2. Modifier le statut de la transaction
+  const { error: erreurPaiement } = await supabaseClient
     .from("payment_transactions")
     .update({
       payment_status: nouveauStatut,
@@ -2247,19 +2263,39 @@ async function modifierStatutPaiement(id, nouveauStatut) {
     })
     .eq("id", id);
 
-  if (error) {
+  if (erreurPaiement) {
     message.textContent =
-      "Erreur de modification : " + error.message;
+      "Erreur de modification : " + erreurPaiement.message;
     await chargerPaiements();
     return;
   }
 
+  // 3. Synchroniser le dossier si le paiement est réussi
+  if (nouveauStatut === "successful") {
+    const { error: erreurInscription } = await supabaseClient
+      .from("registration_requests")
+      .update({
+        payment_status: "paid",
+        amount_paid: paiement.amount,
+        payment_currency: paiement.currency
+      })
+      .eq("id", paiement.registration_id);
+
+    if (erreurInscription) {
+      message.textContent =
+        "Transaction réussie, mais erreur de synchronisation du dossier : " +
+        erreurInscription.message;
+      await chargerPaiements();
+      return;
+    }
+  }
+
   message.textContent =
-    "Statut de la transaction mis à jour : " +
-    nouveauStatut.toUpperCase();
+    "Statut mis à jour : " + nouveauStatut.toUpperCase();
 
   await chargerPaiements();
 }
+
 
 
 
