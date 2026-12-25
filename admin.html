@@ -905,6 +905,7 @@ td a {
           <th>Devise</th>
           <th>Statut</th>
           <th>Date</th>
+          <th>Action</th>
         </tr>
       </thead>
       <tbody id="listePaiements">
@@ -2149,12 +2150,12 @@ async function ouvrirGestionModules(formation) {
   window.print();
 }
 
+
 async function chargerPaiements() {
   const liste = document.getElementById("listePaiements");
   const message = document.getElementById("messagePaiements");
 
   liste.innerHTML = "";
-
   message.textContent = "Chargement des transactions...";
 
   try {
@@ -2171,8 +2172,7 @@ async function chargerPaiements() {
 
     if (!data || data.length === 0) {
       liste.innerHTML =
-        '<tr><td colspan="7">Aucun paiement enregistré.</td></tr>';
-
+        '<tr><td colspan="8">Aucun paiement enregistré.</td></tr>';
       message.textContent = "0 transaction trouvée.";
       return;
     }
@@ -2196,6 +2196,28 @@ async function chargerPaiements() {
         tr.appendChild(td);
       });
 
+      const tdAction = document.createElement("td");
+      const selectStatut = document.createElement("select");
+
+      ["pending", "successful", "failed", "cancelled"].forEach((statut) => {
+        const option = document.createElement("option");
+        option.value = statut;
+        option.textContent = statut.toUpperCase();
+        selectStatut.appendChild(option);
+      });
+
+      selectStatut.value = paiement.payment_status;
+
+      selectStatut.onchange = async function () {
+        await modifierStatutPaiement(
+          paiement.id,
+          selectStatut.value
+        );
+      };
+
+      tdAction.appendChild(selectStatut);
+      tr.appendChild(tdAction);
+
       liste.appendChild(tr);
     });
 
@@ -2207,6 +2229,39 @@ async function chargerPaiements() {
       "Erreur technique : " + error.message;
   }
 }
+
+  
+async function modifierStatutPaiement(id, nouveauStatut) {
+  const message = document.getElementById("messagePaiements");
+
+  message.textContent = "Modification du statut en cours...";
+
+  const { error } = await supabaseClient
+    .from("payment_transactions")
+    .update({
+      payment_status: nouveauStatut,
+      confirmed_at:
+        nouveauStatut === "successful"
+          ? new Date().toISOString()
+          : null
+    })
+    .eq("id", id);
+
+  if (error) {
+    message.textContent =
+      "Erreur de modification : " + error.message;
+    await chargerPaiements();
+    return;
+  }
+
+  message.textContent =
+    "Statut de la transaction mis à jour : " +
+    nouveauStatut.toUpperCase();
+
+  await chargerPaiements();
+}
+
+
 
   
 function afficherFormulairePaiement() {
