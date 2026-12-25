@@ -767,7 +767,6 @@ async function connexion() {
   const message = document.getElementById("loginMessage");
 
   message.textContent = "Connexion en cours...";
-  alert("La fonction connexion() est bien lancée");
 
   if (!email || !password) {
     message.textContent = "Veuillez remplir tous les champs.";
@@ -775,30 +774,33 @@ async function connexion() {
   }
 
   try {
-    const { data, error } = await supabaseClient.auth
-      .signInWithPassword({
-        email: email,
-        password: password
-      });
+    message.textContent = "Contact de Supabase...";
 
-    if (error) {
-      message.textContent = "Erreur : " + error.message;
+    const resultat = await supabaseClient.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    message.textContent = "Réponse Supabase reçue.";
+
+    if (resultat.error) {
+      message.textContent =
+        "ERREUR SUPABASE : " + resultat.error.message;
       return;
     }
-    alert("Connexion Supabase réussie !");
 
-    if (!data.user) {
+    if (!resultat.data.user) {
       message.textContent = "Utilisateur non trouvé.";
       return;
     }
 
     message.textContent = "Connexion réussie !";
 
-    afficherDashboard(data.user);
+    afficherDashboard(resultat.data.user);
 
-  } catch (error) {
+  } catch (e) {
     message.textContent =
-      "Erreur technique : " + error.message;
+      "ERREUR TECHNIQUE : " + e.message;
   }
 }
 
