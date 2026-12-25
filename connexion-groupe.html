@@ -58,6 +58,26 @@ form.addEventListener("submit", async function(e){
   try{
     const {data, error} = await client.auth.signInWithPassword({email, password});
     if(error) throw error;
+
+    async function motDePasseOublie() {
+  const email = document.getElementById("email").value.trim();
+
+  if (!email) {
+    alert("Entre d'abord ton adresse e-mail.");
+    return;
+  }
+
+  const { error } = await client.auth.resetPasswordForEmail(email, {
+    redirectTo: "https://ingenieurbawesbamokoto-art.github.io/ingenieur-bawes-site/connexion-groupe.html"
+  });
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  alert("Un lien de réinitialisation a été envoyé à ton adresse e-mail.");
+}
     if(!data.session || !data.user) throw new Error("Session de connexion non créée.");
     afficherMessage("Connexion réussie. Ouverture de l’espace de direction…", "success");
     setTimeout(()=>{ window.location.href = "direction-groupe.html"; }, 700);
