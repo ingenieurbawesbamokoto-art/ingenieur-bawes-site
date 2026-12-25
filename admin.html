@@ -1395,12 +1395,13 @@ inputMontantPaye.addEventListener("change", async () => {
   tdStatut.appendChild(texteStatut);
   tr.appendChild(tdStatut);
 
+  
   // Colonne Paiement
   const tdPaiement = document.createElement("td");
   const selectPaiement = document.createElement("select");
-   selectPaiement.className = "bawes-payment-select"; 
-  const textePaiement = document.createElement("span");
+  selectPaiement.className = "bawes-payment-select";
 
+  const textePaiement = document.createElement("span");
   textePaiement.className = "statutImpression";
 
   ["Non payé", "Acompte payé", "Partiellement payé", "Payé"].forEach(statut => {
@@ -1410,11 +1411,26 @@ inputMontantPaye.addEventListener("change", async () => {
     selectPaiement.appendChild(option);
   });
 
-  selectPaiement.value = demande.payment_status || "Non payé";
-  textePaiement.textContent = selectPaiement.value;
+  function determinerStatutPaiement() {
+    if (montantPaye <= 0) {
+      return "Non payé";
+    }
+
+    if (montantPaye >= totalAPayer && totalAPayer > 0) {
+      return "Payé";
+    }
+
+    return "Partiellement payé";
+  }
+
+  const statutAutomatique = determinerStatutPaiement();
+
+  selectPaiement.value = statutAutomatique;
+  textePaiement.textContent = statutAutomatique;
 
   selectPaiement.addEventListener("change", async () => {
     const ancienStatut = demande.payment_status || "Non payé";
+
     selectPaiement.disabled = true;
 
     const { error } = await supabaseClient
@@ -1438,7 +1454,7 @@ inputMontantPaye.addEventListener("change", async () => {
   tdPaiement.appendChild(selectPaiement);
   tdPaiement.appendChild(textePaiement);
   tr.appendChild(tdPaiement);
-  
+
   
 // Colonne WhatsApp
 const tdWhatsApp = document.createElement("td");
