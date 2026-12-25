@@ -244,6 +244,72 @@ a{color:#075bbb}
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
+  /* Organisation des sections BAWES */
+
+  .dashboard-header {
+    text-align: center !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+    margin-bottom: 8px !important;
+  }
+
+  .bawes-section,
+  .card {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  form {
+    display: none !important;
+  }
+
+  .table-wrap {
+    width: 100% !important;
+    overflow: visible !important;
+  }
+
+  table {
+    page-break-inside: auto !important;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+
+  tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+}
+
+  
+  /* Optimisation du graphique à l'impression */
+
+#graphiqueInscriptions {
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+  padding: 5px !important;
+  margin: 5px 0 !important;
+}
+
+#graphiqueInscriptions h2 {
+  font-size: 11px !important;
+  margin: 4px 0 !important;
+}
+
+#graphiqueInscriptions p {
+  font-size: 8px !important;
+  margin: 3px 0 !important;
+}
+
+#graphiqueInscriptions div {
+  height: 150px !important;
+  max-height: 150px !important;
+}
+
+#graphiqueFormations {
+  max-height: 150px !important;
 }
 
 
