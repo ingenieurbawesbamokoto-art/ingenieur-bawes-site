@@ -832,6 +832,38 @@ td a {
     </table>
   </div>
 </div>
+
+<div class="card bawes-section" id="gestionPaiements">
+  <h2>💳 GESTION DES PAIEMENTS ÉLECTRONIQUES</h2>
+  <p>Suivi des paiements des apprenants de BAWES DIGITAL ACADEMY.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Référence</th>
+          <th>Apprenant</th>
+          <th>Moyen de paiement</th>
+          <th>Montant</th>
+          <th>Devise</th>
+          <th>Statut</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody id="listePaiements">
+        <tr>
+          <td colspan="7">Chargement des paiements...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p id="messagePaiements"></p>
+</div>
+
+
+
+  
 <div class="bawes-buttons">
 
   <button onclick="chargerDemandes()">
@@ -1027,10 +1059,11 @@ function afficherDashboard(user){
 
   document.getElementById("welcome").textContent =
     "Connecté : " + user.email;
-
-  chargerPrixFormations().then(() => chargerDemandes());
+chargerPrixFormations().then(() => chargerDemandes());
 chargerFormations();
+chargerPaiements();
 }
+
 async function chargerPrixFormations() {
   const { data, error } = await supabaseClient
     .from("courses")
@@ -2058,6 +2091,67 @@ async function ouvrirGestionModules(formation) {
 
   window.print();
 }
+
+async function chargerPaiements() {
+  const liste = document.getElementById("listePaiements");
+  const message = document.getElementById("messagePaiements");
+
+  liste.innerHTML = "";
+
+  message.textContent = "Chargement des transactions...";
+
+  try {
+    const { data, error } = await supabaseClient
+      .from("payment_transactions")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      message.textContent =
+        "Erreur de chargement : " + error.message;
+      return;
+    }
+
+    if (!data || data.length === 0) {
+      liste.innerHTML =
+        '<tr><td colspan="7">Aucun paiement enregistré.</td></tr>';
+
+      message.textContent = "0 transaction trouvée.";
+      return;
+    }
+
+    data.forEach((paiement) => {
+      const tr = document.createElement("tr");
+
+      const valeurs = [
+        paiement.transaction_reference,
+        paiement.student_name,
+        paiement.payment_method,
+        Number(paiement.amount).toLocaleString("fr-FR"),
+        paiement.currency,
+        paiement.payment_status,
+        new Date(paiement.created_at).toLocaleString("fr-FR")
+      ];
+
+      valeurs.forEach((valeur) => {
+        const td = document.createElement("td");
+        td.textContent = valeur ?? "";
+        tr.appendChild(td);
+      });
+
+      liste.appendChild(tr);
+    });
+
+    message.textContent =
+      data.length + " transaction(s) trouvée(s).";
+
+  } catch (error) {
+    message.textContent =
+      "Erreur technique : " + error.message;
+  }
+}
+
+  
  
 </script>
 
