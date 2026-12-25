@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Vérification de paiement | BAWES DIGITAL ACADEMY</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #eef2f7;
+      color: #222;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 40px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    h1 {
+      color: #123b70;
+      font-size: 24px;
+    }
+
+    h2 {
+      color: #123b70;
+      margin-top: 30px;
+    }
+
+    .resultat {
+      margin-top: 25px;
+      padding: 20px;
+      border-radius: 10px;
+      background: #f5f7fa;
+      text-align: left;
+    }
+
+    .success {
+      color: #13803d;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .error {
+      color: #c62828;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .ligne {
+      margin: 12px 0;
+    }
+
+    .footer {
+      margin-top: 25px;
+      font-size: 13px;
+      color: #777;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>BAWES DIGITAL ACADEMY</h1>
+
+  <p>FORMATION • INFORMATIQUE • TECHNOLOGIES NUMÉRIQUES</p>
+
+  <h2>VÉRIFICATION DU PAIEMENT</h2>
+
+  <div id="message">
+    Vérification de la transaction en cours...
+  </div>
+
+  <div id="resultat" class="resultat" style="display:none;"></div>
+
+  <div class="footer">
+    Système officiel de vérification des reçus BAWES DIGITAL ACADEMY
+  </div>
+
+</div>
+
+<script>
+const SUPABASE_URL =
+  "https://roxtrumhnfvkjrspeyol.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_n4gkHNv7XbQt4ivMwVDylA_c_xpyjT1";
+
+async function verifierPaiement() {
+
+  const message = document.getElementById("message");
+  const resultat = document.getElementById("resultat");
+
+  const reference =
+    new URLSearchParams(window.location.search).get("ref");
+
+  if (!reference) {
+    message.innerHTML =
+      '<p class="error">Aucune référence de paiement fournie.</p>';
+    return;
+  }
+
+  try {
+
+    const response = await fetch(
+      SUPABASE_URL +
+      "/functions/v1/verifier-paiement?ref=" +
+      encodeURIComponent(reference),
+      {
+        method: "GET",
+        headers: {
+          "apikey": SUPABASE_KEY
+        }
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.verified) {
+      message.innerHTML =
+        '<p class="error">PAIEMENT INTROUVABLE</p>' +
+        '<p>Cette référence n’a pas été retrouvée dans la base officielle.</p>';
+      return;
+    }
+
+    message.innerHTML =
+      '<p class="success">TRANSACTION RETROUVÉE DANS LA BASE OFFICIELLE</p>';
+
+    resultat.style.display = "block";
+
+    resultat.innerHTML = `
+      <div class="ligne"><strong>Référence :</strong> ${data.reference}</div>
+      <div class="ligne"><strong>Montant :</strong> ${data.amount} ${data.currency}</div>
+      <div class="ligne"><strong>Statut :</strong> ${data.status}</div>
+      <div class="ligne"><strong>Date :</strong> ${new Date(data.date).toLocaleString("fr-FR")}</div>
+      <hr>
+      <p class="${data.status === 'SUCCESSFUL' ? 'success' : 'error'}">
+        ${data.status === 'SUCCESSFUL'
+          ? 'PAIEMENT CONFIRMÉ'
+          : 'TRANSACTION RETROUVÉE — PAIEMENT NON CONFIRMÉ'}
+      </p>
+    `;
+
+  } catch (error) {
+
+    message.innerHTML =
+      '<p class="error">Erreur de connexion au service de vérification.</p>';
+
+  }
+}
+
+verifierPaiement();
+</script>
+
+</body>
+</html>
