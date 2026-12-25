@@ -2621,12 +2621,20 @@ function genererRecuPaiement(paiement) {
 
   const scriptQRCode = fenetre.document.createElement("script");
 
-scriptQRCode.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+scriptQRCode.src = "https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js";
 
 scriptQRCode.onload = function () {
   const zoneQRCode = fenetre.document.getElementById("qrcode");
 
-  if (!zoneQRCode) return;
+  if (!zoneQRCode) {
+    alert("ERREUR : Zone QR Code introuvable.");
+    return;
+  }
+
+  if (typeof fenetre.QRCode === "undefined") {
+    alert("ERREUR : Bibliothèque QR Code non chargée.");
+    return;
+  }
 
   const donneesQRCode = JSON.stringify({
     academy: "BAWES DIGITAL ACADEMY",
@@ -2636,16 +2644,23 @@ scriptQRCode.onload = function () {
     status: paiement.payment_status
   });
 
-  new fenetre.QRCode(zoneQRCode, {
-    text: donneesQRCode,
-    width: 150,
-    height: 150,
-    correctLevel: fenetre.QRCode.CorrectLevel.H
-  });
+  try {
+    new fenetre.QRCode(zoneQRCode, {
+      text: donneesQRCode,
+      width: 180,
+      height: 180,
+      correctLevel: fenetre.QRCode.CorrectLevel.H
+    });
+  } catch (erreur) {
+    alert("Erreur de génération du QR Code : " + erreur.message);
+  }
+};
+
+scriptQRCode.onerror = function () {
+  alert("Impossible de charger la bibliothèque QR Code. Vérifiez votre connexion Internet.");
 };
 
 fenetre.document.head.appendChild(scriptQRCode);
-  
 
   const boutonWhatsApp =
     fenetre.document.getElementById("boutonWhatsApp");
