@@ -1,58 +1,29 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Espace de direction BAWES GROUP">
-<title>Direction | BAWES GROUP</title>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Direction | BAWES GROUP</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--navy:#101a35;--blue:#172747;--gold:#e7a928;--light:#f4f6fb;--ink:#18233b;--muted:#68738a}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--light);color:var(--ink)}
-header{background:linear-gradient(135deg,var(--navy),var(--blue));color:white;padding:26px 18px;border-bottom:4px solid var(--gold)}
-.head{max-width:1100px;margin:auto;display:flex;align-items:center;gap:16px}.logo{width:62px;height:62px;border:2px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold);font-size:25px;font-weight:800}
-h1{font-size:clamp(22px,5vw,32px);margin:0 0 7px}.tag{font-size:12px;letter-spacing:2px;color:#f4d58b}
-main{max-width:1100px;margin:28px auto;padding:0 16px}.intro{background:white;padding:22px;border-radius:16px;box-shadow:0 5px 22px #101a3510;margin-bottom:22px}.intro h2{margin-top:0;color:var(--navy)}
-.notice{background:#fff7df;border-left:4px solid var(--gold);padding:13px 15px;border-radius:8px;color:#604a16;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:22px 0}.card{background:white;border-radius:14px;padding:20px;box-shadow:0 5px 22px #101a3510;border-top:3px solid var(--gold)}.card .symbol{font-size:25px}.card h3{margin:12px 0 8px;color:var(--navy)}.card p{font-size:14px;color:var(--muted);line-height:1.5}
-section{background:white;padding:22px;border-radius:16px;margin:20px 0;box-shadow:0 5px 22px #101a3510}section h2{color:var(--navy);margin-top:0}
-.org{display:flex;flex-direction:column;align-items:center;gap:10px}.orgbox{width:min(100%,360px);padding:14px;text-align:center;background:var(--blue);color:white;border-radius:10px;font-weight:bold}.orgbox.gold{background:var(--gold);color:var(--navy)}.connector{height:18px;width:2px;background:#b7bdca}
-ul{line-height:1.8}a.btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:bold;text-decoration:none;padding:12px 18px;border-radius:9px;margin-top:10px}
-footer{text-align:center;padding:26px 14px;color:var(--muted);font-size:13px}
-</style>
-</head>
-<body>
-<header><div class="head"><div class="logo">BG</div><div><h1>BAWES GROUP</h1><div class="tag">INNOVATION • EXCELLENCE • LEADERSHIP</div><div style="margin-top:8px;font-size:14px">Espace de Direction & Gouvernance</div></div></div></header>
-<main>
-<div class="intro">
-<h2>Bienvenue dans l’espace de direction</h2>
-<p>Cette page constitue le portail de présentation et de préparation de la gouvernance du groupe BAWES et de ses entités.</p>
-<div class="notice"><strong>Statut :</strong> organisation en projet. Les responsabilités, entités et procédures devront être confirmées lors de la formalisation administrative et juridique.</div>
-</div>
+:root{--n:#101a35;--b:#172747;--g:#e7a928;--l:#f4f6fb}*{box-sizing:border-box}body{margin:0;font-family:Arial;background:var(--l);color:#18233b}header{background:linear-gradient(135deg,var(--n),var(--b));color:white;padding:25px;border-bottom:4px solid var(--g)}.wrap{max-width:1050px;margin:auto;padding:18px}.logo{display:inline-grid;place-items:center;width:55px;height:55px;border:2px solid var(--g);border-radius:13px;color:var(--g);font-size:24px;font-weight:bold;margin-right:12px}h1{display:inline-block;font-size:27px}h2{color:var(--n)}.panel,.card,section{background:white;padding:20px;border-radius:14px;margin:18px 0;box-shadow:0 4px 18px #101a3510}.notice{background:#fff7df;padding:13px;border-left:4px solid var(--g);border-radius:7px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.card{border-top:3px solid var(--g)}.btn{background:var(--g);border:0;padding:12px 16px;border-radius:8px;font-weight:bold;cursor:pointer;color:var(--n);text-decoration:none}.btn.dark{background:var(--b);color:white}.org{display:grid;gap:10px;max-width:500px;margin:auto;text-align:center}.org div{background:var(--b);color:white;padding:14px;border-radius:8px}.org div:first-child,.org div:last-child{background:var(--g);color:var(--n)}#content{display:none}#loading{max-width:500px;margin:15vh auto;background:white;padding:25px;border-radius:14px;text-align:center}
+</style></head><body>
+<div id="loading"><h2>Vérification de votre accès…</h2><p id="loadmsg">Veuillez patienter.</p></div>
+<div id="content">
+<header><div class="wrap"><span class="logo">BG</span><h1>BAWES GROUP</h1><div>INNOVATION • EXCELLENCE • LEADERSHIP — Espace de Direction</div></div></header>
+<main class="wrap">
+<div class="panel"><button class="btn dark" id="logout">Se déconnecter</button><h2>Bienvenue dans l’espace de direction</h2><p id="who"></p><p>Portail de présentation et de préparation de la gouvernance du groupe BAWES.</p><div class="notice"><b>Statut :</b> organisation en projet. Les responsabilités, entités et procédures devront être confirmées lors de la formalisation administrative et juridique.</div></div>
 <div class="grid">
-<div class="card"><div class="symbol">👔</div><h3>Présidence / PDG</h3><p>Vision stratégique, orientations majeures et supervision générale du groupe.</p></div>
-<div class="card"><div class="symbol">🏢</div><h3>Direction générale</h3><p>Coordination des filiales, suivi des objectifs et pilotage des opérations communes.</p></div>
-<div class="card"><div class="symbol">📊</div><h3>Administration & Finance</h3><p>Organisation administrative, budgets, comptabilité et suivi financier.</p></div>
-<div class="card"><div class="symbol">🤝</div><h3>Développement & Partenariats</h3><p>Relations commerciales, partenariats, projets et croissance des activités.</p></div>
-<div class="card"><div class="symbol">🛡️</div><h3>Conformité & Contrôle</h3><p>Suivi des procédures, gestion des risques et contrôle interne à mettre en place.</p></div>
-<div class="card"><div class="symbol">📣</div><h3>Communication & Image</h3><p>Identité du groupe, communication institutionnelle et relations publiques.</p></div>
-</div>
-<section><h2>Organigramme général proposé</h2><div class="org">
-<div class="orgbox gold">Présidence / PDG</div><div class="connector"></div>
-<div class="orgbox">Direction générale centrale</div><div class="connector"></div>
-<div class="orgbox">Départements transversaux : Administration • Finance • RH • Juridique • IT • Commercial • Communication • Opérations • Contrôle</div><div class="connector"></div>
-<div class="orgbox gold">Directions des filiales</div>
-</div></section>
-<section><h2>Les 7 entités envisagées</h2><ul>
-<li>BAWES DIGITAL ACADEMY — Formation numérique</li>
-<li>BAWES STUDIO — Production audiovisuelle et création</li>
-<li>BAWES DIGITAL SOLUTIONS — Services et solutions numériques</li>
-<li>BAWES COMPUTER & TECHNOLOGY — Informatique et équipements</li>
-<li>BAWES TELECOM & NETWORKS — Télécommunications et réseaux</li>
-<li>BAWES COMMUNICATION & MARKETING — Communication et marketing digital</li>
-<li>DRIDT — entité à définir et structurer</li>
-</ul><p class="notice">Les appellations, activités et liens juridiques entre ces entités restent à valider avant toute présentation comme filiales officiellement constituées.</p></section>
-<section><h2>Accès et sécurité</h2><p>Cette page est actuellement un tableau de bord de présentation, pas un espace privé sécurisé. Avant d’y afficher des documents internes ou des données confidentielles, il faudra mettre en place et tester une authentification réelle et des règles d’accès côté serveur/base de données.</p><a class="btn" href="groupe-bawes.html">← Retour à la présentation du groupe</a></section>
-</main>
-<footer>BAWES GROUP • Technologie • Formation • Développement<br>Kinshasa, République démocratique du Congo</footer>
-</body>
-</html>
+<div class="card"><h3>👔 Présidence / PDG</h3><p>Vision stratégique et supervision générale.</p></div>
+<div class="card"><h3>🏢 Direction générale</h3><p>Coordination des entités et suivi des objectifs.</p></div>
+<div class="card"><h3>📊 Administration & Finance</h3><p>Administration, budgets et suivi financier.</p></div>
+<div class="card"><h3>🤝 Développement & Partenariats</h3><p>Relations commerciales et projets.</p></div>
+<div class="card"><h3>🛡️ Conformité & Contrôle</h3><p>Procédures, risques et contrôle interne.</p></div>
+<div class="card"><h3>📣 Communication & Image</h3><p>Communication institutionnelle et relations publiques.</p></div></div>
+<section><h2>Organigramme général proposé</h2><div class="org"><div>Présidence / PDG</div><div>Direction générale centrale</div><div>Administration • Finance • RH • Juridique • IT • Commercial • Communication • Opérations • Contrôle</div><div>Directions des entités</div></div></section>
+<section><h2>Les 7 entités envisagées</h2><ol><li>BAWES DIGITAL ACADEMY — Formation numérique</li><li>BAWES STUDIO — Production audiovisuelle et création</li><li>BAWES DIGITAL SOLUTIONS — Services numériques</li><li>BAWES COMPUTER & TECHNOLOGY — Informatique et équipements</li><li>BAWES TELECOM & NETWORKS — Télécommunications et réseaux</li><li>BAWES COMMUNICATION & MARKETING — Communication et marketing digital</li><li>DRIDT — entité à définir et structurer</li></ol><div class="notice">Les appellations et liens juridiques restent à valider avant toute présentation comme filiales officiellement constituées.</div></section>
+<section><h2>À propos de la sécurité</h2><p>Cette page vérifie une session Supabase avant d’afficher son contenu. Cette barrière côté navigateur n’est pas une protection suffisante pour des données confidentielles. Toute future donnée privée devra être protégée par des politiques RLS strictes dans Supabase.</p><a class="btn" href="groupe-bawes.html">Retour à la présentation du groupe</a></section>
+</main></div>
+<script>
+const SUPABASE_URL="https://roxtrumhnfvkjrspeyol.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_n4gkHNv7XbQt4ivMwVDylA_c_xpyjT1";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+(async()=>{try{const {data,error}=await sb.auth.getSession();if(error)throw error;if(!data.session){location.replace("connexion-groupe.html");return;}document.getElementById("who").textContent="Connecté : "+(data.session.user.email||"");document.getElementById("loading").style.display="none";document.getElementById("content").style.display="block";}catch(e){document.getElementById("loadmsg").textContent="Vérification impossible. Vérifiez Internet et rechargez la page.";}})();
+document.getElementById("logout").addEventListener("click",async()=>{const {error}=await sb.auth.signOut();if(error){alert("Erreur de déconnexion : "+error.message);return;}location.replace("connexion-groupe.html");});
+</script></body></html>
