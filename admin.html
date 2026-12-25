@@ -2636,13 +2636,9 @@ scriptQRCode.onload = function () {
     return;
   }
 
-  const donneesQRCode = JSON.stringify({
-    academy: "BAWES DIGITAL ACADEMY",
-    reference: paiement.transaction_reference,
-    student: paiement.student_name,
-    amount: montant + " " + paiement.currency,
-    status: paiement.payment_status
-  });
+  const donneesQRCode =
+  "https://ingenieurbawesbamokoto-art.github.io/ingenieur-bawes-site/verification.html?ref=" +
+  encodeURIComponent(paiement.transaction_reference);
 
   try {
     new fenetre.QRCode(zoneQRCode, {
