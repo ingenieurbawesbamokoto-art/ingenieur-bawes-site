@@ -1073,6 +1073,10 @@ async function connexion() {
   const password = document.getElementById("password").value;
   const message = document.getElementById("loginMessage");
 
+  if (!supabaseClient) {
+  message.textContent = "ERREUR : supabaseClient n'est pas initialisé.";
+  return;
+}
   message.textContent = "Connexion en cours...";
 
   if (!email || !password) {
