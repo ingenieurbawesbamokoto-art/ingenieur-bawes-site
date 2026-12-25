@@ -2593,6 +2593,42 @@ function genererRecuPaiement(paiement) {
          📲 ENVOYER LE REÇU PAR WHATSAPP
         </button>
       </div>
+<script>
+function envoyerRecuWhatsApp() {
+  const numero = prompt(
+    "Entrez le numéro WhatsApp de l'apprenant avec l'indicatif pays :"
+  );
+
+  if (!numero) return;
+
+  const numeroNettoye = numero.replace(/[^0-9]/g, "");
+
+  if (numeroNettoye.length < 10) {
+    alert("Veuillez entrer un numéro WhatsApp valide avec indicatif pays.");
+    return;
+  }
+
+    const message =
+    "BAWES DIGITAL ACADEMY\n" +
+    "REÇU DE PAIEMENT\n\n" +
+    "Référence : " + paiement.transaction_reference + "\n" +
+    "Apprenant : " + paiement.student_name + "\n" +
+    "Montant : " + montant + " " + paiement.currency + "\n" +
+    "Statut : " + paiement.payment_status.toUpperCase() + "\n" +
+    "Date : " + datePaiement + "\n\n" +
+    "Merci pour votre confiance !";
+
+  const lien =
+    "https://wa.me/" +
+    numeroNettoye +
+    "?text=" +
+    encodeURIComponent(message);
+
+  window.open(lien, "_blank");
+}
+</script>
+
+      
     </body>
     </html>
   `);
