@@ -126,38 +126,55 @@ a{color:#075bbb}
 }
 
 
+/* =====================================
+   BAWES - IMPRESSION PROFESSIONNELLE
+===================================== */
 
 @media print {
+
   @page {
     size: A4 landscape;
     margin: 5mm;
   }
 
   body {
-    background: white !important;
-    color: black !important;
-    font-size: 8px !important;
+    background: #fff !important;
+    color: #000 !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 9px !important;
     margin: 0 !important;
   }
 
   button,
   input,
   select,
-  label {
+  label,
+  #reglagesImpression {
     display: none !important;
+  }
+
+  h1, h2, h3 {
+    color: #000 !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-weight: bold !important;
+    text-align: center;
+    margin: 8px 0 !important;
   }
 
   .statutImpression {
     display: inline !important;
-    color: black !important;
-    font-size: 8px !important;
+    color: #000 !important;
+    font-size: 9px !important;
+    font-weight: bold !important;
   }
 
   .card {
+    background: #fff !important;
     box-shadow: none !important;
-    border: 1px solid #ccc !important;
-    padding: 4px !important;
-    margin-bottom: 5px !important;
+    border: 1px solid #bbb !important;
+    border-radius: 0 !important;
+    padding: 5px !important;
+    margin-bottom: 6px !important;
     break-inside: avoid;
   }
 
@@ -165,17 +182,42 @@ a{color:#075bbb}
     width: 100% !important;
     table-layout: fixed !important;
     border-collapse: collapse !important;
-    font-size: 7px !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 8px !important;
+    margin-top: 8px !important;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tfoot {
+    display: table-footer-group;
+  }
+
+  th {
+    background: #dedede !important;
+    color: #000 !important;
+    font-weight: bold !important;
+    text-align: center !important;
+    vertical-align: middle !important;
   }
 
   th,
   td {
-    border: 1px solid #999 !important;
-    color: black !important;
-    padding: 2px !important;
+    border: 1px solid #777 !important;
+    color: #000 !important;
+    padding: 4px 3px !important;
+    line-height: 1.4 !important;
+    vertical-align: middle !important;
     overflow-wrap: anywhere !important;
     word-break: break-word !important;
     white-space: normal !important;
+  }
+
+  tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
 
   th:nth-child(1), td:nth-child(1) { width: 11%; }
@@ -189,9 +231,18 @@ a{color:#075bbb}
   th:nth-child(9), td:nth-child(9) { width: 9%; }
 
   a {
-    color: black !important;
+    color: #000 !important;
     text-decoration: none !important;
     overflow-wrap: anywhere !important;
+  }
+
+  img {
+    max-width: 100% !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 }
 
