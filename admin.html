@@ -2589,13 +2589,19 @@ function genererRecuPaiement(paiement) {
         <button onclick="window.print()">
           🖨️ IMPRIMER / ENREGISTRER EN PDF
         </button>
-        <button onclick="envoyerRecuWhatsApp()">
-         📲 ENVOYER LE REÇU PAR WHATSAPP
-        </button>
+        <button id="boutonWhatsApp" type="button">
+       📲 ENVOYER LE REÇU PAR WHATSAPP
+     </button>
       </div>
-<script>
-function envoyerRecuWhatsApp() {
-  const numero = prompt(
+
+
+fenetre.document.close();
+
+const boutonWhatsApp =
+  fenetre.document.getElementById("boutonWhatsApp");
+
+boutonWhatsApp.onclick = function () {
+  const numero = fenetre.prompt(
     "Entrez le numéro WhatsApp de l'apprenant avec l'indicatif pays :"
   );
 
@@ -2604,11 +2610,11 @@ function envoyerRecuWhatsApp() {
   const numeroNettoye = numero.replace(/[^0-9]/g, "");
 
   if (numeroNettoye.length < 10) {
-    alert("Veuillez entrer un numéro WhatsApp valide avec indicatif pays.");
+    fenetre.alert("Veuillez entrer un numéro WhatsApp valide avec indicatif pays.");
     return;
   }
 
-    const message =
+  const message =
     "BAWES DIGITAL ACADEMY\n" +
     "REÇU DE PAIEMENT\n\n" +
     "Référence : " + paiement.transaction_reference + "\n" +
@@ -2624,16 +2630,8 @@ function envoyerRecuWhatsApp() {
     "?text=" +
     encodeURIComponent(message);
 
-  window.open(lien, "_blank");
-}
-</script>
-
-      
-    </body>
-    </html>
-  `);
-
-  fenetre.document.close();
+  fenetre.open(lien, "_blank");
+};
 }
 
   
