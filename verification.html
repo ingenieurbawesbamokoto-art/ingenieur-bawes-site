@@ -2,79 +2,145 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vérification officielle | BAWES DIGITAL ACADEMY</title>
 
-  <title>Vérification de paiement | BAWES DIGITAL ACADEMY</title>
+<style>
+* {
+  box-sizing: border-box;
+}
 
-  <style>
-    body {
-      margin: 0;
-      padding: 20px;
-      font-family: Arial, sans-serif;
-      background: #eef2f7;
-      color: #222;
-    }
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #07182e, #123b70, #eef2f7);
+  color: #222;
+  min-height: 100vh;
+}
 
-    .container {
-      max-width: 500px;
-      margin: 40px auto;
-      background: white;
-      padding: 25px;
-      border-radius: 15px;
-      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-      text-align: center;
-    }
+.container {
+  max-width: 520px;
+  margin: 30px auto;
+  background: white;
+  padding: 30px 22px;
+  border-radius: 20px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+  text-align: center;
+}
 
-    h1 {
-      color: #123b70;
-      font-size: 24px;
-    }
+.logo {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
 
-    h2 {
-      color: #123b70;
-      margin-top: 30px;
-    }
+h1 {
+  color: #123b70;
+  font-size: 25px;
+  margin: 5px 0;
+}
 
-    .resultat {
-      margin-top: 25px;
-      padding: 20px;
-      border-radius: 10px;
-      background: #f5f7fa;
-      text-align: left;
-    }
+.slogan {
+  color: #777;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
 
-    .success {
-      color: #13803d;
-      font-weight: bold;
-      text-align: center;
-    }
+h2 {
+  color: #123b70;
+  margin-top: 28px;
+  font-size: 20px;
+}
 
-    .error {
-      color: #c62828;
-      font-weight: bold;
-      text-align: center;
-    }
+.badge {
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 14px;
+  margin: 15px 0;
+}
 
-    .ligne {
-      margin: 12px 0;
-    }
+.vert {
+  background: #e0f7e9;
+  color: #13803d;
+  border: 1px solid #13803d;
+}
 
-    .footer {
-      margin-top: 25px;
-      font-size: 13px;
-      color: #777;
-    }
-  </style>
+.rouge {
+  background: #fde7e7;
+  color: #c62828;
+  border: 1px solid #c62828;
+}
+
+.bleu {
+  background: #e4efff;
+  color: #123b70;
+  border: 1px solid #123b70;
+}
+
+.resultat {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 14px;
+  background: #f5f7fa;
+  text-align: left;
+  border: 1px solid #dce3ec;
+}
+
+.ligne {
+  margin: 14px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.ligne strong {
+  color: #123b70;
+}
+
+.securite {
+  margin-top: 20px;
+  padding: 14px;
+  background: #edf5ff;
+  color: #123b70;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.footer {
+  margin-top: 25px;
+  font-size: 12px;
+  color: #777;
+}
+
+.erreur {
+  color: #c62828;
+  font-weight: bold;
+}
+
+</style>
 </head>
 
 <body>
 
 <div class="container">
 
+  <img
+    class="logo"
+    src="https://ingenieurbawesbamokoto-art.github.io/ingenieur-bawes-site/logo%20bawes.png"
+    alt="Logo BAWES"
+  >
+
   <h1>BAWES DIGITAL ACADEMY</h1>
 
-  <p>FORMATION • INFORMATIQUE • TECHNOLOGIES NUMÉRIQUES</p>
+  <p class="slogan">
+    FORMATION • INFORMATIQUE • TECHNOLOGIES NUMÉRIQUES
+  </p>
 
   <h2>VÉRIFICATION DU PAIEMENT</h2>
 
@@ -84,30 +150,39 @@
 
   <div id="resultat" class="resultat" style="display:none;"></div>
 
+  <div id="securite" class="securite" style="display:none;">
+    <strong>VÉRIFICATION OFFICIELLE</strong><br>
+    Les informations de cette transaction ont été consultées
+    dans la base de données de BAWES DIGITAL ACADEMY.
+  </div>
+
   <div class="footer">
-    Système officiel de vérification des reçus BAWES DIGITAL ACADEMY
+    Système officiel de vérification des reçus<br>
+    © BAWES DIGITAL ACADEMY
   </div>
 
 </div>
 
 <script>
-const SUPABASE_URL =
-  "https://roxtrumhnfvkjrspeyol.supabase.co";
 
-const SUPABASE_KEY =
-  "sb_publishable_n4gkHNv7XbQt4ivMwVDylA_c_xpyjT1";
+const SUPABASE_URL = "https://roxtrumhnfvkjrspeyol.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_n4gkHNv7XbQt4ivMwVDylA_c_xpyjT1";
 
 async function verifierPaiement() {
 
   const message = document.getElementById("message");
   const resultat = document.getElementById("resultat");
+  const securite = document.getElementById("securite");
 
-  const reference =
-    new URLSearchParams(window.location.search).get("ref");
+  const reference = new URLSearchParams(
+    window.location.search
+  ).get("ref");
 
   if (!reference) {
     message.innerHTML =
-      '<p class="error">Aucune référence de paiement fournie.</p>';
+      '<div class="badge rouge">RÉFÉRENCE MANQUANTE</div>' +
+      '<p>Veuillez scanner le QR Code du reçu officiel.</p>';
     return;
   }
 
@@ -128,42 +203,86 @@ async function verifierPaiement() {
     const data = await response.json();
 
     if (!response.ok || !data.verified) {
+
       message.innerHTML =
-        '<p class="error">PAIEMENT INTROUVABLE</p>' +
+        '<div class="badge rouge">TRANSACTION INTROUVABLE</div>' +
         '<p>Cette référence n’a pas été retrouvée dans la base officielle.</p>';
+
       return;
     }
 
-    message.innerHTML =
-      '<p class="success">TRANSACTION RETROUVÉE DANS LA BASE OFFICIELLE</p>';
+    const confirme = data.confirmed === true;
+
+    message.innerHTML = confirme
+      ? '<div class="badge vert">✓ PAIEMENT CONFIRMÉ</div>'
+      : '<div class="badge rouge">⚠ PAIEMENT NON CONFIRMÉ</div>';
 
     resultat.style.display = "block";
 
+    const afficher = valeur =>
+      String(valeur ?? "Non renseigné")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+
     resultat.innerHTML = `
-      <div class="ligne"><strong>Référence :</strong> ${data.reference}</div>
-      <div class="ligne"><strong>Montant :</strong> ${data.amount} ${data.currency}</div>
-      <div class="ligne"><strong>Statut :</strong> ${data.status}</div>
-      <div class="ligne"><strong>Date :</strong> ${new Date(data.date).toLocaleString("fr-FR")}</div>
-      <hr>
-      <p class="${data.status === 'SUCCESSFUL' ? 'success' : 'error'}">
-        ${data.status === 'SUCCESSFUL'
-          ? 'PAIEMENT CONFIRMÉ'
-          : 'TRANSACTION RETROUVÉE — PAIEMENT NON CONFIRMÉ'}
+      <div class="badge bleu">
+        TRANSACTION RETROUVÉE DANS LA BASE OFFICIELLE
+      </div>
+
+      <div class="ligne">
+        <strong>Académie :</strong><br>
+        ${afficher(data.academy)}
+      </div>
+
+      <div class="ligne">
+        <strong>Référence :</strong><br>
+        ${afficher(data.reference)}
+      </div>
+
+      <div class="ligne">
+        <strong>Montant :</strong><br>
+        ${afficher(data.amount)} ${afficher(data.currency)}
+      </div>
+
+      <div class="ligne">
+        <strong>Statut de transaction :</strong><br>
+        ${afficher(data.status)}
+      </div>
+
+      <div class="ligne">
+        <strong>Date :</strong><br>
+        ${afficher(new Date(data.date).toLocaleString("fr-FR"))}
+      </div>
+
+      <div class="ligne">
+        <strong>Confirmation :</strong><br>
+        ${confirme ? "Paiement confirmé" : "Paiement non confirmé"}
+      </div>
+
+      <p style="text-align:center;font-weight:bold;color:${confirme ? "#13803d" : "#c62828"}">
+        ${confirme
+          ? "PAIEMENT OFFICIELLEMENT CONFIRMÉ"
+          : "TRANSACTION RETROUVÉE — PAIEMENT NON CONFIRMÉ"}
       </p>
     `;
+
+    securite.style.display = "block";
 
   } catch (error) {
 
     console.error("ERREUR VERIFICATION BAWES :", error);
 
     message.innerHTML =
-      '<p class="error">ERREUR TECHNIQUE :</p>' +
-      '<p>' + error.message + '</p>';
-
-}
+      '<div class="badge rouge">ERREUR DE CONNEXION</div>' +
+      '<p>Impossible de contacter le service de vérification. Veuillez réessayer.</p>';
+  }
 }
 
 verifierPaiement();
+
 </script>
 
 </body>
