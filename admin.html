@@ -1396,6 +1396,7 @@ inputMontantPaye.addEventListener("change", async () => {
   tr.appendChild(tdStatut);
 
   
+  
   // Colonne Paiement
   const tdPaiement = document.createElement("td");
   const selectPaiement = document.createElement("select");
@@ -1428,9 +1429,25 @@ inputMontantPaye.addEventListener("change", async () => {
   selectPaiement.value = statutAutomatique;
   textePaiement.textContent = statutAutomatique;
 
-  selectPaiement.addEventListener("change", async () => {
-    const ancienStatut = demande.payment_status || "Non payé";
+  // Synchroniser le statut automatique avec Supabase
+  if (demande.payment_status !== statutAutomatique) {
+    supabaseClient
+      .from("registration_requests")
+      .update({ payment_status: statutAutomatique })
+      .eq("id", demande.id)
+      .then(({ error }) => {
+        if (error) {
+          console.error(
+            "Erreur de synchronisation du statut :",
+            error.message
+          );
+        } else {
+          demande.payment_status = statutAutomatique;
+        }
+      });
+  }
 
+  selectPaiement.addEventListener("change", async () => {
     selectPaiement.disabled = true;
 
     const { error } = await supabaseClient
@@ -1442,8 +1459,8 @@ inputMontantPaye.addEventListener("change", async () => {
 
     if (error) {
       alert("Erreur lors de l'enregistrement du paiement : " + error.message);
-      selectPaiement.value = ancienStatut;
-      textePaiement.textContent = ancienStatut;
+      selectPaiement.value = statutAutomatique;
+      textePaiement.textContent = statutAutomatique;
       return;
     }
 
@@ -1454,6 +1471,7 @@ inputMontantPaye.addEventListener("change", async () => {
   tdPaiement.appendChild(selectPaiement);
   tdPaiement.appendChild(textePaiement);
   tr.appendChild(tdPaiement);
+
 
   
 // Colonne WhatsApp
