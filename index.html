@@ -1,483 +1,257 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Découvrez BAWES DIGITAL ACADEMY : formations en informatique, intelligence artificielle et technologies numériques. Explorez nos formations, nos modules et nos services avec INGÉNIEUR BAWES.">
-<title>BAWES DIGITAL ACADEMY | Formations en informatique et intelligence artificielle</title>
+<meta name="description" content="BAWES DIGITAL ACADEMY : formations en informatique et technologies numériques. Découvrez également BAWES GROUP et ses domaines d'activité.">
+<meta name="theme-color" content="#081426">
+<title>BAWES DIGITAL ACADEMY | BAWES GROUP</title>
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "EducationalOrganization",
-  "name": "BAWES DIGITAL ACADEMY",
-  "url": "https://ingenieurbawesbamokoto-art.github.io/ingenieur-bawes-site/",
-  "description": "BAWES DIGITAL ACADEMY propose des formations en informatique de base, intelligence artificielle, création vidéo avec IA, design graphique, création de sites web et accompagnement numérique.",
-  "founder": {
-    "@type": "Person",
-    "name": "Rocher des Ages Etana Emmanuel",
-    "jobTitle": "Fondateur et Directeur général"
-  }
+  "@context":"https://schema.org",
+  "@type":"EducationalOrganization",
+  "name":"BAWES DIGITAL ACADEMY",
+  "url":"https://ingenieurbawesbamokoto-art.github.io/ingenieur-bawes-site/",
+  "description":"Projet d'académie privée proposant des formations en informatique et technologies numériques.",
+  "founder":{"@type":"Person","name":"Rocher des Ages Etana Emmanuel"}
 }
-</script>  
+</script>
 <style>
+:root{--navy:#081426;--panel:#142743;--panel2:#1b2e49;--gold:#f4bd42;--white:#fff;--muted:#d4dbe5;--line:#344b69}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#081426;color:white;line-height:1.7}
-header{background:#101f36;padding:25px 18px;text-align:center;border-bottom:3px solid #e5a928}
-header h1{color:#f4bd42;font-size:30px}
-header p{color:#ddd}
-nav{background:#142743;padding:14px;text-align:center}
-nav a{color:white;text-decoration:none;margin:8px;font-weight:bold}
-.hero{padding:65px 20px;text-align:center;background:linear-gradient(135deg,#102c50,#07101e)}
-.hero h2{font-size:34px;color:#f4bd42}
-.hero p{max-width:650px;margin:15px auto}
-.btn{display:inline-block;background:#e5a928;color:#101b2c;padding:12px 22px;border-radius:7px;text-decoration:none;font-weight:bold;margin:12px 5px}
-.btn{
-  color:#ffffff !important;
-  font-weight:900;
-  text-shadow:0 1px 2px rgba(0,0,0,0.35);
-}
-
-section{padding:40px 20px;max-width:1000px;margin:auto}
-h2.section-title{text-align:center;color:#f4bd42;margin-bottom:25px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:#142743;padding:22px;border-radius:12px;border:1px solid #31445f}
-.card h3{color:#f4bd42;margin-bottom:10px}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{font-family:Arial,sans-serif;background:var(--navy);color:var(--white);line-height:1.7}
+header{background:#101f36;padding:24px 16px;text-align:center;border-bottom:3px solid var(--gold)}
+header h1{color:var(--gold);font-size:clamp(23px,4vw,32px)}
+header p{color:var(--muted)}
+nav{position:sticky;top:0;z-index:20;background:#142743;padding:10px;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;box-shadow:0 4px 15px #0005}
+nav a{color:white;text-decoration:none;font-weight:bold;padding:9px 12px;border-radius:7px;font-size:14px}
+nav a:hover{background:var(--gold);color:#101f36}
+.hero{padding:55px 18px;text-align:center;background:linear-gradient(135deg,#102c50,#07101e);max-width:1200px;margin:auto}
+.hero img{width:190px;max-width:70%;height:190px;object-fit:cover;border-radius:50%;border:4px solid var(--gold);box-shadow:0 8px 25px #0007;margin:8px auto 22px;display:block}
+.hero h2{font-size:clamp(26px,5vw,38px);color:var(--gold)}
+.hero h3{color:var(--gold);font-size:23px;margin:14px 0 4px}
+.hero p{max-width:760px;margin:12px auto;color:var(--muted)}
+.btn{display:inline-block;background:var(--gold);color:#101b2c!important;padding:12px 20px;border:2px solid var(--gold);border-radius:8px;text-decoration:none;font-weight:800;margin:8px;transition:.2s}
+.btn:hover{background:transparent;color:var(--gold)!important}
+section{padding:48px 18px;max-width:1120px;margin:auto}
+.section-title{text-align:center;color:var(--gold);margin-bottom:22px;font-size:clamp(23px,4vw,30px)}
+.section-intro{text-align:center;color:var(--muted);max-width:820px;margin:0 auto 28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+.card{background:var(--panel);padding:22px;border-radius:12px;border:1px solid var(--line)}
+.card h3{color:var(--gold);margin-bottom:9px}
+.card p{color:#edf1f7}
+.pill{display:inline-block;background:#273e5e;color:#ffe2a0;border:1px solid #705c30;padding:4px 9px;border-radius:20px;font-size:12px;margin:4px}
 .about{text-align:center}
-.contact{text-align:center;background:#142743;border-radius:12px;padding:30px}
-.contact a{color:#f4bd42}
-footer{text-align:center;padding:25px;background:#050c17;color:#bbb}
-  
-/* AMELIORATION PROFESSIONNELLE DU SITE */
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    line-height: 1.7;
-}
-
-header {
-    text-align: center;
-    border-bottom: 3px solid #f4bd42;
-}
-
-nav {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-nav a {
-    padding: 10px 15px;
-    border-radius: 8px;
-    transition: 0.3s;
-}
-
-nav a:hover {
-    background: #f4bd42;
-    color: #101f36;
-}
-
-.hero {
-    max-width: 1100px;
-    margin: auto;
-    padding: 65px 20px;
-}
-
-.hero img {
-    display: block;
-    width: 200px;
-    max-width: 75%;
-    height: auto;
-    border: 4px solid #f4bd42;
-    border-radius: 18px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.35);
-    margin: 0 auto 25px;
-}
-
-.btn {
-    border: 2px solid #f4bd42;
-    border-radius: 8px;
-    padding: 12px 22px;
-    margin: 8px;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-.btn:hover {
-    background: #f4bd42;
-    color: #101f36 !important;
-}
-
-@media screen and (max-width: 600px) {
-    header h1 {
-        font-size: 25px;
-    }
-
-    nav {
-        gap: 5px;
-    }
-
-    nav a {
-        padding: 9px;
-        font-size: 14px;
-    }
-
-    .hero {
-        padding: 40px 15px;
-    }
-
-    .hero h2 {
-        font-size: 26px;
-    }
-
-    .hero p {
-        font-size: 16px;
-    }
-
-    .btn {
-        display: block;
-        margin: 12px auto;
-        max-width: 240px;
-    }
-}
-
+.about p{max-width:850px;margin:10px auto;color:var(--muted)}
+.group-banner{background:linear-gradient(135deg,#172d4b,#0b1729);border:1px solid #8e6c2b;border-radius:16px;padding:28px;text-align:center;margin-bottom:24px}
+.group-banner h3{font-size:28px;color:var(--gold)}
+.group-banner .motto{font-weight:bold;letter-spacing:1px;color:#ffe2a0;margin:8px 0}
+.org{max-width:850px;margin:25px auto;text-align:center}
+.org-node{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px;margin:8px auto;max-width:680px}
+.org-node strong{color:var(--gold)}
+.org-arrow{color:var(--gold);font-size:22px;line-height:1.2}
+.subsidiary{border-top:3px solid var(--gold)}
+.status{font-size:12px;color:#ffe2a0;background:#263b58;border-radius:20px;padding:4px 9px;display:inline-block;margin:8px 0}
+.note{background:#172b45;border-left:4px solid var(--gold);padding:15px 18px;border-radius:7px;color:var(--muted);margin:20px 0}
+.contact{background:var(--panel);border-radius:12px;padding:28px;text-align:center}
+.contact a{color:var(--gold)}
+.social{background:var(--panel);padding:28px 16px;text-align:center;border-radius:12px}
+.social-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0}
+.social-links a{color:white;padding:11px 15px;border-radius:8px;text-decoration:none;font-weight:bold}
+.gallery{background:#101f36;text-align:center}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;max-width:1050px;margin:25px auto}
+.gallery-grid img{width:100%;height:230px;object-fit:cover;border-radius:11px;border:2px solid var(--gold)}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.video-frame{position:relative;width:100%;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+footer{text-align:center;padding:25px 15px;background:#050c17;color:#bbb}
+footer strong{color:var(--gold)}
+@media(max-width:600px){nav{position:static}nav a{font-size:13px;padding:8px}.hero{padding:38px 15px}.btn{max-width:280px}.gallery-grid img{height:210px}}
 </style>
 </head>
 <body>
-
 <header>
-<h1>BAWES DIGITAL ACADEMY</h1>
-<p>Innovation • Informatique • Intelligence artificielle</p>
+  <h1>BAWES DIGITAL ACADEMY</h1>
+  <p>INNOVATION • INFORMATIQUE • INTELLIGENCE ARTIFICIELLE</p>
 </header>
 
-<nav>
-<a href="#accueil">Accueil</a>
-<a href="#apropos">À propos</a>
-<a href="#services">Services</a>
-<a href="#contact">Contact</a>
-<a href="boutique.html">Inscription Formation</a>
-<a href="admin.html">🔐 ADMINISTRATION</a>
-
+<nav aria-label="Navigation principale">
+  <a href="#accueil">Accueil</a>
+  <a href="#apropos">À propos</a>
+  <a href="#formations">Formations</a>
+  <a href="#bawes-group">BAWES GROUP</a>
+  <a href="#services">Services</a>
+  <a href="#bawes-tv">BAWES TV</a>
+  <a href="#contact">Contact</a>
+  <a href="boutique.html">Inscription</a>
+  <a href="admin.html">🔐 Administration</a>
 </nav>
 
+<main>
 <div class="hero" id="accueil">
-  
-<img
-  src="IMG-20250612-WA0058.jpg"
-  alt="Rocher des Ages Etana Emmanuel, fondateur et ingénieur BAWES"
-  style="width:200px;max-width:75%;height:auto;border-radius:50%;object-fit:cover;border:4px solid #f4bd42;box-shadow:0 5px 20px rgba(0,0,0,0.4);margin:20px auto;display:block;"
->
-
-<h2>BIENVENUE CHEZ INGÉNIEUR BAWES</h2>
-
-<h3 style="color:#f4bd42;font-size:25px;margin:25px 0 10px;">ROCHER DES AGES ETANA EMMANUEL</h3>
-<p style="color:white;font-size:18px;font-weight:bold;">Fondateur et Directeur général de BAWES</p>
-<p style="color:#ddd;font-size:16px;">Ingénieur informaticien • Entrepreneur • Innovateur</p>
-
-<p>La technologie au service de votre vision et de votre réussite.</p>
-<a class="btn" href="#services">Découvrir mes services</a>
-<a class="btn" href="#contact">Me contacter</a>
+  <img src="IMG-20250612-WA0058.jpg" alt="Rocher des Ages Etana Emmanuel, fondateur de BAWES DIGITAL ACADEMY">
+  <h2>BIENVENUE CHEZ BAWES DIGITAL ACADEMY</h2>
+  <h3>ROCHER DES AGES ETANA EMMANUEL</h3>
+  <p><strong>Fondateur de BAWES DIGITAL ACADEMY et initiateur du projet BAWES GROUP</strong></p>
+  <p>Ingénieur informaticien • Entrepreneur • Formateur • Innovateur</p>
+  <p>La technologie au service de votre vision et de votre réussite.</p>
+  <a class="btn" href="#formations">Découvrir les formations</a>
+  <a class="btn" href="#bawes-group">Découvrir BAWES GROUP</a>
 </div>
 
 <section id="apropos" class="about">
-<h2 class="section-title">À PROPOS DE MOI</h2>
-<p>Je suis Ingénieur BAWES, passionné d'informatique, de technologie et d'intelligence artificielle. Mon ambition est de mettre mes compétences au service des particuliers, des entreprises et des entrepreneurs.</p>
-<p>Je développe des solutions numériques et des créations audiovisuelles modernes.</p>
+  <h2 class="section-title">À PROPOS DE L'ACADÉMIE</h2>
+  <p>BAWES DIGITAL ACADEMY est un projet d'académie privée consacré à la formation en informatique et aux technologies numériques. Notre approche met l'accent sur l'apprentissage progressif, les exercices pratiques et l'accompagnement des apprenants.</p>
+  <p>Notre ambition est de rendre les compétences numériques plus accessibles aux particuliers, aux entrepreneurs et aux organisations.</p>
+  <div class="note">Les activités, autorisations et reconnaissances administratives éventuelles seront présentées conformément à leur statut réel. Les formations et services en préparation seront signalés comme tels.</div>
+</section>
+
+<section id="formations">
+  <h2 class="section-title">NOS DOMAINES DE FORMATION</h2>
+  <p class="section-intro">Un catalogue structuré en grandes filières. Les modules détaillés, calendriers et disponibilités seront confirmés par l'administration avant chaque session.</p>
+  <div class="cards">
+    <article class="card"><h3>💻 1. Informatique générale et bureautique</h3><p>Initiation à l'ordinateur, Windows, gestion des fichiers, Word, Excel, PowerPoint, Internet et outils collaboratifs.</p></article>
+    <article class="card"><h3>👨‍💻 2. Programmation et développement</h3><p>Algorithmique, HTML, CSS, JavaScript, développement web, programmation et conception d'applications.</p></article>
+    <article class="card"><h3>🎨 3. Design graphique</h3><p>Identité visuelle, logos, affiches, flyers, retouche photo et création de contenus pour les réseaux sociaux.</p></article>
+    <article class="card"><h3>🎬 4. Vidéo et audiovisuel</h3><p>Prise de vue, cadrage, montage, son, réalisation, production et création vidéo assistée par IA.</p></article>
+    <article class="card"><h3>🛠️ 5. Maintenance et réseaux</h3><p>Diagnostic, entretien des ordinateurs, installation logicielle, réseaux locaux et dépannage.</p></article>
+    <article class="card"><h3>🔐 6. Cybersécurité</h3><p>Hygiène numérique, protection des comptes, sauvegardes, sécurité des systèmes et sensibilisation.</p></article>
+    <article class="card"><h3>🤖 7. Intelligence artificielle</h3><p>Découverte des outils IA, rédaction de prompts, productivité, génération de contenus et usages responsables.</p></article>
+    <article class="card"><h3>🗄️ 8. Bases de données</h3><p>Organisation de données, SQL, modélisation, gestion et exploitation de bases de données.</p></article>
+    <article class="card"><h3>📊 9. Gestion informatisée</h3><p>Outils de gestion, comptabilité informatisée, tableurs, suivi administratif et reporting.</p></article>
+    <article class="card"><h3>📈 10. Marketing digital et entrepreneuriat</h3><p>Communication numérique, réseaux sociaux, publicité, stratégie de contenu et création d'activité.</p></article>
+    <article class="card"><h3>☁️ 11. Cloud et administration IT</h3><p>Notions de cloud, gestion des utilisateurs, services informatiques et administration des environnements numériques.</p></article>
+    <article class="card"><h3>📱 12. Technologies mobiles</h3><p>Usages professionnels du smartphone, applications mobiles, outils numériques et initiation au développement mobile.</p></article>
+  </div>
+  <div class="note"><strong>Durées proposées :</strong> parcours standard de 3 mois, accéléré de 2 mois ou express de 1 mois. <strong>Formats envisagés :</strong> présentiel et à distance, selon la formation et la session. La pédagogie privilégie les exercices pratiques et les réalisations plutôt que les examens.</div>
+  <div style="text-align:center"><a class="btn" href="boutique.html">S'INSCRIRE À UNE FORMATION</a></div>
+</section>
+
+<section id="bawes-group">
+  <div class="group-banner">
+    <h2 class="section-title">BAWES GROUP</h2>
+    <h3>INNOVATION – EXCELLENCE – LEADERSHIP</h3>
+    <p class="motto">TECHNOLOGIE – FORMATION – DÉVELOPPEMENT</p>
+    <p>Vision : VISION – TRAVAIL – RÉUSSITE</p>
+    <p>BAWES GROUP est le projet de structure mère destiné à coordonner plusieurs activités complémentaires dans les domaines de la formation, du numérique, des médias, de la technologie et de l'innovation.</p>
+    <span class="status">Structure en développement – formalisation à effectuer</span>
+  </div>
+
+  <h2 class="section-title">LES FILIALES ET DOMAINES D'ACTIVITÉ</h2>
+  <p class="section-intro">Les entités ci-dessous représentent l'organisation envisagée. Leur lancement et leur statut juridique seront précisés au fur et à mesure de leur mise en place.</p>
+  <div class="cards">
+    <article class="card subsidiary"><h3>🎓 BAWES DIGITAL ACADEMY</h3><p>Formation en informatique, compétences numériques, accompagnement et apprentissage pratique.</p><span class="status">Site principal</span></article>
+    <article class="card subsidiary"><h3>🎥 BAWES STUDIO</h3><p>Production audiovisuelle, photographie, tournage, montage et développement de BAWES TV.</p><span class="status">Projet / développement</span></article>
+    <article class="card subsidiary"><h3>💡 BAWES DIGITAL SOLUTIONS</h3><p>Conception de sites web, logiciels, applications et solutions informatiques pour les organisations.</p><span class="status">Projet / développement</span></article>
+    <article class="card subsidiary"><h3>🖥️ BAWES COMPUTER &amp; TECHNOLOGY</h3><p>Vente et distribution d'ordinateurs, accessoires, installation de logiciels et assistance technique.</p><span class="status">Projet / développement</span></article>
+    <article class="card subsidiary"><h3>🌐 BAWES TELECOM &amp; NETWORKS</h3><p>Réseaux informatiques, connectivité, infrastructures et services technologiques.</p><span class="status">Projet / développement</span></article>
+    <article class="card subsidiary"><h3>📢 BAWES COMMUNICATION &amp; MARKETING</h3><p>Communication, marketing digital, publicité, stratégie de marque et gestion de contenus.</p><span class="status">Projet / développement</span></article>
+    <article class="card subsidiary"><h3>🔬 DRIDT</h3><p>Département de recherche, développement et innovation technologique : études, prototypes et expérimentation.</p><span class="status">Projet / développement</span></article>
+  </div>
+
+  <h2 class="section-title" style="margin-top:42px">ORGANISATION CENTRALE ENVISAGÉE</h2>
+  <div class="org">
+    <div class="org-node"><strong>PDG – Présidence de BAWES GROUP</strong><br>Ingénieur BAWES BAMOKOTO ROCHER ETANA EMMANUEL</div>
+    <div class="org-arrow">↓</div>
+    <div class="org-node"><strong>Direction générale centrale</strong><br>Coordination des activités et des responsables des filiales</div>
+    <div class="org-arrow">↓</div>
+    <div class="cards">
+      <div class="org-node">Secrétariat général et administration</div>
+      <div class="org-node">Direction financière et comptable</div>
+      <div class="org-node">Direction des ressources humaines</div>
+      <div class="org-node">Service juridique</div>
+      <div class="org-node">Direction informatique et technique</div>
+      <div class="org-node">Direction commerciale et partenariats</div>
+      <div class="org-node">Communication et relations publiques</div>
+      <div class="org-node">Direction générale des opérations</div>
+      <div class="org-node">Audit, contrôle interne et conformité</div>
+      <div class="org-node">Stratégie, développement et investissements</div>
+      <div class="org-node">Achats, logistique et gestion du patrimoine</div>
+    </div>
+    <div class="org-arrow">↓</div>
+    <div class="org-node"><strong>Responsables des filiales et équipes opérationnelles</strong><br>Chaque filiale conserve son identité et son logo propres.</div>
+  </div>
+  <div class="note"><strong>Siège envisagé :</strong> Matonge, commune de Kalamu, Kinshasa, République démocratique du Congo. Cette adresse et l'organisation présentée sont des éléments de projet à confirmer lors de la formalisation administrative et juridique.</div>
 </section>
 
 <section id="services">
-<h2 class="section-title">MES SERVICES</h2>
-<div class="cards">
-<div class="card">
-<h3>💻 Informatique</h3>
-<p>Formation informatique, accompagnement numérique et assistance technique.</p>
-</div>
-<div class="card">
-<h3>🤖 Intelligence artificielle</h3>
-<p>Création de contenus et exploitation des outils d'intelligence artificielle.</p>
-</div>
-<div class="card">
-<h3>🎬 Production vidéo</h3>
-<p>Création de vidéos personnalisées, montage et réalisations professionnelles.</p>
-</div>
-<div class="card">
-<h3>📢 Publicité</h3>
-<p>Conception de publicités pour entreprises, boutiques, pharmacies et commerces.</p>
-</div>
-<div class="card">
-<h3>📺 BAWES TV</h3>
-<p>Communication digitale, médias et créations audiovisuelles.</p>
-</div>
-<div class="card">
-<h3>🏢 BAWES CENTER</h3>
-<p>Un espace dédié aux services et aux solutions numériques.</p>
-</div>
-</div>
-</section>
-
-<section id="projets" style="padding:60px 20px;text-align:center;">
-
-  <h2 class="section-title">MES RÉALISATIONS ET PROJETS</h2>
-
-  <p style="color:#ddd;font-size:17px;max-width:700px;margin:20px auto 35px;">
-    Découvrez mes domaines de compétences, mes créations et mes projets professionnels.
-  </p>
-
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:1000px;margin:auto;">
-
-    <div style="background:#142743;padding:25px;border-radius:15px;border:1px solid #334b6b;">
-      <h3 style="color:#f4bd42;">💻 Sites web</h3>
-      <p style="color:white;">Création de sites web modernes, professionnels et adaptés aux téléphones.</p>
-    </div>
-
-    <div style="background:#142743;padding:25px;border-radius:15px;border:1px solid #334b6b;">
-      <h3 style="color:#f4bd42;">🤖 Intelligence artificielle</h3>
-      <p style="color:white;">Création de contenus et solutions numériques avec l'intelligence artificielle.</p>
-    </div>
-
-    <div style="background:#142743;padding:25px;border-radius:15px;border:1px solid #334b6b;">
-      <h3 style="color:#f4bd42;">🎨 Design graphique</h3>
-      <p style="color:white;">Affiches publicitaires, flyers, visuels professionnels et créations graphiques.</p>
-    </div>
-
-    <div style="background:#142743;padding:25px;border-radius:15px;border:1px solid #334b6b;">
-      <h3 style="color:#f4bd42;">🎬 Audiovisuel</h3>
-      <p style="color:white;">Création de vidéos, communication digitale et contenus audiovisuels.</p>
-    </div>
-
-    <div style="background:#142743;padding:25px;border-radius:15px;border:1px solid #334b6b;">
-      <h3 style="color:#f4bd42;">🏗️ Construction</h3>
-      <p style="color:white;">Présentation de projets de construction, bâtiment et solutions techniques.</p>
-    </div>
-
-    <div style="background:#142743;padding:25px;border-radius:15px;border:1px solid #334b6b;">
-      <h3 style="color:#f4bd42;">🖥️ Informatique</h3>
-      <p style="color:white;">Formation informatique, assistance technique et accompagnement numérique.</p>
-    </div>
-
-  </div>
-
-</section>
-
-<section id="reseaux-sociaux" style="background:#142743;padding:30px 15px;text-align:center;margin:20px 0;border-radius:12px;">
-  <h2 style="color:#f4bd42;">🌐 RETROUVEZ-NOUS SUR LES RÉSEAUX SOCIAUX</h2>
-  <p style="color:white;">Suivez les activités et les enseignements d'INGÉNIEUR BAWES – Rocher des Âges Etana Emmanuel.</p>
-
-  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:20px 0;">
-    <a href="https://www.facebook.com/ingenieur.bawesbamokoto.1" target="_blank" rel="noopener noreferrer" style="background:#1877f2;color:white;padding:12px 18px;border-radius:8px;text-decoration:none;">📘 Facebook</a>
-
-    <a href="https://www.instagram.com/ingenieur.bawesbamokoto.5?avpt=ZjMwN3RkZ2E2b3hr" target="_blank" rel="noopener noreferrer" style="background:#c13584;color:white;padding:12px 18px;border-radius:8px;text-decoration:none;">📸 Instagram</a>
-
-    <a href="https://www.tiktok.com/@baruti.tabernaclerighini" target="_blank" rel="noopener noreferrer" style="background:#000;color:white;padding:12px 18px;border-radius:8px;text-decoration:none;">🎵 TikTok</a>
-
-    <a href="https://www.youtube.com/@bawestv6613" target="_blank" rel="noopener noreferrer" style="background:#e62117;color:white;padding:12px 18px;border-radius:8px;text-decoration:none;">▶ YouTube – BAWES TV</a>
-  </div>
-
-  <h3 style="color:#f4bd42;">📱 CONTACTEZ-NOUS SUR WHATSAPP</h3>
-
-  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
-    <a href="https://wa.me/243815816340" target="_blank" rel="noopener noreferrer" style="background:#25D366;color:white;padding:14px 18px;border-radius:8px;text-decoration:none;font-weight:bold;">WhatsApp 0815816340</a>
-
-    <a href="https://wa.me/243818098049" target="_blank" rel="noopener noreferrer" style="background:#25D366;color:white;padding:14px 18px;border-radius:8px;text-decoration:none;font-weight:bold;">WhatsApp 0818098049</a>
-  </div>
-</section>
-<style>
-#galerie {
-  padding: 40px 15px;
-  background: #101f36;
-  text-align: center;
-}
-#galerie h2 {
-  color: #f4bd42;
-  font-size: 30px;
-  margin-bottom: 25px;
-}
-.galerie-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 15px;
-  max-width: 1100px;
-  margin: auto;
-}
-.galerie-grid img {
-  width: 100%;
-  height: 250px;
-  object-fit: cover;
-  border-radius: 12px;
-  border: 2px solid #f4bd42;
-  transition: transform 0.3s;
-}
-.galerie-grid img:hover {
-  transform: scale(1.03);
-}
-</style>
-
-<section id="galerie">
-  <h2>GALERIE PHOTOS BAWES</h2>
-  <p style="color:white;">Découvrez les images d'INGÉNIEUR BAWES – Rocher des Âges Etana Emmanuel.</p>
-
-  <div class="galerie-grid">
-
-    <a href="file_00000000116472469c916329d5dfcdc4.png" target="_blank">
-      <img src="file_00000000116472469c916329d5dfcdc4.png" alt="Photo BAWES 1" loading="lazy">
-    </a>
-
-    <a href="Screenshot_20260503-064836.jpg" target="_blank">
-      <img src="Screenshot_20260503-064836.jpg" alt="Photo BAWES 2" loading="lazy">
-    </a>
-
-    <a href="Screenshot_20251102-210636.jpg" target="_blank">
-      <img src="Screenshot_20251102-210636.jpg" alt="Photo BAWES 3" loading="lazy">
-    </a>
-
-    <a href="Snapchat-1512033026.jpg" target="_blank">
-      <img src="Snapchat-1512033026.jpg" alt="Photo BAWES 4" loading="lazy">
-    </a>
-
-    <a href="Snapchat-1448515397.jpg" target="_blank">
-      <img src="Snapchat-1448515397.jpg" alt="Photo BAWES 5" loading="lazy">
-    </a>
-
-    <a href="Snapchat-485913561.jpg" target="_blank">
-      <img src="Snapchat-485913561.jpg" alt="Photo BAWES 6" loading="lazy">
-    </a>
-
-    <a href="Snapchat-257349539.jpg" target="_blank">
-      <img src="Snapchat-257349539.jpg" alt="Photo BAWES 7" loading="lazy">
-    </a>
-
-    <a href="Snapchat-1357872336.jpg" target="_blank">
-      <img src="Snapchat-1357872336.jpg" alt="Photo BAWES 8" loading="lazy">
-    </a>
-
-    <a href="Snapchat-2098779173.jpg" target="_blank">
-      <img src="Snapchat-2098779173.jpg" alt="Photo BAWES 9" loading="lazy">
-    </a>
-
-    <a href="Snapchat-223880208.jpg" target="_blank">
-      <img src="Snapchat-223880208.jpg" alt="Photo BAWES 10" loading="lazy">
-    </a>
-
-    <a href="file_00000000132471f493e78937a0551fab.png" target="_blank">
-      <img src="file_00000000132471f493e78937a0551fab.png" alt="Photo BAWES 11" loading="lazy">
-    </a>
-
-  </div>
-</section>
-<section id="bawes-tv" style="padding:40px 15px;background:#101f36;text-align:center;">
-  <h2 style="color:#f4bd42;font-size:30px;">BAWES TV</h2>
-  <p style="color:white;">Bienvenue sur BAWES TV, votre espace de vidéos et d'actualités.</p>
-
-  <div style="max-width:900px;margin:auto;">
-    <div style="background:#142743;padding:25px;border-radius:12px;">
-      <h3 style="color:#f4bd42;">Nos vidéos</h3>
-      <p style="color:white;">Retrouvez prochainement nos vidéos, présentations et réalisations.</p>
-    <div style="position:relative;width:100%;padding-bottom:56.25%;height:0;margin-top:20px;">
-  <iframe
-    src="https://www.youtube.com/embed/u49jHfTx_FA"
-    title="BAWES TV - Rocher des Âges"
-    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;border-radius:12px;"
-    allowfullscreen>
-  </iframe>
-    <div style="position:relative;width:100%;padding-bottom:56.25%;height:0;margin-top:20px;">
-  <iframe
-    src="https://www.youtube.com/embed/6r3OtoWsfdc"
-    title="BAWES TV - Deuxième vidéo"
-    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;border-radius:12px;"
-    allowfullscreen>
-  </iframe>
-      <div style="position:relative;width:100%;padding-bottom:56.25%;height:0;margin-top:20px;">
-  <iframe
-    src="https://www.youtube.com/embed/u49jHfTx_FA"
-    title="BAWES TV - Troisième video"
-    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;border-radius:12px;"
-    allowfullscreen>
-  </iframe>
-</div>
-</div>  
-</div>
-    </div>
+  <h2 class="section-title">NOS SERVICES ET COMPÉTENCES</h2>
+  <div class="cards">
+    <article class="card"><h3>💻 Informatique</h3><p>Formation, assistance technique et accompagnement numérique.</p></article>
+    <article class="card"><h3>🤖 Intelligence artificielle</h3><p>Accompagnement à l'utilisation des outils d'IA et création de contenus.</p></article>
+    <article class="card"><h3>🎬 Production vidéo</h3><p>Montage, réalisation, photographie et contenus audiovisuels.</p></article>
+    <article class="card"><h3>📢 Publicité</h3><p>Conception de visuels et supports publicitaires pour entreprises et commerces.</p></article>
+    <article class="card"><h3>🌐 Solutions web</h3><p>Création de sites web et accompagnement de projets numériques.</p></article>
+    <article class="card"><h3>🖥️ Technologie</h3><p>Conseil informatique, installation et assistance selon les services disponibles.</p></article>
   </div>
 </section>
 
-  <section id="formations" style="padding:40px 15px;background:#101f36;color:white;">
-  <h2 style="color:#f4bd42;text-align:center;">
-    NOS FORMATIONS
-  </h2>
-
-  <p style="text-align:center;">
-    Découvrez les formations de BAWES DIGITAL ACADEMY
-    en informatique, intelligence artificielle et technologies numériques.
-  </p>
-
-  <div style="max-width:900px;margin:25px auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;">
-
-    <article style="padding:20px;background:#1b2e49;border-radius:12px;">
-      <h3>💻 Informatique de base</h3>
-      <p>Découverte de l’ordinateur, Windows, clavier, souris, fichiers et logiciels.</p>
-    </article>
-
-    <article style="padding:20px;background:#1b2e49;border-radius:12px;">
-      <h3>🤖 Intelligence artificielle</h3>
-      <p>Apprenez à utiliser les outils IA et à rédiger des prompts efficaces.</p>
-    </article>
-
-    <article style="padding:20px;background:#1b2e49;border-radius:12px;">
-      <h3>🎬 Création vidéo avec IA</h3>
-      <p>Créez des vidéos, publicités et contenus numériques avec des outils IA.</p>
-    </article>
-
-    <article style="padding:20px;background:#1b2e49;border-radius:12px;">
-      <h3>🎨 Design graphique</h3>
-      <p>Conception d’affiches, flyers, logos et visuels pour les réseaux sociaux.</p>
-    </article>
-
-    <article style="padding:20px;background:#1b2e49;border-radius:12px;">
-      <h3>🌐 Création de sites web</h3>
-      <p>Apprenez les bases pour créer et publier un site internet.</p>
-    </article>
-
-    <article style="padding:20px;background:#1b2e49;border-radius:12px;">
-      <h3>🧑‍🏫 Accompagnement numérique</h3>
-      <p>Assistance et conseils pour vos projets informatiques et numériques.</p>
-    </article>
-
-  </div>
-
-  <div style="text-align:center;">
-    <a class="btn" href="boutique.html">S’INSCRIRE À UNE FORMATION</a>
+<section id="bawes-tv">
+  <h2 class="section-title">BAWES TV</h2>
+  <p class="section-intro">Votre espace de vidéos, de présentations et de créations audiovisuelles.</p>
+  <div class="video-grid">
+    <div class="card"><h3>BAWES TV – Présentation</h3><div class="video-frame"><iframe src="https://www.youtube.com/embed/u49jHfTx_FA" title="BAWES TV - Présentation" loading="lazy" allowfullscreen></iframe></div></div>
+    <div class="card"><h3>BAWES TV – Vidéo 2</h3><div class="video-frame"><iframe src="https://www.youtube.com/embed/6r3OtoWsfdc" title="BAWES TV - Vidéo 2" loading="lazy" allowfullscreen></iframe></div></div>
   </div>
 </section>
 
+<section class="social" id="reseaux-sociaux">
+  <h2 class="section-title">RETROUVEZ BAWES SUR LES RÉSEAUX SOCIAUX</h2>
+  <p>Suivez les activités et les contenus d'INGÉNIEUR BAWES et de BAWES TV.</p>
+  <div class="social-links">
+    <a href="https://www.facebook.com/ingenieur.bawesbamokoto.1" target="_blank" rel="noopener noreferrer" style="background:#1877f2">📘 Facebook</a>
+    <a href="https://www.instagram.com/ingenieur.bawesbamokoto.5" target="_blank" rel="noopener noreferrer" style="background:#c13584">📸 Instagram</a>
+    <a href="https://www.tiktok.com/@baruti.tabernaclerighini" target="_blank" rel="noopener noreferrer" style="background:#000">🎵 TikTok</a>
+    <a href="https://www.youtube.com/@bawestv6613" target="_blank" rel="noopener noreferrer" style="background:#e62117">▶ YouTube – BAWES TV</a>
+  </div>
+  <h3 style="color:var(--gold)">CONTACT WHATSAPP</h3>
+  <div class="social-links">
+    <a href="https://wa.me/243815816340" target="_blank" rel="noopener noreferrer" style="background:#168b48">WhatsApp 0815816340</a>
+    <a href="https://wa.me/243818098049" target="_blank" rel="noopener noreferrer" style="background:#168b48">WhatsApp 0818098049</a>
+  </div>
+</section>
+
+<section id="galerie" class="gallery">
+  <h2 class="section-title">GALERIE PHOTOS BAWES</h2>
+  <p>Découvrez quelques images et réalisations d'INGÉNIEUR BAWES.</p>
+  <div class="gallery-grid">
+    <a href="file_00000000116472469c916329d5dfcdc4.png" target="_blank"><img src="file_00000000116472469c916329d5dfcdc4.png" alt="Photo BAWES 1" loading="lazy"></a>
+    <a href="Screenshot_20260503-064836.jpg" target="_blank"><img src="Screenshot_20260503-064836.jpg" alt="Photo BAWES 2" loading="lazy"></a>
+    <a href="Screenshot_20251102-210636.jpg" target="_blank"><img src="Screenshot_20251102-210636.jpg" alt="Photo BAWES 3" loading="lazy"></a>
+    <a href="Snapchat-1512033026.jpg" target="_blank"><img src="Snapchat-1512033026.jpg" alt="Photo BAWES 4" loading="lazy"></a>
+    <a href="Snapchat-1448515397.jpg" target="_blank"><img src="Snapchat-1448515397.jpg" alt="Photo BAWES 5" loading="lazy"></a>
+    <a href="Snapchat-485913561.jpg" target="_blank"><img src="Snapchat-485913561.jpg" alt="Photo BAWES 6" loading="lazy"></a>
+    <a href="Snapchat-257349539.jpg" target="_blank"><img src="Snapchat-257349539.jpg" alt="Photo BAWES 7" loading="lazy"></a>
+    <a href="Snapchat-1357872336.jpg" target="_blank"><img src="Snapchat-1357872336.jpg" alt="Photo BAWES 8" loading="lazy"></a>
+    <a href="Snapchat-2098779173.jpg" target="_blank"><img src="Snapchat-2098779173.jpg" alt="Photo BAWES 9" loading="lazy"></a>
+    <a href="Snapchat-223880208.jpg" target="_blank"><img src="Snapchat-223880208.jpg" alt="Photo BAWES 10" loading="lazy"></a>
+    <a href="file_00000000132471f493e78937a0551fab.png" target="_blank"><img src="file_00000000132471f493e78937a0551fab.png" alt="Photo BAWES 11" loading="lazy"></a>
+  </div>
+</section>
 
 <section id="contact">
-<div class="contact">
-<h2 class="section-title">CONTACTEZ INGÉNIEUR BAWES</h2>
-<p>Pour vos projets, formations, publicités et collaborations :</p>
-
-<p>📞 <a href="tel:+243818098049">+243 818 098 049</a></p>
-<p>📞 <a href="tel:+243815816340">+243 815 816 340</a></p>
-<p>📞 <a href="tel:+242847498207">+242 847 498 207</a></p>
-<p>📞 <a href="tel:+243986949126">+243 986 949 126</a></p>
-
-<p>📧 <a href="mailto:bawesetana@gmail.com">bawesetana@gmail.com</a></p>
-
-<a class="btn" href="tel:+243818098049">📞 APPELER</a>
-
-<a class="btn" href="https://wa.me/243818098049">💬 WHATSAPP</a>
-
-</div>
+  <div class="contact">
+    <h2 class="section-title">CONTACTEZ BAWES DIGITAL ACADEMY</h2>
+    <p>Pour les formations, projets numériques, publicités et collaborations :</p>
+    <p>📍 Matonge, commune de Kalamu, Kinshasa, RDC</p>
+    <p>📞 <a href="tel:+243818098049">+243 818 098 049</a></p>
+    <p>📞 <a href="tel:+243815816340">+243 815 816 340</a></p>
+    <p>📞 <a href="tel:+242847498207">+242 847 498 207</a></p>
+    <p>📞 <a href="tel:+243986949126">+243 986 949 126</a></p>
+    <p>📧 <a href="mailto:bawesetana@gmail.com">bawesetana@gmail.com</a></p>
+    <a class="btn" href="tel:+243818098049">📞 APPELER</a>
+    <a class="btn" href="https://wa.me/243818098049" target="_blank" rel="noopener noreferrer">💬 WHATSAPP</a>
+    <a class="btn" href="mailto:bawesetana@gmail.com">✉️ ENVOYER UN E-MAIL</a>
+  </div>
 </section>
+</main>
 
 <footer>
-<p>© 2026 INGÉNIEUR BAWES - Tous droits réservés.</p>
-<p>BAWES STUDIO | BAWES TV INTERNATIONAL</p>
-<p>Créativité, technologie et innovation.</p>
+  <p>© 2026 <strong>BAWES DIGITAL ACADEMY</strong> – Tous droits réservés.</p>
+  <p>BAWES GROUP • BAWES STUDIO • BAWES TV</p>
+  <p>Innovation, formation, créativité et technologie.</p>
+  <p><small>Les filiales et services signalés comme projets sont en cours de développement et de formalisation.</small></p>
 </footer>
-
 </body>
 </html>
