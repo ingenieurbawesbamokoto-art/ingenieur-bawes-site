@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portail de connexion BAWES GROUP réservé aux membres autorisés de la direction.">
+<title>Connexion | BAWES GROUP</title>
+<style>
+:root{--navy:#0b1428;--blue:#172747;--gold:#e7a928;--white:#f7f8fc;--muted:#aeb9ce;--line:rgba(255,255,255,.13)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Arial,Helvetica,sans-serif;color:var(--white);background:radial-gradient(circle at 15% 10%,#233b65 0,transparent 36%),linear-gradient(135deg,var(--navy),#101d37 65%,#080e1b);display:flex;align-items:center;justify-content:center;padding:24px}
+.container{width:100%;max-width:460px}.brand{text-align:center;margin-bottom:26px}.brand-mark{width:76px;height:76px;border:2px solid var(--gold);border-radius:18px;display:grid;place-items:center;margin:0 auto 14px;color:var(--gold);font-size:27px;font-weight:900;letter-spacing:1px;box-shadow:0 0 30px #e7a92822}.brand h1{margin:0;font-size:28px;letter-spacing:2px}.brand p{margin:9px 0 0;color:var(--gold);font-size:12px;letter-spacing:2px}
+.panel{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 20px 60px #0005;backdrop-filter:blur(12px)}.panel h2{margin:0 0 8px;font-size:23px}.intro{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 25px}.field{margin-bottom:18px}.field label{display:block;font-size:13px;margin-bottom:8px;color:#dce3f1}.field input{width:100%;padding:14px 15px;border-radius:10px;border:1px solid #34425d;background:#0b1428;color:#fff;font-size:16px;outline:none}.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e7a92820}.btn{width:100%;border:0;border-radius:10px;padding:15px;background:var(--gold);color:#111827;font-weight:800;font-size:15px;cursor:pointer}.btn:hover{filter:brightness(1.06)}.notice{margin-top:17px;font-size:12px;line-height:1.5;color:var(--muted);text-align:center}.status{font-size:13px;margin-top:14px;min-height:18px;color:#ffd780}.back{display:block;text-align:center;margin-top:22px;color:#e6ebf5;text-decoration:none;font-size:13px}.back:hover{color:var(--gold)}.lock{display:inline-block;color:var(--gold);margin-right:6px}
+@media(max-width:420px){.panel{padding:23px}.brand h1{font-size:24px}}
+</style>
+</head>
+<body>
+<main class="container">
+  <header class="brand">
+    <div class="brand-mark">BG</div>
+    <h1>BAWES GROUP</h1>
+    <p>INNOVATION • EXCELLENCE • LEADERSHIP</p>
+  </header>
+  <section class="panel">
+    <h2><span class="lock">🔐</span>Portail de direction</h2>
+    <p class="intro">Cet espace est réservé aux membres autorisés de la direction et aux responsables habilités.</p>
+    <form id="loginForm">
+      <div class="field"><label for="email">Adresse e-mail professionnelle</label><input id="email" type="email" autocomplete="username" placeholder="nom@bawesgroup.com" required></div>
+      <div class="field"><label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" placeholder="Saisissez votre mot de passe" required></div>
+      <button class="btn" type="submit">Se connecter</button>
+      <div id="status" class="status" role="status"></div>
+    </form>
+    <p class="notice">L’accès doit être accordé uniquement aux comptes autorisés. Ne partagez jamais vos identifiants.</p>
+  </section>
+  <a class="back" href="groupe-bawes.html">← Retour à la présentation de BAWES GROUP</a>
+</main>
+<script>
+// Interface de démonstration : aucun compte n'est authentifié par cette page seule.
+// Pour activer une vraie connexion, intégrer Supabase Auth et protéger les pages/données côté serveur.
+document.getElementById('loginForm').addEventListener('submit',function(e){e.preventDefault();document.getElementById('status').textContent='Connexion non activée : le système d’authentification sécurisé doit encore être configuré.';});
+</script>
+</body>
+</html>
