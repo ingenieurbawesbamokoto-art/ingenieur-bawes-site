@@ -2477,9 +2477,7 @@ function genererRecuPaiement(paiement) {
     paiement.created_at
   ).toLocaleString("fr-FR");
 
-  const montant = Number(
-    paiement.amount
-  ).toLocaleString("fr-FR", {
+  const montant = Number(paiement.amount).toLocaleString("fr-FR", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2
   });
@@ -2545,14 +2543,15 @@ function genererRecuPaiement(paiement) {
     <body>
       <div class="recu">
         <div style="text-align:center; margin-bottom:20px;">
-  <img
-    src="https://ingenieurbawesbamokoto-art.github.io/ingenieur-bawes-site/logo%20bawes.png"
-    alt="Logo BAWES DIGITAL ACADEMY"
-    style="width:120px; height:auto; object-fit:contain;"
-  >
-  <h1>BAWES DIGITAL ACADEMY</h1>
-  <p>FORMATION • INFORMATIQUE • TECHNOLOGIES NUMÉRIQUES</p>
-</div>
+          <img
+            src="https://ingenieurbawesbamokoto-art.github.io/ingenieur-bawes-site/logo%20bawes.png"
+            alt="Logo BAWES DIGITAL ACADEMY"
+            style="width:120px; height:auto; object-fit:contain;"
+          >
+          <h1>BAWES DIGITAL ACADEMY</h1>
+          <p>FORMATION • INFORMATIQUE • TECHNOLOGIES NUMÉRIQUES</p>
+        </div>
+
         <h2>REÇU DE PAIEMENT</h2>
 
         <div class="reference">
@@ -2570,9 +2569,7 @@ function genererRecuPaiement(paiement) {
           </tr>
           <tr>
             <td>Montant payé</td>
-            <td class="montant">
-              ${montant} ${paiement.currency}
-            </td>
+            <td class="montant">${montant} ${paiement.currency}</td>
           </tr>
           <tr>
             <td>Statut</td>
@@ -2596,50 +2593,54 @@ function genererRecuPaiement(paiement) {
         <button onclick="window.print()">
           🖨️ IMPRIMER / ENREGISTRER EN PDF
         </button>
+
         <button id="boutonWhatsApp" type="button">
-       📲 ENVOYER LE REÇU PAR WHATSAPP
-     </button>
+          📲 ENVOYER LE REÇU PAR WHATSAPP
+        </button>
       </div>
+    </body>
+    </html>
+  `);
 
+  fenetre.document.close();
 
-fenetre.document.close();
+  const boutonWhatsApp =
+    fenetre.document.getElementById("boutonWhatsApp");
 
-const boutonWhatsApp =
-  fenetre.document.getElementById("boutonWhatsApp");
+  boutonWhatsApp.onclick = function () {
+    const numero = fenetre.prompt(
+      "Entrez le numéro WhatsApp avec l'indicatif du pays :"
+    );
 
-boutonWhatsApp.onclick = function () {
-  const numero = fenetre.prompt(
-    "Entrez le numéro WhatsApp de l'apprenant avec l'indicatif pays :"
-  );
+    if (!numero) return;
 
-  if (!numero) return;
+    const numeroNettoye = numero.replace(/[^0-9]/g, "");
 
-  const numeroNettoye = numero.replace(/[^0-9]/g, "");
+    if (numeroNettoye.length < 10) {
+      fenetre.alert("Veuillez entrer un numéro valide avec indicatif pays.");
+      return;
+    }
 
-  if (numeroNettoye.length < 10) {
-    fenetre.alert("Veuillez entrer un numéro WhatsApp valide avec indicatif pays.");
-    return;
-  }
+    const messageWhatsApp =
+      "BAWES DIGITAL ACADEMY\n" +
+      "REÇU DE PAIEMENT\n\n" +
+      "Référence : " + paiement.transaction_reference + "\n" +
+      "Apprenant : " + paiement.student_name + "\n" +
+      "Montant : " + montant + " " + paiement.currency + "\n" +
+      "Statut : " + paiement.payment_status.toUpperCase() + "\n" +
+      "Date : " + datePaiement + "\n\n" +
+      "Merci pour votre confiance !";
 
-  const message =
-    "BAWES DIGITAL ACADEMY\n" +
-    "REÇU DE PAIEMENT\n\n" +
-    "Référence : " + paiement.transaction_reference + "\n" +
-    "Apprenant : " + paiement.student_name + "\n" +
-    "Montant : " + montant + " " + paiement.currency + "\n" +
-    "Statut : " + paiement.payment_status.toUpperCase() + "\n" +
-    "Date : " + datePaiement + "\n\n" +
-    "Merci pour votre confiance !";
+    const lien =
+      "https://wa.me/" +
+      numeroNettoye +
+      "?text=" +
+      encodeURIComponent(messageWhatsApp);
 
-  const lien =
-    "https://wa.me/" +
-    numeroNettoye +
-    "?text=" +
-    encodeURIComponent(message);
-
-  fenetre.open(lien, "_blank");
-};
+    fenetre.open(lien, "_blank");
+  };
 }
+  
 
   console.log("FONCTION CONNEXION CHARGÉE :", typeof connexion);
   
