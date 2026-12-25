@@ -2250,8 +2250,17 @@ async function chargerPaiements() {
       };
 
       tdAction.appendChild(selectStatut);
-      tr.appendChild(tdAction);
 
+const boutonRecu = document.createElement("button");
+boutonRecu.type = "button";
+boutonRecu.textContent = "🧾 GÉNÉRER LE REÇU";
+
+boutonRecu.onclick = function () {
+  genererRecuPaiement(paiement);
+};
+
+tdAction.appendChild(boutonRecu);
+tr.appendChild(tdAction);
       liste.appendChild(tr);
     });
 
@@ -2448,6 +2457,139 @@ async function enregistrerPaiement(event) {
   await chargerPaiements();
 }
 
+
+function genererRecuPaiement(paiement) {
+  const fenetre = window.open("", "_blank");
+
+  if (!fenetre) {
+    alert("Veuillez autoriser les fenêtres pop-up pour imprimer le reçu.");
+    return;
+  }
+
+  const datePaiement = new Date(
+    paiement.created_at
+  ).toLocaleString("fr-FR");
+
+  const montant = Number(
+    paiement.amount
+  ).toLocaleString("fr-FR", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+
+  fenetre.document.write(`
+    <!DOCTYPE html>
+    <html lang="fr">
+    <head>
+      <meta charset="UTF-8">
+      <title>Reçu BAWES - ${paiement.transaction_reference}</title>
+      <style>
+        body {
+          font-family: Arial, sans-serif;
+          padding: 40px;
+          color: #222;
+        }
+        .recu {
+          max-width: 700px;
+          margin: auto;
+          border: 2px solid #222;
+          padding: 30px;
+        }
+        h1, h2 {
+          text-align: center;
+        }
+        .reference {
+          text-align: center;
+          font-weight: bold;
+          margin: 20px;
+        }
+        table {
+          width: 100%;
+          border-collapse: collapse;
+          margin-top: 25px;
+        }
+        td {
+          padding: 12px;
+          border: 1px solid #ccc;
+        }
+        .montant {
+          font-size: 22px;
+          font-weight: bold;
+        }
+        .signature {
+          margin-top: 60px;
+          text-align: right;
+        }
+        button {
+          padding: 12px 25px;
+          margin-top: 25px;
+          cursor: pointer;
+        }
+        @media print {
+          button {
+            display: none;
+          }
+          body {
+            padding: 0;
+          }
+        }
+      </style>
+    </head>
+    <body>
+      <div class="recu">
+        <h1>BAWES DIGITAL ACADEMY</h1>
+        <h2>REÇU DE PAIEMENT</h2>
+
+        <div class="reference">
+          Référence : ${paiement.transaction_reference}
+        </div>
+
+        <table>
+          <tr>
+            <td>Apprenant</td>
+            <td>${paiement.student_name}</td>
+          </tr>
+          <tr>
+            <td>Moyen de paiement</td>
+            <td>${paiement.payment_method}</td>
+          </tr>
+          <tr>
+            <td>Montant payé</td>
+            <td class="montant">
+              ${montant} ${paiement.currency}
+            </td>
+          </tr>
+          <tr>
+            <td>Statut</td>
+            <td>${paiement.payment_status.toUpperCase()}</td>
+          </tr>
+          <tr>
+            <td>Date</td>
+            <td>${datePaiement}</td>
+          </tr>
+        </table>
+
+        <p style="margin-top:30px;">
+          Nous confirmons l'enregistrement de cette transaction.
+        </p>
+
+        <div class="signature">
+          Administration<br><br>
+          BAWES DIGITAL ACADEMY
+        </div>
+
+        <button onclick="window.print()">
+          🖨️ IMPRIMER / ENREGISTRER EN PDF
+        </button>
+      </div>
+    </body>
+    </html>
+  `);
+
+  fenetre.document.close();
+}
+
+  
   
 </script>
 
