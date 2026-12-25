@@ -154,10 +154,13 @@ async function verifierPaiement() {
 
   } catch (error) {
 
-    message.innerHTML =
-      '<p class="error">Erreur de connexion au service de vérification.</p>';
+    console.error("ERREUR VERIFICATION BAWES :", error);
 
-  }
+    message.innerHTML =
+      '<p class="error">ERREUR TECHNIQUE :</p>' +
+      '<p>' + error.message + '</p>';
+
+}
 }
 
 verifierPaiement();
