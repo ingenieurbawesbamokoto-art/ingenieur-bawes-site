@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Administration | BAWES DIGITAL ACADEMY</title>
@@ -2598,6 +2599,12 @@ function genererRecuPaiement(paiement) {
           BAWES DIGITAL ACADEMY
         </div>
 
+        <div style="text-align:center; margin-top:30px;">
+  <h3>VÉRIFICATION DU PAIEMENT</h3>
+  <div id="qrcode" style="display:inline-block;"></div>
+  <p>Scannez ce QR Code pour vérifier la référence du paiement.</p>
+</div>
+
         <button onclick="window.print()">
           🖨️ IMPRIMER / ENREGISTRER EN PDF
         </button>
@@ -2611,6 +2618,34 @@ function genererRecuPaiement(paiement) {
   `);
 
   fenetre.document.close();
+
+  const scriptQRCode = fenetre.document.createElement("script");
+
+scriptQRCode.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+
+scriptQRCode.onload = function () {
+  const zoneQRCode = fenetre.document.getElementById("qrcode");
+
+  if (!zoneQRCode) return;
+
+  const donneesQRCode = JSON.stringify({
+    academy: "BAWES DIGITAL ACADEMY",
+    reference: paiement.transaction_reference,
+    student: paiement.student_name,
+    amount: montant + " " + paiement.currency,
+    status: paiement.payment_status
+  });
+
+  new fenetre.QRCode(zoneQRCode, {
+    text: donneesQRCode,
+    width: 150,
+    height: 150,
+    correctLevel: fenetre.QRCode.CorrectLevel.H
+  });
+};
+
+fenetre.document.head.appendChild(scriptQRCode);
+  
 
   const boutonWhatsApp =
     fenetre.document.getElementById("boutonWhatsApp");
