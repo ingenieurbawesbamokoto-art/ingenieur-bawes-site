@@ -2456,10 +2456,15 @@ async function enregistrerPaiement(event) {
     });
 
   if (error) {
+  if (error.code === "23505") {
+    message.textContent =
+      "REFUSÉ : cette référence de paiement existe déjà. Veuillez saisir une nouvelle référence.";
+  } else {
     message.textContent =
       "Erreur d'enregistrement : " + error.message;
-    return;
   }
+  return;
+}
 
   message.textContent =
     "Transaction enregistrée avec succès. Statut : EN ATTENTE.";
