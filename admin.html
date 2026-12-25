@@ -837,6 +837,63 @@ td a {
   <h2>💳 GESTION DES PAIEMENTS ÉLECTRONIQUES</h2>
   <p>Suivi des paiements des apprenants de BAWES DIGITAL ACADEMY.</p>
 
+<button type="button" onclick="afficherFormulairePaiement()">
+  ➕ ENREGISTRER UN PAIEMENT
+</button>
+
+<form id="formPaiement" onsubmit="enregistrerPaiement(event)" style="display:none;">
+
+  <h3>💳 NOUVELLE TRANSACTION</h3>
+
+  <label>Inscription de l'apprenant</label>
+  <select id="inscriptionPaiement" required>
+    <option value="">Sélectionner un apprenant</option>
+  </select>
+
+  <label>Référence de transaction</label>
+  <input
+    type="text"
+    id="referencePaiement"
+    placeholder="Ex. MPESA-2026-001"
+    required
+  >
+
+  <label>Moyen de paiement</label>
+  <select id="moyenPaiement" required>
+    <option value="M-Pesa">M-Pesa</option>
+    <option value="Airtel Money">Airtel Money</option>
+    <option value="Orange Money">Orange Money</option>
+    <option value="Afrimoney">Afrimoney</option>
+    <option value="Carte bancaire">Carte bancaire</option>
+  </select>
+
+  <label>Montant payé</label>
+  <input
+    type="number"
+    id="montantPaiement"
+    min="0.01"
+    step="0.01"
+    required
+  >
+
+  <label>Devise</label>
+  <select id="devisePaiement" required>
+    <option value="CDF">CDF</option>
+    <option value="USD">USD</option>
+  </select>
+
+  <button type="submit">
+    💾 ENREGISTRER LA TRANSACTION
+  </button>
+
+  <button type="button" onclick="document.getElementById('formPaiement').style.display='none'">
+    Annuler
+  </button>
+
+  <p id="messageEnregistrementPaiement"></p>
+</form>
+
+  
   <div class="table-wrap">
     <table>
       <thead>
@@ -2152,7 +2209,121 @@ async function chargerPaiements() {
 }
 
   
- 
+function afficherFormulairePaiement() {
+  const formulaire = document.getElementById("formPaiement");
+
+  formulaire.style.display = "block";
+
+  chargerInscriptionsPaiement();
+}
+
+async function chargerInscriptionsPaiement() {
+  const select = document.getElementById("inscriptionPaiement");
+  const message = document.getElementById("messageEnregistrementPaiement");
+
+  select.innerHTML =
+    '<option value="">Chargement des apprenants...</option>';
+
+  const { data, error } = await supabaseClient
+    .from("registration_requests")
+    .select("id, full_name")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    select.innerHTML =
+      '<option value="">Erreur de chargement</option>';
+
+    message.textContent =
+      "Erreur : " + error.message;
+    return;
+  }
+
+  select.innerHTML =
+    '<option value="">Sélectionner un apprenant</option>';
+
+  if (!data || data.length === 0) {
+    select.innerHTML =
+      '<option value="">Aucun apprenant inscrit</option>';
+    return;
+  }
+
+  data.forEach((apprenant) => {
+    const option = document.createElement("option");
+
+    option.value = apprenant.id;
+    option.textContent = apprenant.full_name;
+
+    select.appendChild(option);
+  });
+}
+
+
+async function enregistrerPaiement(event) {
+  event.preventDefault();
+
+  const message = document.getElementById(
+    "messageEnregistrementPaiement"
+  );
+
+  const registrationId =
+    document.getElementById("inscriptionPaiement").value;
+
+  const reference =
+    document.getElementById("referencePaiement").value.trim();
+
+  const moyen =
+    document.getElementById("moyenPaiement").value;
+
+  const montant =
+    Number(document.getElementById("montantPaiement").value);
+
+  const devise =
+    document.getElementById("devisePaiement").value;
+
+  const select = document.getElementById("inscriptionPaiement");
+
+  const nomApprenant =
+    select.options[select.selectedIndex].textContent;
+
+  if (!registrationId || !reference || !nomApprenant) {
+    message.textContent = "Veuillez remplir tous les champs.";
+    return;
+  }
+
+  if (!Number.isFinite(montant) || montant <= 0) {
+    message.textContent = "Montant invalide.";
+    return;
+  }
+
+  message.textContent = "Enregistrement en cours...";
+
+  const { error } = await supabaseClient
+    .from("payment_transactions")
+    .insert({
+      registration_id: registrationId,
+      transaction_reference: reference,
+      student_name: nomApprenant,
+      payment_method: moyen,
+      amount: montant,
+      currency: devise,
+      payment_status: "pending"
+    });
+
+  if (error) {
+    message.textContent =
+      "Erreur d'enregistrement : " + error.message;
+    return;
+  }
+
+  message.textContent =
+    "Transaction enregistrée avec succès. Statut : EN ATTENTE.";
+
+  document.getElementById("formPaiement").reset();
+
+  await chargerPaiements();
+}
+
+  
 </script>
 
 </body>
