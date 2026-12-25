@@ -2287,16 +2287,17 @@ tr.appendChild(tdAction);
 
   
 
+
 async function modifierStatutPaiement(id, nouveauStatut) {
   const message = document.getElementById("messagePaiements");
 
-  message.textContent = "Modification du statut en cours...";
+  message.textContent = "Vérification du paiement en cours...";
 
-  // 1. Récupérer les informations de la transaction
+  // 1. Lire la transaction
   const { data: paiement, error: erreurLecture } =
     await supabaseClient
       .from("payment_transactions")
-      .select("registration_id, amount, currency")
+      .select("registration_id, amount, currency, payment_status")
       .eq("id", id)
       .single();
 
@@ -2306,17 +2307,30 @@ async function modifierStatutPaiement(id, nouveauStatut) {
     return;
   }
 
-  // 2. Modifier le statut de la transaction
-  const { error: erreurPaiement } = await supabaseClient
-    .from("payment_transactions")
-    .update({
-      payment_status: nouveauStatut,
-      confirmed_at:
-        nouveauStatut === "successful"
-          ? new Date().toISOString()
-          : null
-    })
-    .eq("id", id);
+  // 2. Bloquer toute modification d'un paiement confirmé
+  if (paiement.payment_status === "successful") {
+    message.textContent =
+      "REFUSÉ : ce paiement est déjà confirmé et ne peut plus être modifié.";
+
+    await chargerPaiements();
+    return;
+  }
+
+  // 3. Modifier uniquement si le paiement n'est pas déjà confirmé
+  const { data: modification, error: erreurPaiement } =
+    await supabaseClient
+      .from("payment_transactions")
+      .update({
+        payment_status: nouveauStatut,
+        confirmed_at:
+          nouveauStatut === "successful"
+            ? new Date().toISOString()
+            : null
+      })
+      .eq("id", id)
+      .neq("payment_status", "successful")
+      .select("id")
+      .maybeSingle();
 
   if (erreurPaiement) {
     message.textContent =
@@ -2325,7 +2339,14 @@ async function modifierStatutPaiement(id, nouveauStatut) {
     return;
   }
 
-  // 3. Synchroniser le dossier si le paiement est réussi
+  if (!modification) {
+    message.textContent =
+      "REFUSÉ : cette transaction a déjà été confirmée.";
+    await chargerPaiements();
+    return;
+  }
+
+  // 4. Synchroniser le dossier de l'apprenant
   if (nouveauStatut === "successful") {
     const { error: erreurInscription } = await supabaseClient
       .from("registration_requests")
@@ -2338,7 +2359,7 @@ async function modifierStatutPaiement(id, nouveauStatut) {
 
     if (erreurInscription) {
       message.textContent =
-        "Transaction réussie, mais erreur de synchronisation du dossier : " +
+        "Paiement confirmé, mais erreur de synchronisation : " +
         erreurInscription.message;
       await chargerPaiements();
       return;
@@ -2350,6 +2371,7 @@ async function modifierStatutPaiement(id, nouveauStatut) {
 
   await chargerPaiements();
 }
+
 
 
 
