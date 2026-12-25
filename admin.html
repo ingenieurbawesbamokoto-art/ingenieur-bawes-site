@@ -785,6 +785,7 @@ async function connexion() {
       message.textContent = "Erreur : " + error.message;
       return;
     }
+    alert("Connexion Supabase réussie !");
 
     if (!data.user) {
       message.textContent = "Utilisateur non trouvé.";
