@@ -2563,6 +2563,10 @@ function genererRecuPaiement(paiement) {
             <td>${paiement.student_name}</td>
           </tr>
           <tr>
+            <td>Téléphone / WhatsApp</td>
+             <td>${paiement.whatsapp || "Non renseigné"}</td>
+              </tr>
+          <tr>
             <td>Moyen de paiement</td>
             <td>${paiement.payment_method}</td>
           </tr>
@@ -2625,6 +2629,7 @@ function genererRecuPaiement(paiement) {
       "REÇU DE PAIEMENT\n\n" +
       "Référence : " + paiement.transaction_reference + "\n" +
       "Apprenant : " + paiement.student_name + "\n" +
+      "Téléphone : " + (paiement.whatsapp || "Non renseigné") + "\n" +
       "Montant : " + montant + " " + paiement.currency + "\n" +
       "Statut : " + paiement.payment_status.toUpperCase() + "\n" +
       "Date : " + datePaiement + "\n\n" +
