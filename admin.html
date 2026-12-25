@@ -1886,6 +1886,61 @@ async function ouvrirGestionModules(formation) {
     }
   }
 }
+
+  function imprimerRapportBAWES() {
+
+  const format = document.getElementById("formatPapier").value;
+  const orientation = document.getElementById("orientationPapier").value;
+  const marges = document.getElementById("margesPapier").value;
+  const echelle = document.getElementById("echellePapier").value;
+
+  let ancienStyle = document.getElementById("styleImpressionBAWES");
+
+  if (ancienStyle) {
+    ancienStyle.remove();
+  }
+
+  const style = document.createElement("style");
+  style.id = "styleImpressionBAWES";
+
+  style.innerHTML = `
+    @media print {
+      @page {
+        size: ${format} ${orientation};
+        margin: ${marges};
+      }
+
+      body {
+        zoom: ${echelle}%;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 10pt;
+      }
+
+      #reglagesImpression {
+        display: none !important;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th, td {
+        border: 1px solid #333;
+        padding: 5px;
+        font-size: 9pt;
+      }
+
+      tr {
+        page-break-inside: avoid;
+      }
+    }
+  `;
+
+  document.head.appendChild(style);
+
+  window.print();
+}
  
 </script>
 
