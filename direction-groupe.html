@@ -28,7 +28,8 @@ th{background:#f2f4f8;color:var(--n)}.pill{display:inline-block;padding:5px 8px;
 .hidden{display:none!important}.org{display:grid;gap:9px;max-width:520px;margin:auto;text-align:center}
 .org div{background:var(--b);color:#fff;padding:13px;border-radius:8px}.org div:first-child,.org div:last-child{background:var(--g);color:var(--n);font-weight:bold}
 footer{text-align:center;color:#687386;padding:20px;font-size:12px}.print-header{display:none}
-.rate-card{border:1px solid #e6eaf1;border-radius:12px;padding:14px;background:#fbfcff}.rate-value{font-size:23px;font-weight:bold;color:var(--n)}
+.rate-card{border:1px solid #e6eaf1;border-radius:12px;padding:14px;background:#fbfcff}
+.rate-value{font-size:23px;font-weight:bold;color:var(--n)}
 @media(max-width:560px){h1{font-size:21px}.wrap{padding:12px}.panel,section{padding:15px}.btn{width:100%;text-align:center}}
 @media print{
 body{background:white;color:black}header,.no-print,#loading,footer{display:none!important}#content{display:block!important}
@@ -53,10 +54,9 @@ th{background:#eee!important;color:#000!important}*{-webkit-print-color-adjust:e
 <section id="academySection" class="hidden">
 <div class="print-header"><h1>BAWES DIGITAL ACADEMY</h1><p>FORMATION • INFORMATIQUE • TECHNOLOGIES NUMÉRIQUES</p><h2 id="printTitle">Rapport du tableau de bord</h2><p id="printDate"></p></div>
 <h2>Tableau de bord — BAWES DIGITAL ACADEMY</h2><p id="academyInfo">Gestion des inscriptions, formations et paiements.</p>
-
 <section class="no-print" id="exchangeSection">
 <h3>Gestion des taux de change et convertisseur</h3>
-<p class="small">Les taux sont saisis par la direction et conservés dans l’historique. Le taux BCC n’est pas téléchargé automatiquement. Le taux commercial BAWES sert aux conversions et aux soldes comparatifs.</p>
+<p class="small">Les taux sont saisis par la direction et conservés dans l’historique. Le taux BCC n’est pas téléchargé automatiquement. Le taux commercial BAWES sert aux conversions comparatives.</p>
 <div class="grid">
 <div class="rate-card"><b>Taux officiel BCC</b><div class="rate-value" id="officialRateDisplay">Non renseigné</div><p class="small" id="officialRateDate">Dernière valeur enregistrée</p></div>
 <div class="rate-card"><b>Taux commercial BAWES</b><div class="rate-value" id="commercialRateDisplay">Non renseigné</div><p class="small" id="commercialRateDate">Dernière valeur enregistrée</p></div>
@@ -79,11 +79,29 @@ th{background:#eee!important;color:#000!important}*{-webkit-print-color-adjust:e
 
 <div class="grid">
 <div class="card"><h3>Inscriptions</h3><div class="stat" id="statRegistrations">0</div><p>Total des demandes</p></div>
-<div class="card"><h3>Montant attendu</h3><div class="stat" id="statExpected">—</div><p>Équivalent USD au taux commercial BAWES</p></div>
-<div class="card"><h3>Montant payé</h3><div class="stat" id="statPaid">—</div><p>Équivalent USD au taux commercial BAWES</p></div>
-<div class="card"><h3>Solde restant</h3><div class="stat" id="statBalance">—</div><p>Équivalent USD au taux commercial BAWES</p></div>
+<div class="card"><h3>Montant attendu</h3><div class="stat" id="statExpected">—</div><p>Équivalent USD</p></div>
+<div class="card"><h3>Montant payé</h3><div class="stat" id="statPaid">—</div><p>Équivalent USD</p></div>
+<div class="card"><h3>Solde restant</h3><div class="stat" id="statBalance">—</div><p>Équivalent USD</p></div>
 </div>
-<div class="notice" id="financeNote">Les montants du cours, des modules et des paiements sont convertis en USD équivalent pour éviter d’additionner directement USD et CDF.</div>
+<div class="notice" id="financeNote">Les montants USD et CDF sont convertis pour permettre leur comparaison.</div>
+
+<section class="no-print" id="paymentSection">
+<h3>Enregistrer un paiement / versement</h3>
+<div class="notice">Les paiements peuvent être fractionnés et reçus en USD, en CDF ou dans les deux monnaies. Chaque nouveau versement conserve son propre taux commercial BAWES. Les anciens paiements restent conservés dans leur champ historique.</div>
+<div class="row">
+<div><label for="paymentRegistration">Apprenant / inscription</label><select id="paymentRegistration"><option value="">Chargement…</option></select></div>
+<div><label for="paymentAmount">Montant reçu</label><input id="paymentAmount" type="number" min="0.01" step="0.01" placeholder="Ex. 25"></div>
+<div><label for="paymentCurrency">Devise</label><select id="paymentCurrency"><option value="USD">USD</option><option value="CDF">CDF</option></select></div>
+<div><label for="paymentMethod">Moyen de paiement</label><select id="paymentMethod"><option>Espèces</option><option>M-Pesa</option><option>Airtel Money</option><option>Orange Money</option><option>Virement bancaire</option><option>Autre</option></select></div>
+<div><label for="paymentReference">Référence transaction</label><input id="paymentReference" maxlength="150" placeholder="Facultatif"></div>
+<div><label for="paymentNotes">Observation</label><input id="paymentNotes" maxlength="300" placeholder="Ex. Première tranche"></div>
+</div>
+<div class="rate-card"><b>Taux commercial appliqué</b><div class="rate-value" id="paymentRateDisplay">Non disponible</div><p class="small" id="paymentPreview">Sélectionnez un apprenant et saisissez un montant.</p></div>
+<div class="actions" style="margin-top:12px"><button class="btn dark" id="savePayment" type="button">Enregistrer le versement</button><button class="btn light" id="refreshPayments" type="button">Actualiser les paiements</button></div>
+<p id="paymentMsg" class="small"></p>
+<h3>Historique des versements</h3><p id="paymentHistoryInfo" class="small">Sélectionnez un apprenant.</p>
+<div class="table-wrap"><table><thead><tr><th>Date</th><th>Montant reçu</th><th>Équivalent USD</th><th>Taux enregistré</th><th>Moyen</th><th>Référence / Observation</th><th>Reçu</th></tr></thead><tbody id="paymentHistoryBody"><tr><td colspan="7">Aucun apprenant sélectionné.</td></tr></tbody></table></div>
+</section>
 
 <section><h3>Liste des inscriptions</h3>
 <div class="no-print"><div class="row">
@@ -93,7 +111,7 @@ th{background:#eee!important;color:#000!important}*{-webkit-print-color-adjust:e
 </div>
 <div class="actions no-print" style="margin:12px 0"><button class="btn dark" id="refreshRegistrations">Actualiser les inscriptions</button><button class="btn" id="exportCSV">Exporter Excel (CSV)</button></div></div>
 <p id="registrationMsg" class="small">Chargement des inscriptions…</p>
-<div class="table-wrap"><table id="registrationTable"><thead><tr><th>Apprenant</th><th>WhatsApp</th><th>Formation</th><th>Détail du montant attendu</th><th>Total USD équiv.</th><th>Payé</th><th>Solde USD équiv.</th><th>Statut</th><th>Paiement</th></tr></thead><tbody id="registrationBody"></tbody></table></div>
+<div class="table-wrap"><table id="registrationTable"><thead><tr><th>Apprenant</th><th>WhatsApp</th><th>Formation</th><th>Détail attendu</th><th>Total USD / CDF</th><th>Payé (USD / CDF)</th><th>Solde USD / CDF</th><th>Statut</th><th>Paiement</th></tr></thead><tbody id="registrationBody"></tbody></table></div>
 </section>
 </section>
 
@@ -108,22 +126,18 @@ th{background:#eee!important;color:#000!important}*{-webkit-print-color-adjust:e
 <h3>Comptes et autorisations</h3><div id="membersMsg" class="small">Chargement des responsables…</div>
 <div class="table-wrap"><table id="membersTable" class="hidden"><thead><tr><th>E-mail / Identifiant</th><th>Responsabilité</th><th>Accès</th><th>Action</th></tr></thead><tbody id="membersBody"></tbody></table></div>
 </section>
-
 <section id="managerSection" class="hidden"><h2 id="entityTitle">Espace de votre entité</h2><p id="entityDescription"></p><div class="notice">Votre compte est associé à cette responsabilité. Les outils opérationnels seront ajoutés progressivement.</div></section>
 <section id="overviewSection"><h2>Structure de gouvernance proposée</h2><div class="grid">
-<div class="card"><h3>Présidence / PDG</h3><p>Vision stratégique et supervision générale.</p></div><div class="card"><h3>Direction générale</h3><p>Coordination centrale des entités.</p></div><div class="card"><h3>Administration & Finance</h3><p>Administration, budgets et suivi financier.</p></div><div class="card"><h3>Développement & Partenariats</h3><p>Relations commerciales et projets.</p></div><div class="card"><h3>Conformité & Contrôle</h3><p>Procédures et contrôle interne.</p></div><div class="card"><h3>Communication & Image</h3><p>Communication institutionnelle.</p></div>
-</div></section>
+<div class="card"><h3>Présidence / PDG</h3><p>Vision stratégique et supervision générale.</p></div><div class="card"><h3>Direction générale</h3><p>Coordination centrale des entités.</p></div><div class="card"><h3>Administration & Finance</h3><p>Administration, budgets et suivi financier.</p></div><div class="card"><h3>Développement & Partenariats</h3><p>Relations commerciales et projets.</p></div><div class="card"><h3>Conformité & Contrôle</h3><p>Procédures et contrôle interne.</p></div><div class="card"><h3>Communication & Image</h3><p>Communication institutionnelle.</p></div></div></section>
 <section id="orgSection"><h2>Organigramme général proposé</h2><div class="org"><div>Présidence / PDG</div><div>Direction générale centrale</div><div>Administration • Finance • RH • Juridique • IT • Commercial • Communication • Opérations • Contrôle</div><div>Directions des entités</div></div></section>
-<section id="entitiesSection"><h2>Les 7 entités envisagées</h2><ol>
-<li>BAWES DIGITAL ACADEMY — Formation numérique</li><li>BAWES STUDIO — Production audiovisuelle</li><li>BAWES DIGITAL SOLUTIONS — Services numériques</li><li>BAWES COMPUTER & TECHNOLOGY — Informatique et équipements</li><li>BAWES TELECOM & NETWORKS — Télécommunications et réseaux</li><li>BAWES COMMUNICATION & MARKETING — Communication et marketing digital</li><li>DRIDT — Entité à définir</li></ol><div class="notice">Les appellations et liens juridiques restent à valider avant toute présentation comme filiales officiellement constituées.</div></section>
-
+<section id="entitiesSection"><h2>Les 7 entités envisagées</h2><ol><li>BAWES DIGITAL ACADEMY — Formation numérique</li><li>BAWES STUDIO — Production audiovisuelle</li><li>BAWES DIGITAL SOLUTIONS — Services numériques</li><li>BAWES COMPUTER & TECHNOLOGY — Informatique et équipements</li><li>BAWES TELECOM & NETWORKS — Télécommunications et réseaux</li><li>BAWES COMMUNICATION & MARKETING — Communication et marketing digital</li><li>DRIDT — Entité à définir</li></ol><div class="notice">Les appellations et liens juridiques restent à valider avant toute présentation comme filiales officiellement constituées.</div></section>
 <section class="no-print"><h2>Impression professionnelle / PDF</h2><p>Choisissez les paramètres, puis utilisez le bouton Imprimer ou Enregistrer en PDF.</p>
 <div class="row"><div><label for="printReport">Rapport à imprimer</label><select id="printReport"><option value="all">Rapport complet</option><option value="academy">Tableau de bord Académie</option><option value="registrations">Liste des inscriptions</option><option value="governance">Gouvernance et organigramme</option></select></div>
 <div><label for="paperSize">Format du papier</label><select id="paperSize"><option>A4</option><option>A3</option><option>A2</option><option>A5</option><option>A6</option><option>A7</option><option>A8</option><option>Letter</option><option>Legal</option></select></div>
 <div><label for="orientation">Orientation</label><select id="orientation"><option value="portrait">Portrait / Verticale</option><option value="landscape">Paysage / Horizontale</option></select></div>
 <div><label for="printMargins">Marges</label><select id="printMargins"><option value="10mm">Normales</option><option value="5mm">Étroites</option><option value="20mm">Larges</option><option value="0">Sans marge CSS</option></select></div></div>
 <div class="actions" style="margin-top:16px"><button class="btn dark" id="printBtn">Imprimer</button><button class="btn" id="pdfBtn">Enregistrer en PDF</button></div>
-<p class="small">Dans la fenêtre d’impression, sélectionnez votre imprimante ou « Enregistrer au format PDF ». Le nombre de copies et les options avancées se règlent dans cette fenêtre.</p></section>
+<p class="small">Dans la fenêtre d’impression, sélectionnez votre imprimante ou « Enregistrer au format PDF ».</p></section>
 </main><footer>BAWES GROUP • Espace de gouvernance</footer>
 </div>
 
@@ -136,169 +150,240 @@ const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const PRESIDENT_ID="1dc61240-0688-4595-81d2-e3558a0697f5";
 const ROLE_NAMES={president:"Président / PDG",directeur_general:"Directeur général",admin:"Administrateur",responsable_academy:"Responsable — BAWES DIGITAL ACADEMY",responsable_studio:"Responsable — BAWES STUDIO",responsable_digital_solutions:"Responsable — BAWES DIGITAL SOLUTIONS",responsable_computer_technology:"Responsable — BAWES COMPUTER & TECHNOLOGY",responsable_telecom_networks:"Responsable — BAWES TELECOM & NETWORKS",responsable_communication_marketing:"Responsable — BAWES COMMUNICATION & MARKETING",responsable_dridt:"Responsable — DRIDT"};
 const ENTITY_INFO={responsable_academy:["BAWES DIGITAL ACADEMY","Formation numérique, informatique et intelligence artificielle."],responsable_studio:["BAWES STUDIO","Production audiovisuelle, photographie et création de contenus."],responsable_digital_solutions:["BAWES DIGITAL SOLUTIONS","Conception et services numériques."],responsable_computer_technology:["BAWES COMPUTER & TECHNOLOGY","Informatique, équipements et assistance technologique."],responsable_telecom_networks:["BAWES TELECOM & NETWORKS","Télécommunications, réseaux et infrastructures."],responsable_communication_marketing:["BAWES COMMUNICATION & MARKETING","Communication institutionnelle et marketing digital."],responsable_dridt:["DRIDT","Direction à définir et à structurer."]};
-let currentSession=null,currentRole=null,registrations=[],courses=[],exchangeRates={official:null,commercial:null},rateHistory=[];
-function showMessage(id,message,isError=false){const el=document.getElementById(id);el.textContent=message;el.className=isError?"small bad":"small good";}
+let currentSession=null,currentRole=null,registrations=[],courses=[],exchangeRates={official:null,commercial:null},rateHistory=[],registrationPayments=[];
+const $=id=>document.getElementById(id);
+function showMessage(id,message,isError=false){const el=$(id);el.textContent=message;el.className=isError?"small bad":"small good";}
 function normalizeTitle(value){return String(value||"").trim().toLocaleLowerCase("fr").replace(/\s+/g," ");}
 function money(value,currency){return Number(value||0).toLocaleString("fr-FR",{minimumFractionDigits:0,maximumFractionDigits:2})+" "+currency;}
 function rateValue(type){return Number(exchangeRates[type]?.usd_to_cdf||0);}
-function toUSDEquivalent(amount,currency){
+function toUSDEquivalent(amount,currency,rateOverride=null){
  const value=Number(amount||0),cur=String(currency||"USD").toUpperCase();
  if(cur==="USD")return value;
- if(cur==="CDF"){const rate=rateValue("commercial");return rate>0?value/rate:null;}
+ if(cur==="CDF"){const rate=Number(rateOverride||rateValue("commercial"));return rate>0?value/rate:null;}
  return null;
 }
+function toCDFEquivalent(usd){const rate=rateValue("commercial");return usd===null||!(rate>0)?null:usd*rate;}
 function getCourse(reg){return courses.find(c=>normalizeTitle(c.title)===normalizeTitle(reg.desired_course))||null;}
 function getCoursePrice(reg){const c=getCourse(reg);return c?Number(c.price||0):0;}
 function getCourseCurrency(reg){const c=getCourse(reg);return String(c?.currency||reg.currency||"USD").toUpperCase();}
 function getModules(reg){return Number(reg.total_modules||0);}
-function getPaymentCurrency(reg){return String(reg.payment_currency||reg.currency||"USD").toUpperCase();}
 function getExpectedUSD(reg){
  if(!getCourse(reg))return null;
  const courseUSD=toUSDEquivalent(getCoursePrice(reg),getCourseCurrency(reg));
- const modulesUSD=toUSDEquivalent(getModules(reg),"USD");
- return courseUSD===null||modulesUSD===null?null:courseUSD+modulesUSD;
+ return courseUSD===null?null:courseUSD+getModules(reg);
 }
-function getPaidUSD(reg){return toUSDEquivalent(Number(reg.amount_paid||0),getPaymentCurrency(reg));}
+function getLegacyPaidUSD(reg){
+ const amount=Number(reg.amount_paid||0);if(amount<=0)return 0;
+ return toUSDEquivalent(amount,String(reg.payment_currency||reg.currency||"USD").toUpperCase());
+}
+function getNewPaidUSD(reg){
+ let total=0;
+ for(const p of registrationPayments.filter(x=>x.registration_id===reg.id)){
+  const equivalent=toUSDEquivalent(p.amount,p.currency,p.exchange_rate_used);
+  if(equivalent===null)return null;
+  total+=equivalent;
+ }
+ return total;
+}
+function getPaidUSD(reg){
+ const legacy=getLegacyPaidUSD(reg),fresh=getNewPaidUSD(reg);
+ return legacy===null||fresh===null?null:legacy+fresh;
+}
 function getBalanceUSD(reg){const expected=getExpectedUSD(reg),paid=getPaidUSD(reg);return expected===null||paid===null?null:Math.max(0,expected-paid);}
 function getPaymentStatus(reg){
  const expected=getExpectedUSD(reg),paid=getPaidUSD(reg);
- if(expected===null||paid===null)return "À vérifier";
- if(expected<=0)return "À vérifier";
+ if(expected===null||paid===null||expected<=0)return "À vérifier";
  if(paid<=0)return "Non payé";
  if(paid>=expected-0.000001)return "Payé";
  return "Partiellement payé";
 }
-function fmtEquivalent(value){return value===null?"Taux commercial requis":money(value,"USD");}
-
-async function callManagementFunction(payload){
+function fmtUSDAndCDF(value){
+ if(value===null)return "À vérifier";
+ const cdf=toCDFEquivalent(value);
+ return money(value,"USD")+(cdf===null?"":" / "+money(cdf,"CDF"));
+}
+function safeDate(value){return value?new Date(value).toLocaleString("fr-FR"):"—";}
+function callManagementFunction(payload){
  if(!currentSession?.access_token)throw new Error("Session expirée. Reconnectez-vous.");
- const response=await fetch(FUNCTION_URL,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+currentSession.access_token,"apikey":SUPABASE_ANON_KEY},body:JSON.stringify(payload)});
- const raw=await response.text();let data={};try{data=raw?JSON.parse(raw):{};}catch{data={message:raw};}
- if(!response.ok)throw new Error(data.message||data.error||("Erreur serveur ("+response.status+")"));if(data.error)throw new Error(data.error);return data;
+ return fetch(FUNCTION_URL,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+currentSession.access_token,"apikey":SUPABASE_ANON_KEY},body:JSON.stringify(payload)}).then(async response=>{
+  const raw=await response.text();let data={};try{data=raw?JSON.parse(raw):{};}catch{data={message:raw};}
+  if(!response.ok)throw new Error(data.message||data.error||("Erreur serveur ("+response.status+")"));if(data.error)throw new Error(data.error);return data;
+ });
 }
 function normalizeMembers(result){if(Array.isArray(result))return result;if(Array.isArray(result.members))return result.members;if(Array.isArray(result.data))return result.data;if(Array.isArray(result.data?.members))return result.data.members;return [];}
 async function loadMembers(){
- const msg=document.getElementById("membersMsg"),body=document.getElementById("membersBody"),table=document.getElementById("membersTable");msg.textContent="Chargement des responsables…";table.classList.add("hidden");body.replaceChildren();
+ const msg=$("membersMsg"),body=$("membersBody"),table=$("membersTable");msg.textContent="Chargement des responsables…";table.classList.add("hidden");body.replaceChildren();
  try{const members=normalizeMembers(await callManagementFunction({action:"list"}));if(!members.length){msg.textContent="Aucun responsable trouvé.";return;}
  members.forEach(member=>{const tr=document.createElement("tr"),identity=document.createElement("td"),role=document.createElement("td"),status=document.createElement("td"),action=document.createElement("td"),pill=document.createElement("span"),button=document.createElement("button");
- identity.textContent=member.email||member.user_email||member.user_id||"Compte sans e-mail";role.textContent=ROLE_NAMES[member.role]||member.role||"Rôle non défini";
- const active=member.active===true;pill.className="pill "+(active?"on":"off");pill.textContent=active?"Actif":"Désactivé";status.appendChild(pill);
+ identity.textContent=member.email||member.user_email||member.user_id||"Compte sans e-mail";role.textContent=ROLE_NAMES[member.role]||member.role||"Rôle non défini";const active=member.active===true;pill.className="pill "+(active?"on":"off");pill.textContent=active?"Actif":"Désactivé";status.appendChild(pill);
  button.type="button";button.className="btn "+(active?"red":"dark");button.textContent=active?"Désactiver":"Activer";button.disabled=!member.user_id;button.addEventListener("click",()=>toggleMember(member.user_id,!active,button));action.appendChild(button);tr.append(identity,role,status,action);body.appendChild(tr);});
  msg.textContent=members.length+" compte(s) affiché(s).";table.classList.remove("hidden");
  }catch(error){msg.textContent="Impossible de charger les responsables : "+error.message;msg.className="small bad";}
 }
 async function toggleMember(userId,active,button){if(!confirm(active?"Confirmer l’activation ?":"Confirmer la désactivation ?"))return;button.disabled=true;try{await callManagementFunction({action:"set_active",user_id:userId,active});showMessage("membersMsg",active?"Compte activé.":"Compte désactivé.");await loadMembers();}catch(error){showMessage("membersMsg","Modification impossible : "+error.message,true);button.disabled=false;}}
-document.getElementById("inviteForm").addEventListener("submit",async event=>{event.preventDefault();const email=document.getElementById("inviteEmail").value.trim(),role=document.getElementById("inviteRole").value,button=document.getElementById("inviteButton");if(!email||!role)return;button.disabled=true;showMessage("inviteMsg","Envoi de l’invitation…");try{await callManagementFunction({action:"invite",email,role});showMessage("inviteMsg","Invitation traitée pour "+email+". Vérifiez sa boîte e-mail.");document.getElementById("inviteForm").reset();await loadMembers();}catch(error){showMessage("inviteMsg","Échec : "+error.message,true);}finally{button.disabled=false;}});
-document.getElementById("refreshMembers").addEventListener("click",loadMembers);
+$("inviteForm").addEventListener("submit",async event=>{event.preventDefault();const email=$("inviteEmail").value.trim(),role=$("inviteRole").value,button=$("inviteButton");if(!email||!role)return;button.disabled=true;showMessage("inviteMsg","Envoi de l’invitation…");try{await callManagementFunction({action:"invite",email,role});showMessage("inviteMsg","Invitation traitée pour "+email+". Vérifiez sa boîte e-mail.");$("inviteForm").reset();await loadMembers();}catch(error){showMessage("inviteMsg","Échec : "+error.message,true);}finally{button.disabled=false;}});
+$("refreshMembers").addEventListener("click",loadMembers);
 
 async function loadExchangeRates(){
- const msg=document.getElementById("rateMsg");
- try{
-  const {data,error}=await sb.from("bawes_exchange_rates").select("id,rate_type,usd_to_cdf,source,effective_at,created_at").order("effective_at",{ascending:false}).limit(100);
-  if(error)throw error;rateHistory=data||[];exchangeRates={official:null,commercial:null};
-  for(const item of rateHistory){if(!exchangeRates[item.rate_type])exchangeRates[item.rate_type]=item;}
+ const msg=$("rateMsg");
+ try{const {data,error}=await sb.from("bawes_exchange_rates").select("id,rate_type,usd_to_cdf,source,effective_at,created_at").order("effective_at",{ascending:false}).limit(100);
+  if(error)throw error;rateHistory=data||[];exchangeRates={official:null,commercial:null};for(const item of rateHistory){if(!exchangeRates[item.rate_type])exchangeRates[item.rate_type]=item;}
   renderExchangeRates();msg.textContent=rateHistory.length+" enregistrement(s) dans l’historique.";msg.className="small good";
- }catch(error){msg.textContent="Erreur de lecture des taux : "+error.message;msg.className="small bad";document.getElementById("rateHistoryBody").innerHTML='<tr><td colspan="4">Historique indisponible. Vérifiez les autorisations Supabase.</td></tr>';}
+ }catch(error){msg.textContent="Erreur de lecture des taux : "+error.message;msg.className="small bad";$("rateHistoryBody").textContent="Historique indisponible. Vérifiez les autorisations Supabase.";}
 }
 function renderExchangeRates(){
- for(const type of ["official","commercial"]){const item=exchangeRates[type],display=document.getElementById(type==="official"?"officialRateDisplay":"commercialRateDisplay"),date=document.getElementById(type==="official"?"officialRateDate":"commercialRateDate");
- display.textContent=item?money(item.usd_to_cdf,"CDF / USD"):"Non renseigné";
- date.textContent=item?"Mis à jour : "+new Date(item.effective_at||item.created_at).toLocaleString("fr-FR"):"Aucun taux enregistré";}
- const body=document.getElementById("rateHistoryBody");body.replaceChildren();
+ for(const type of ["official","commercial"]){const item=exchangeRates[type],display=$(type==="official"?"officialRateDisplay":"commercialRateDisplay"),date=$(type==="official"?"officialRateDate":"commercialRateDate");
+ display.textContent=item?money(item.usd_to_cdf,"CDF / USD"):"Non renseigné";date.textContent=item?"Mis à jour : "+safeDate(item.effective_at||item.created_at):"Aucun taux enregistré";}
+ const body=$("rateHistoryBody");body.replaceChildren();
  if(!rateHistory.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=4;td.textContent="Aucun taux enregistré.";tr.appendChild(td);body.appendChild(tr);}
- rateHistory.forEach(item=>{const tr=document.createElement("tr");[item.rate_type==="official"?"Officiel BCC":"Commercial BAWES",money(item.usd_to_cdf,"CDF"),item.source||"—",new Date(item.effective_at||item.created_at).toLocaleString("fr-FR")].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td);});body.appendChild(tr);});
- updateConverter();renderRegistrations();
+ rateHistory.forEach(item=>{const tr=document.createElement("tr");[item.rate_type==="official"?"Officiel BCC":"Commercial BAWES",money(item.usd_to_cdf,"CDF"),item.source||"—",safeDate(item.effective_at||item.created_at)].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td);});body.appendChild(tr);});
+ updateConverter();updatePaymentPreview();renderRegistrations();
 }
-document.getElementById("saveRate").addEventListener("click",async()=>{
- const type=document.getElementById("rateType").value,value=Number(document.getElementById("rateValue").value),source=document.getElementById("rateSource").value.trim(),button=document.getElementById("saveRate");
+$("saveRate").addEventListener("click",async()=>{
+ const type=$("rateType").value,value=Number($("rateValue").value),source=$("rateSource").value.trim(),button=$("saveRate");
  if(!Number.isFinite(value)||value<=0){showMessage("rateMsg","Saisissez un taux supérieur à zéro.",true);return;}
  button.disabled=true;showMessage("rateMsg","Enregistrement du taux…");
  try{const {error}=await sb.from("bawes_exchange_rates").insert({rate_type:type,usd_to_cdf:value,source:source||null,created_by:currentSession.user.id});if(error)throw error;
- document.getElementById("rateValue").value="";document.getElementById("rateSource").value="";await loadExchangeRates();showMessage("rateMsg","Nouveau taux enregistré avec succès. L’ancien taux est conservé dans l’historique.");
+ $("rateValue").value="";$("rateSource").value="";await loadExchangeRates();showMessage("rateMsg","Nouveau taux enregistré. L’ancien taux reste dans l’historique.");
  }catch(error){showMessage("rateMsg","Enregistrement impossible : "+error.message,true);}finally{button.disabled=false;}
 });
 function updateConverter(){
- const amount=Number(document.getElementById("convertAmount").value||0),direction=document.getElementById("convertDirection").value,type=document.getElementById("convertRateType").value,rate=rateValue(type),result=document.getElementById("convertResult");
- if(!(rate>0)){result.textContent="Taux non disponible";return;}
- const converted=direction==="USD_CDF"?amount*rate:amount/rate;
- result.textContent=money(converted,direction==="USD_CDF"?"CDF":"USD");
+ const amount=Number($("convertAmount").value||0),direction=$("convertDirection").value,type=$("convertRateType").value,rate=rateValue(type),result=$("convertResult");
+ if(!(rate>0)){result.textContent="Taux non disponible";return;}result.textContent=money(direction==="USD_CDF"?amount*rate:amount/rate,direction==="USD_CDF"?"CDF":"USD");
 }
-["convertAmount","convertDirection","convertRateType"].forEach(id=>document.getElementById(id).addEventListener("input",updateConverter));
-["convertDirection","convertRateType"].forEach(id=>document.getElementById(id).addEventListener("change",updateConverter));
+["convertAmount","convertDirection","convertRateType"].forEach(id=>$(id).addEventListener("input",updateConverter));
+["convertDirection","convertRateType"].forEach(id=>$(id).addEventListener("change",updateConverter));
+
+function populatePaymentSelect(){
+ const select=$("paymentRegistration"),previous=select.value;select.replaceChildren();
+ const first=document.createElement("option");first.value="";first.textContent="Choisir une inscription";select.appendChild(first);
+ registrations.forEach(reg=>{const option=document.createElement("option");option.value=reg.id;option.textContent=(reg.full_name||"Sans nom")+" — "+(reg.desired_course||"Formation non précisée");select.appendChild(option);});
+ if(registrations.some(r=>r.id===previous))select.value=previous;
+}
+function selectedRegistration(){return registrations.find(r=>r.id===$("paymentRegistration").value)||null;}
+function updatePaymentPreview(){
+ const rate=rateValue("commercial");$("paymentRateDisplay").textContent=rate>0?money(rate,"CDF pour 1 USD"):"Taux commercial non renseigné";
+ const reg=selectedRegistration(),amount=Number($("paymentAmount").value||0),currency=$("paymentCurrency").value;
+ if(!reg||amount<=0){$("paymentPreview").textContent="Sélectionnez un apprenant et saisissez un montant.";return;}
+ if(!(rate>0)){$("paymentPreview").textContent="Impossible d’enregistrer : le taux commercial BAWES doit être renseigné.";return;}
+ const usd=currency==="USD"?amount:amount/rate;
+ $("paymentPreview").textContent="Versement : "+money(amount,currency)+" — équivalent : "+money(usd,"USD")+" / "+money(usd*rate,"CDF")+". Taux sauvegardé : "+money(rate,"CDF/USD")+".";
+}
+async function loadRegistrationPayments(){
+ const {data,error}=await sb.from("registration_payments").select("*").order("created_at",{ascending:false}).limit(5000);
+ if(error)throw error;registrationPayments=data||[];renderRegistrations();renderPaymentHistory();
+}
+function renderPaymentHistory(){
+ const reg=selectedRegistration(),body=$("paymentHistoryBody");body.replaceChildren();
+ if(!reg){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=7;td.textContent="Aucun apprenant sélectionné.";tr.appendChild(td);body.appendChild(tr);$("paymentHistoryInfo").textContent="Sélectionnez un apprenant.";return;}
+ const payments=registrationPayments.filter(p=>p.registration_id===reg.id);
+ const legacy=Number(reg.amount_paid||0),legacyCur=String(reg.payment_currency||reg.currency||"USD").toUpperCase();
+ $("paymentHistoryInfo").textContent=reg.full_name+" — "+reg.desired_course+" — "+payments.length+" nouveau(x) versement(s). Les paiements historiques sont affichés séparément dans le tableau des inscriptions.";
+ if(!payments.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=7;td.textContent="Aucun nouveau versement enregistré.";tr.appendChild(td);body.appendChild(tr);}
+ payments.forEach(p=>{
+  const usd=toUSDEquivalent(p.amount,p.currency,p.exchange_rate_used),tr=document.createElement("tr");
+  const vals=[safeDate(p.created_at),money(p.amount,p.currency),usd===null?"Taux indisponible":money(usd,"USD"),money(p.exchange_rate_used,"CDF/USD"),p.payment_method||"—",(p.reference||"—")+(p.notes?" — "+p.notes:"")];
+  vals.forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td);});
+  const td=document.createElement("td"),button=document.createElement("button");button.className="btn";button.type="button";button.textContent="Imprimer";button.addEventListener("click",()=>printReceipt(p,reg));td.appendChild(button);tr.appendChild(td);body.appendChild(tr);
+ });
+ if(legacy>0){const tr=document.createElement("tr");const legacyUSD=toUSDEquivalent(legacy,legacyCur);["Historique antérieur","Ancien paiement : "+money(legacy,legacyCur),legacyUSD===null?"Taux actuel requis":money(legacyUSD,"USD"),"Non enregistré","Ancien système","Montant conservé dans registration_requests.amount_paid","—"].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td);});body.appendChild(tr);}
+}
+function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function printReceipt(payment,reg){
+ const usd=toUSDEquivalent(payment.amount,payment.currency,payment.exchange_rate_used);
+ const receiptNo=String(payment.id||"").slice(0,8).toUpperCase();
+ const w=window.open("","_blank","width=760,height=850");if(!w){alert("Autorisez les fenêtres pop-up pour imprimer le reçu.");return;}
+ const html=`<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>Reçu BAWES</title><style>body{font-family:Arial,sans-serif;color:#18233b;padding:28px}header{text-align:center;border-bottom:3px solid #e7a928;padding-bottom:15px}h1{color:#101a35;margin:0}h2{color:#172747}.line{display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding:11px 0;gap:15px}.amount{font-size:24px;font-weight:bold;color:#16834a}.foot{margin-top:35px;text-align:center;color:#666;font-size:12px}.btn{padding:10px 18px;background:#172747;color:white;border:0;border-radius:6px}@media print{.no-print{display:none}}</style></head><body><header><h1>BAWES DIGITAL ACADEMY</h1><p>FORMATION • INFORMATIQUE • TECHNOLOGIES NUMÉRIQUES</p><h2>REÇU DE PAIEMENT</h2></header><div class="line"><b>Numéro du reçu</b><span>${escapeHTML(receiptNo||"BAWES")}</span></div><div class="line"><b>Date</b><span>${escapeHTML(safeDate(payment.created_at))}</span></div><div class="line"><b>Apprenant</b><span>${escapeHTML(reg.full_name)}</span></div><div class="line"><b>Formation</b><span>${escapeHTML(reg.desired_course)}</span></div><div class="line"><b>Montant reçu</b><span class="amount">${escapeHTML(money(payment.amount,payment.currency))}</span></div><div class="line"><b>Équivalent USD</b><span>${escapeHTML(usd===null?"Indisponible":money(usd,"USD"))}</span></div><div class="line"><b>Taux appliqué</b><span>${escapeHTML(money(payment.exchange_rate_used,"CDF pour 1 USD"))}</span></div><div class="line"><b>Moyen de paiement</b><span>${escapeHTML(payment.payment_method||"—")}</span></div><div class="line"><b>Référence</b><span>${escapeHTML(payment.reference||"—")}</span></div><div class="line"><b>Observation</b><span>${escapeHTML(payment.notes||"—")}</span></div><p class="foot">Merci pour votre confiance.<br>BAWES DIGITAL ACADEMY — Kinshasa, RDC</p><p class="no-print" style="text-align:center"><button class="btn" onclick="window.print()">Imprimer / Enregistrer en PDF</button></p></body></html>`;
+ w.document.open();w.document.write(html);w.document.close();
+}
+$("paymentRegistration").addEventListener("change",renderPaymentHistory);
+$("paymentRegistration").addEventListener("change",updatePaymentPreview);
+$("paymentAmount").addEventListener("input",updatePaymentPreview);
+$("paymentCurrency").addEventListener("change",updatePaymentPreview);
+$("refreshPayments").addEventListener("click",async()=>{try{await loadRegistrationPayments();showMessage("paymentMsg","Historique des paiements actualisé.");}catch(e){showMessage("paymentMsg","Erreur : "+e.message,true);}});
+$("savePayment").addEventListener("click",async()=>{
+ const reg=selectedRegistration(),amount=Number($("paymentAmount").value),currency=$("paymentCurrency").value,rate=rateValue("commercial"),button=$("savePayment");
+ if(!reg){showMessage("paymentMsg","Sélectionnez un apprenant.",true);return;}
+ if(!Number.isFinite(amount)||amount<=0){showMessage("paymentMsg","Saisissez un montant supérieur à zéro.",true);return;}
+ if(!(rate>0)){showMessage("paymentMsg","Enregistrez d’abord le taux commercial BAWES.",true);return;}
+ button.disabled=true;showMessage("paymentMsg","Enregistrement du versement…");
+ try{
+  const record={registration_id:reg.id,amount,currency,exchange_rate_used:rate,payment_method:$("paymentMethod").value,reference:$("paymentReference").value.trim()||null,notes:$("paymentNotes").value.trim()||null,created_by:currentSession.user.id};
+  const {error}=await sb.from("registration_payments").insert(record);if(error)throw error;
+  $("paymentAmount").value="";$("paymentReference").value="";$("paymentNotes").value="";
+  await loadRegistrationPayments();updatePaymentPreview();showMessage("paymentMsg","Versement enregistré avec succès. Le taux appliqué est conservé dans l’historique.");
+ }catch(error){showMessage("paymentMsg","Enregistrement impossible : "+error.message,true);}
+ finally{button.disabled=false;}
+});
 
 function renderRegistrations(){
- const body=document.getElementById("registrationBody");body.replaceChildren();
- const search=document.getElementById("searchRegistration").value.toLocaleLowerCase("fr"),statusFilter=document.getElementById("filterStatus").value,paymentFilter=document.getElementById("filterPayment").value;
+ const body=$("registrationBody");body.replaceChildren();
+ const search=$("searchRegistration").value.toLocaleLowerCase("fr"),statusFilter=$("filterStatus").value,paymentFilter=$("filterPayment").value;
  const filtered=registrations.filter(reg=>{const text=[reg.full_name,reg.whatsapp,reg.desired_course].join(" ").toLocaleLowerCase("fr");return(!search||text.includes(search))&&(!statusFilter||reg.status===statusFilter)&&(!paymentFilter||getPaymentStatus(reg)===paymentFilter);});
  filtered.forEach(reg=>{
-  const tr=document.createElement("tr"),coursePrice=getCoursePrice(reg),courseCurrency=getCourseCurrency(reg),modules=getModules(reg),expected=getExpectedUSD(reg),paid=Number(reg.amount_paid||0),paymentCurrency=getPaymentCurrency(reg),balance=getBalanceUSD(reg),status=getPaymentStatus(reg);
+  const tr=document.createElement("tr"),coursePrice=getCoursePrice(reg),courseCurrency=getCourseCurrency(reg),modules=getModules(reg),expected=getExpectedUSD(reg),paid=getPaidUSD(reg),balance=getBalanceUSD(reg),status=getPaymentStatus(reg);
   const detail=money(coursePrice,courseCurrency)+(modules>0?" + "+money(modules,"USD")+" modules":"");
-  const paidText=money(paid,paymentCurrency)+(getPaidUSD(reg)!==null&&paymentCurrency!=="USD"?" ("+money(getPaidUSD(reg),"USD")+" équiv.)":"");
-  [reg.full_name,reg.whatsapp,reg.desired_course,detail,fmtEquivalent(expected),paidText,fmtEquivalent(balance),reg.status||"Nouveau",status].forEach(value=>{const td=document.createElement("td");td.textContent=value??"";tr.appendChild(td);});
+  const paidActual=[];
+  const legacy=Number(reg.amount_paid||0),legacyCurrency=String(reg.payment_currency||reg.currency||"USD").toUpperCase();
+  if(legacy>0)paidActual.push(money(legacy,legacyCurrency)+" ancien");
+  registrationPayments.filter(p=>p.registration_id===reg.id).forEach(p=>paidActual.push(money(p.amount,p.currency)));
+  const paidText=(paidActual.join(" + ")||"0")+(paid===null?"":" ("+money(paid,"USD")+" équiv.)");
+  [reg.full_name,reg.whatsapp,reg.desired_course,detail,fmtUSDAndCDF(expected),paidText,fmtUSDAndCDF(balance),reg.status||"Nouveau",status].forEach(value=>{const td=document.createElement("td");td.textContent=value??"";tr.appendChild(td);});
   body.appendChild(tr);
  });
- document.getElementById("registrationMsg").textContent=filtered.length+" inscription(s) affichée(s) sur "+registrations.length+".";
- const expectedTotal=registrations.reduce((sum,r)=>{const v=getExpectedUSD(r);return v===null?sum:sum+v;},0);
- const paidTotal=registrations.reduce((sum,r)=>{const v=getPaidUSD(r);return v===null?sum:sum+v;},0);
- const missingRate=registrations.some(r=>getExpectedUSD(r)===null||getPaidUSD(r)===null);
- document.getElementById("statRegistrations").textContent=registrations.length;
- document.getElementById("statExpected").textContent=money(expectedTotal,"USD");
- document.getElementById("statPaid").textContent=money(paidTotal,"USD");
- document.getElementById("statBalance").textContent=money(Math.max(0,expectedTotal-paidTotal),"USD");
- document.getElementById("financeNote").textContent=missingRate?"Attention : certains montants ne peuvent pas être convertis. Vérifiez que le taux commercial BAWES est enregistré et que chaque formation possède un prix et une devise. Les formations sans prix correspondant ne sont pas considérées comme payées.":"Conversion des cours CDF et des paiements CDF en USD au taux commercial BAWES ("+(rateValue("commercial")||"non défini")+" CDF pour 1 USD). Les modules sont toujours comptabilisés en USD.";
+ $("registrationMsg").textContent=filtered.length+" inscription(s) affichée(s) sur "+registrations.length+".";
+ const expectedValues=registrations.map(getExpectedUSD).filter(v=>v!==null),paidValues=registrations.map(getPaidUSD).filter(v=>v!==null);
+ const expectedTotal=expectedValues.reduce((a,b)=>a+b,0),paidTotal=paidValues.reduce((a,b)=>a+b,0);
+ const knownBalance=registrations.reduce((sum,r)=>{const b=getBalanceUSD(r);return b===null?sum:sum+b;},0);
+ $("statRegistrations").textContent=registrations.length;$("statExpected").textContent=fmtUSDAndCDF(expectedTotal);$("statPaid").textContent=fmtUSDAndCDF(paidTotal);$("statBalance").textContent=fmtUSDAndCDF(knownBalance);
+ const unknown=registrations.filter(r=>getExpectedUSD(r)===null).length;
+ $("financeNote").textContent="Les nouveaux paiements sont convertis avec leur taux historique sauvegardé. Les anciens paiements CDF, conservés dans amount_paid, sont estimés au taux commercial actuel faute de taux historique. "+(unknown?unknown+" inscription(s) ont une formation ou un prix introuvable : leur solde est exclu du total attendu.":"Tous les prix de formation sont reconnus.")+" Les modules sont comptabilisés en USD.";
+ populatePaymentSelect();renderPaymentHistory();
 }
 async function loadAcademyData(){
- const msg=document.getElementById("registrationMsg");msg.textContent="Chargement des formations et inscriptions…";
+ const msg=$("registrationMsg");msg.textContent="Chargement des formations, inscriptions et paiements…";
  try{
   const {data:courseData,error:courseError}=await sb.from("courses").select("title,price,currency");if(courseError)throw courseError;courses=courseData||[];
-  const {data,error}=await sb.from("registration_requests").select("*").order("created_at",{ascending:false});if(error)throw error;
-  registrations=data||[];renderRegistrations();
+  const {data,error}=await sb.from("registration_requests").select("*").order("created_at",{ascending:false});if(error)throw error;registrations=data||[];
+  await loadRegistrationPayments();renderRegistrations();
   msg.className="small good";msg.textContent=registrations.length+" inscription(s) chargée(s). "+courses.length+" formation(s) récupérée(s).";
  }catch(error){msg.textContent="Erreur de chargement : "+error.message;msg.className="small bad";}
 }
-document.getElementById("refreshRegistrations").addEventListener("click",loadAcademyData);
-document.getElementById("searchRegistration").addEventListener("input",renderRegistrations);
-document.getElementById("filterStatus").addEventListener("change",renderRegistrations);
-document.getElementById("filterPayment").addEventListener("change",renderRegistrations);
-document.getElementById("exportCSV").addEventListener("click",()=>{
- const rows=[["Apprenant","WhatsApp","Formation","Cours attendu","Modules USD","Total attendu USD equiv.","Montant payé","Devise paiement","Payé USD equiv.","Solde USD equiv.","Statut","Paiement"]];
- registrations.forEach(r=>rows.push([r.full_name,r.whatsapp,r.desired_course,money(getCoursePrice(r),getCourseCurrency(r)),getModules(r),getExpectedUSD(r)??"Taux manquant",r.amount_paid||0,getPaymentCurrency(r),getPaidUSD(r)??"Taux manquant",getBalanceUSD(r)??"Taux manquant",r.status||"Nouveau",getPaymentStatus(r)]));
+$("refreshRegistrations").addEventListener("click",loadAcademyData);
+$("searchRegistration").addEventListener("input",renderRegistrations);
+$("filterStatus").addEventListener("change",renderRegistrations);
+$("filterPayment").addEventListener("change",renderRegistrations);
+$("exportCSV").addEventListener("click",()=>{
+ const rows=[["Apprenant","WhatsApp","Formation","Cours","Modules USD","Total attendu USD","Total payé USD équiv.","Solde USD","Statut","Paiement"]];
+ registrations.forEach(r=>rows.push([r.full_name,r.whatsapp,r.desired_course,money(getCoursePrice(r),getCourseCurrency(r)),getModules(r),getExpectedUSD(r)??"À vérifier",getPaidUSD(r)??"Taux manquant",getBalanceUSD(r)??"À vérifier",r.status||"Nouveau",getPaymentStatus(r)]));
  const csv="\uFEFF"+rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\r\n"),blob=new Blob([csv],{type:"text/csv;charset=utf-8;"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="BAWES_DIGITAL_ACADEMY_INSCRIPTIONS.csv";a.click();URL.revokeObjectURL(url);
 });
-document.getElementById("printReport").addEventListener("change",()=>{const c=document.getElementById("printReport").value;document.getElementById("printTitle").textContent=c==="registrations"?"Liste des inscriptions":c==="governance"?"Rapport de gouvernance":"Rapport du tableau de bord";});
+$("printReport").addEventListener("change",()=>{const c=$("printReport").value;$("printTitle").textContent=c==="registrations"?"Liste des inscriptions":c==="governance"?"Rapport de gouvernance":"Rapport du tableau de bord";});
 function printWithSettings(){
- const size=document.getElementById("paperSize").value,orientation=document.getElementById("orientation").value,margins=document.getElementById("printMargins").value,choice=document.getElementById("printReport").value;
- let style=document.getElementById("dynamicPrintStyle");if(!style){style=document.createElement("style");style.id="dynamicPrintStyle";document.head.appendChild(style);}style.textContent="@page{size:"+size+" "+orientation+";margin:"+margins+"}";
- document.getElementById("printDate").textContent="Édité le "+new Date().toLocaleString("fr-FR");
- document.getElementById("academySection").style.display=choice==="governance"?"none":"block";
- document.getElementById("overviewSection").style.display=choice==="academy"||choice==="registrations"?"none":"block";
- document.getElementById("orgSection").style.display=choice==="academy"||choice==="registrations"?"none":"block";
- document.getElementById("entitiesSection").style.display=choice==="academy"||choice==="registrations"?"none":"block";
- window.print();
- document.getElementById("academySection").style.display="";document.getElementById("overviewSection").style.display="";document.getElementById("orgSection").style.display="";document.getElementById("entitiesSection").style.display="";
+ const size=$("paperSize").value,orientation=$("orientation").value,margins=$("printMargins").value,choice=$("printReport").value;
+ let style=$("dynamicPrintStyle");if(!style){style=document.createElement("style");style.id="dynamicPrintStyle";document.head.appendChild(style);}style.textContent="@page{size:"+size+" "+orientation+";margin:"+margins+"}";
+ $("printDate").textContent="Édité le "+new Date().toLocaleString("fr-FR");
+ $("academySection").style.display=choice==="governance"?"none":"block";$("overviewSection").style.display=choice==="academy"||choice==="registrations"?"none":"block";$("orgSection").style.display=choice==="academy"||choice==="registrations"?"none":"block";$("entitiesSection").style.display=choice==="academy"||choice==="registrations"?"none":"block";
+ window.print();$("academySection").style.display="";$("overviewSection").style.display="";$("orgSection").style.display="";$("entitiesSection").style.display="";
 }
-document.getElementById("printBtn").addEventListener("click",printWithSettings);
-document.getElementById("pdfBtn").addEventListener("click",printWithSettings);
+$("printBtn").addEventListener("click",printWithSettings);$("pdfBtn").addEventListener("click",printWithSettings);
 
 (async()=>{
- const loading=document.getElementById("loading"),msg=document.getElementById("loadmsg");
+ const loading=$("loading"),msg=$("loadmsg");
  try{
   const {data,error}=await sb.auth.getSession();if(error)throw error;currentSession=data.session;if(!currentSession){location.replace("connexion-groupe.html");return;}
   const {data:member,error:memberError}=await sb.from("bawes_group_members").select("role,active").eq("user_id",currentSession.user.id).eq("active",true).maybeSingle();if(memberError)throw memberError;
   if(!member||member.active!==true){msg.textContent="Accès refusé : votre compte ne possède pas d’autorisation active.";return;}
-  currentRole=member.role;document.getElementById("rateEditor").classList.toggle("hidden",!["president","directeur_general","admin"].includes(currentRole));document.getElementById("who").textContent="Connecté : "+(currentSession.user.email||"")+" — Fonction : "+(ROLE_NAMES[currentRole]||currentRole);
+  currentRole=member.role;$("rateEditor").classList.toggle("hidden",!["president","directeur_general","admin"].includes(currentRole));$("who").textContent="Connecté : "+(currentSession.user.email||"")+" — Fonction : "+(ROLE_NAMES[currentRole]||currentRole);
   const isManagement=["president","directeur_general","admin"].includes(currentRole);
-  if(isManagement){document.getElementById("managementSection").classList.remove("hidden");document.getElementById("welcome").textContent="Bienvenue dans l’espace de direction";}
-  else if(ENTITY_INFO[currentRole]){document.getElementById("managerSection").classList.remove("hidden");document.getElementById("overviewSection").classList.add("hidden");document.getElementById("orgSection").classList.add("hidden");document.getElementById("entitiesSection").classList.add("hidden");document.getElementById("entityTitle").textContent=ENTITY_INFO[currentRole][0];document.getElementById("entityDescription").textContent=ENTITY_INFO[currentRole][1];document.getElementById("welcome").textContent="Bienvenue dans votre espace responsable";}
+  if(isManagement){$("managementSection").classList.remove("hidden");$("welcome").textContent="Bienvenue dans l’espace de direction";}
+  else if(ENTITY_INFO[currentRole]){$("managerSection").classList.remove("hidden");$("overviewSection").classList.add("hidden");$("orgSection").classList.add("hidden");$("entitiesSection").classList.add("hidden");$("entityTitle").textContent=ENTITY_INFO[currentRole][0];$("entityDescription").textContent=ENTITY_INFO[currentRole][1];$("welcome").textContent="Bienvenue dans votre espace responsable";}
   else{msg.textContent="Accès refusé : rôle non reconnu.";return;}
-  if(["president","directeur_general","admin","responsable_academy"].includes(currentRole)||currentSession.user.id===PRESIDENT_ID){
-   document.getElementById("academySection").classList.remove("hidden");
-   await Promise.all([loadExchangeRates(),loadAcademyData()]);
-  }
-  loading.style.display="none";document.getElementById("content").style.display="block";
+  if(["president","directeur_general","admin","responsable_academy"].includes(currentRole)||currentSession.user.id===PRESIDENT_ID){$("academySection").classList.remove("hidden");await Promise.all([loadExchangeRates(),loadAcademyData()]);}
+  loading.style.display="none";$("content").style.display="block";
  }catch(error){msg.textContent="Vérification impossible : "+(error.message||"erreur inconnue")+". Vérifiez Internet et les autorisations Supabase.";}
 })();
-document.getElementById("logout").addEventListener("click",async()=>{const {error}=await sb.auth.signOut();if(error){alert("Erreur de déconnexion : "+error.message);return;}location.replace("connexion-groupe.html");});
+$("logout").addEventListener("click",async()=>{const {error}=await sb.auth.signOut();if(error){alert("Erreur de déconnexion : "+error.message);return;}location.replace("connexion-groupe.html");});
 </script>
 </body>
 </html>
