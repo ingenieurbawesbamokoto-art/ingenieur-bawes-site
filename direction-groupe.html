@@ -567,19 +567,42 @@ body.appendChild(tr);
 document.getElementById("registrationMsg").textContent=
 filtered.length+" inscription(s) affichée(s) sur "+registrations.length+".";
 
-const totals={expected:0,paid:0,balance:0};
-registrations.forEach(reg=>{
-const total=getTotal(reg);
-const paid=Number(reg.amount_paid||0);
-totals.expected+=total;
-totals.paid+=paid;
-totals.balance+=Math.max(0,total-paid);
+const totals = {
+  USD: { expected: 0, paid: 0, balance: 0 },
+  CDF: { expected: 0, paid: 0, balance: 0 }
+};
+
+registrations.forEach(reg => {
+  const total = getTotal(reg);
+  const paid = Number(reg.amount_paid || 0);
+
+  const currency = (
+    reg.currency ||
+    reg.modules_currency ||
+    "USD"
+  ).toUpperCase();
+
+  if (totals[currency]) {
+    totals[currency].expected += total;
+    totals[currency].paid += paid;
+    totals[currency].balance += Math.max(0, total - paid);
+  }
 });
 
-document.getElementById("statRegistrations").textContent=registrations.length;
-document.getElementById("statExpected").textContent=money(totals.expected,"USD");
-document.getElementById("statPaid").textContent=money(totals.paid,"USD");
-document.getElementById("statBalance").textContent=money(totals.balance,"USD");
+document.getElementById("statRegistrations").textContent =
+  registrations.length;
+
+document.getElementById("statExpected").textContent =
+  "USD : " + money(totals.USD.expected, "USD") +
+  " | CDF : " + money(totals.CDF.expected, "CDF");
+
+document.getElementById("statPaid").textContent =
+  "USD : " + money(totals.USD.paid, "USD") +
+  " | CDF : " + money(totals.CDF.paid, "CDF");
+
+document.getElementById("statBalance").textContent =
+  "USD : " + money(totals.USD.balance, "USD") +
+  " | CDF : " + money(totals.CDF.balance, "CDF");
 }
 
 async function loadAcademyData(){
