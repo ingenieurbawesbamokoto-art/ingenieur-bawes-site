@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion Apprenant | BAWES DIGITAL ACADEMY</title>
+<meta name="description" content="Connexion sécurisée des apprenants de BAWES DIGITAL ACADEMY">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#101a35;--blue:#172747;--gold:#e7a928}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;background:linear-gradient(135deg,#0b1227,#172747 65%,#26395d);font-family:Arial,sans-serif;color:#17233c}
+.panel{width:100%;max-width:450px;background:#fff;border-radius:20px;padding:30px 24px;box-shadow:0 20px 60px #0005;border-top:5px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:13px;margin-bottom:24px}
+.logo{width:58px;height:58px;flex:0 0 58px;border:2px solid var(--gold);border-radius:14px;background:var(--navy);display:grid;place-items:center;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:contain}
+.brand h1{font-size:20px;margin:0;color:var(--navy)}
+.brand p{margin:6px 0 0;font-size:10px;letter-spacing:1.2px;color:#6d7890}
+h2{margin:0 0 8px;color:var(--navy)}
+.sub{color:#68738a;font-size:14px;line-height:1.5;margin:0 0 22px}
+label{display:block;font-size:14px;font-weight:bold;margin:15px 0 7px}
+input{width:100%;padding:13px 14px;border:1px solid #ccd2df;border-radius:9px;font-size:16px}
+input:focus{outline:2px solid #e7a92855;border-color:var(--gold)}
+button{width:100%;margin-top:14px;border:0;border-radius:9px;background:var(--gold);color:var(--navy);font-weight:bold;font-size:16px;padding:14px;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.secondary{background:var(--blue);color:white}
+.msg{display:none;margin-top:16px;padding:12px;border-radius:8px;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.error{display:block;background:#fff0f0;color:#8c2222}
+.success{display:block;background:#edf9ef;color:#1d6a31}
+.back{display:block;text-align:center;margin-top:20px;color:var(--blue);font-size:14px;text-decoration:none}
+.back:hover{text-decoration:underline}
+.hint{font-size:12px;color:#69758b;line-height:1.5;margin:9px 0 0}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<main class="panel">
+  <div class="brand">
+    <div class="logo">
+      <img src="https://ingenieurbawesbamokoto-art.github.io/ingenieur-bawes-site/logo%20bawes.png" alt="Logo BAWES" onerror="this.style.display='none';this.parentElement.textContent='BG';this.parentElement.style.color='#e7a928';this.parentElement.style.fontWeight='900';this.parentElement.style.fontSize='24px'">
+    </div>
+    <div>
+      <h1>BAWES DIGITAL ACADEMY</h1>
+      <p>APPRENDRE • PRATIQUER • RÉUSSIR</p>
+    </div>
+  </div>
+
+  <section id="loginSection">
+    <h2>Espace apprenant</h2>
+    <p class="sub">Connectez-vous avec l'adresse e-mail ou le numéro de téléphone associé à votre compte apprenant.</p>
+    <form id="loginForm">
+      <label for="identifier">E-mail ou numéro de téléphone</label>
+      <input id="identifier" type="text" autocomplete="username" placeholder="nom@exemple.com ou +243..." required>
+      <label for="password">Mot de passe</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="Votre mot de passe" required>
+      <button id="submitBtn" type="submit">Se connecter</button>
+    </form>
+    <button class="secondary" id="forgotBtn" type="button">Mot de passe oublié ?</button>
+    <p class="hint">Pour une réinitialisation, saisissez votre adresse e-mail dans le champ ci-dessus.</p>
+  </section>
+
+  <div id="message" class="msg" role="status" aria-live="polite"></div>
+  <a class="back" href="groupe-bawes.html">← Retour à la présentation de BAWES GROUP</a>
+</main>
+
+<script>
+const SUPABASE_URL = "https://roxtrumhnfvkjrspeyol.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_n4gkHNv7XbQt4ivMwVDylA_c_xpyjT1";
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const form = document.getElementById("loginForm");
+const submitBtn = document.getElementById("submitBtn");
+const forgotBtn = document.getElementById("forgotBtn");
+const identifierInput = document.getElementById("identifier");
+const passwordInput = document.getElementById("password");
+const message = document.getElementById("message");
+
+function afficherMessage(texte, type){
+  message.textContent = texte;
+  message.className = "msg " + type;
+}
+function estUnEmail(value){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+function normaliserTelephone(value){
+  return value.replace(/[\s().-]/g, "");
+}
+
+form.addEventListener("submit", async function(e){
+  e.preventDefault();
+  const identifier = identifierInput.value.trim();
+  const password = passwordInput.value;
+
+  if(!identifier){
+    afficherMessage("Entre ton adresse e-mail ou ton numéro de téléphone.", "error");
+    return;
+  }
+
+  const loginData = estUnEmail(identifier)
+    ? {email: identifier, password}
+    : {phone: normaliserTelephone(identifier), password};
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Connexion en cours…";
+  message.className = "msg";
+
+  try{
+    const {data, error} = await client.auth.signInWithPassword(loginData);
+    if(error) throw error;
+    if(!data.session || !data.user) throw new Error("La session de connexion n'a pas été créée.");
+
+    afficherMessage("Connexion réussie. Ouverture de votre espace apprenant…", "success");
+    window.location.href = "espace-apprenant.html";
+  }catch(err){
+    afficherMessage("Connexion impossible : " + (err.message || "Vérifiez vos identifiants."), "error");
+  }finally{
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Se connecter";
+  }
+});
+
+forgotBtn.addEventListener("click", async function(){
+  const identifier = identifierInput.value.trim();
+
+  if(!identifier || !estUnEmail(identifier)){
+    afficherMessage("Pour réinitialiser le mot de passe, entre d'abord l'adresse e-mail de ton compte.", "error");
+    identifierInput.focus();
+    return;
+  }
+
+  forgotBtn.disabled = true;
+  forgotBtn.textContent = "Envoi en cours…";
+  message.className = "msg";
+
+  try{
+    const {error} = await client.auth.resetPasswordForEmail(identifier, {
+      redirectTo: "https://ingenieurbawesbamokoto-art.github.io/ingenieur-bawes-site/connexion-apprenant.html"
+    });
+    if(error) throw error;
+    afficherMessage("Si cette adresse est enregistrée, un lien de réinitialisation sera envoyé. Vérifie aussi les courriers indésirables.", "success");
+  }catch(err){
+    afficherMessage("Erreur : " + (err.message || "Envoi impossible."), "error");
+  }finally{
+    forgotBtn.disabled = false;
+    forgotBtn.textContent = "Mot de passe oublié ?";
+  }
+});
+</script>
+</body>
+</html>
