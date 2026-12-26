@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081426">
+  <meta name="description" content="BAWES WORLD : le portail central de BAWES ACADEMY, BAWES SOCIAL et BAWES BUSINESS.">
+  <title>BAWES WORLD — Un seul univers, plusieurs possibilités</title>
+  <style>
+    :root{color-scheme:dark;--bg:#081426;--panel:#122641;--panel2:#192f4d;--gold:#f4bd42;--white:#fff;--muted:#c8d3e2;--line:#314967;--green:#65d6a2}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at top,#18375c 0,#081426 55%);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+    a{color:inherit}
+    .wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+    header{padding:22px 0;border-bottom:1px solid #ffffff20;background:#081426bb}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+    .mark{width:46px;height:46px;border:2px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:18px;letter-spacing:-1px}
+    .brand strong{display:block;font-size:21px;letter-spacing:1.5px}
+    .brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:2px}
+    nav{display:flex;gap:8px;flex-wrap:wrap}
+    nav a{text-decoration:none;color:var(--muted);font-size:14px;padding:8px 11px;border-radius:8px}
+    nav a:hover{background:var(--panel2);color:var(--gold)}
+    .hero{text-align:center;padding:76px 0 55px}
+    .eyebrow{display:inline-block;border:1px solid #8e6c2b;background:#f4bd4215;color:#ffe2a0;border-radius:99px;padding:6px 13px;font-size:12px;font-weight:bold;letter-spacing:1.4px}
+    h1{font-size:clamp(38px,7vw,68px);line-height:1.05;margin:20px 0 12px;letter-spacing:1px}
+    h1 span{color:var(--gold)}
+    .hero p{max-width:720px;margin:0 auto;color:var(--muted);font-size:clamp(16px,2.5vw,19px)}
+    .hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .btn{display:inline-block;text-decoration:none;font-weight:bold;border-radius:10px;padding:12px 19px;border:1px solid var(--gold);background:var(--gold);color:#101b2c}
+    .btn.secondary{background:transparent;color:var(--gold)}
+    section{padding:42px 0}
+    .section-head{text-align:center;margin-bottom:25px}
+    .section-head h2{font-size:clamp(25px,4vw,34px);margin:0 0 7px;color:var(--gold)}
+    .section-head p{color:var(--muted);margin:0 auto;max-width:720px}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .card{background:linear-gradient(155deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:25px;display:flex;flex-direction:column;min-height:300px;box-shadow:0 15px 35px #0003}
+    .icon{width:52px;height:52px;display:grid;place-items:center;border-radius:14px;background:#f4bd4218;color:var(--gold);font-size:27px;margin-bottom:16px}
+    .card h3{margin:0 0 8px;font-size:22px}
+    .card p{color:var(--muted);margin:0 0 18px}
+    .status{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--green);font-weight:bold;margin-bottom:10px}
+    .card .btn{margin-top:auto;text-align:center}
+    .card .btn.disabled{background:#26384f;border-color:#3c506a;color:#aeb9c8;cursor:default}
+    .promise{border:1px solid var(--line);background:#0d1d33;border-radius:16px;padding:22px;text-align:center;color:var(--muted)}
+    .promise strong{color:var(--gold)}
+    footer{border-top:1px solid #ffffff20;padding:25px 0;color:#9eacc0;text-align:center;font-size:13px}
+    @media(max-width:760px){.grid{grid-template-columns:1fr}.card{min-height:0}.hero{padding:55px 0 35px}.top{justify-content:center}nav{justify-content:center}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="bawes-world.html" aria-label="BAWES WORLD accueil">
+        <span class="mark">BW</span>
+        <span><strong>BAWES WORLD</strong><small>UN SEUL UNIVERS</small></span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="#services">Nos espaces</a>
+        <a href="#vision">Notre vision</a>
+        <a href="index.html">Site Academy actuel</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <span class="eyebrow">BIENVENUE DANS L'UNIVERS BAWES</span>
+      <h1>BAWES <span>WORLD</span></h1>
+      <p>Un portail central pour apprendre, partager, créer et développer vos projets. Trois espaces complémentaires réunis autour d'une même vision numérique.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#services">Découvrir nos espaces</a>
+        <a class="btn secondary" href="index.html">Visiter BAWES ACADEMY</a>
+      </div>
+    </section>
+
+    <section id="services" class="wrap">
+      <div class="section-head">
+        <h2>Explorez BAWES WORLD</h2>
+        <p>Chaque espace a sa mission. Les services en préparation seront activés progressivement après leur développement et leurs tests.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="icon" aria-hidden="true">🎓</div>
+          <div class="status">Espace existant</div>
+          <h3>BAWES ACADEMY</h3>
+          <p>Découvrez les formations en informatique, bureautique, développement web et intelligence artificielle. Consultez le site actuel et les possibilités d'inscription.</p>
+          <a class="btn" href="index.html">Découvrir l'Academy</a>
+          <a class="btn secondary" href="boutique.html">Voir les inscriptions</a>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🌐</div>
+          <div class="status">En préparation</div>
+          <h3>BAWES SOCIAL</h3>
+          <p>Le futur espace communautaire : profils, recherche de personnes, abonnements, publications, photos, vidéos, stories, groupes et messagerie.</p>
+          <span class="btn disabled" aria-disabled="true">Bientôt disponible</span>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">💼</div>
+          <div class="status">En préparation</div>
+          <h3>BAWES BUSINESS</h3>
+          <p>Le futur espace dédié aux annonces, partenaires, campagnes publicitaires, créateurs et outils de gestion des activités commerciales.</p>
+          <span class="btn disabled" aria-disabled="true">Bientôt disponible</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="vision" class="wrap">
+      <div class="promise">
+        <strong>UNE SEULE IDENTITÉ, PLUSIEURS POSSIBILITÉS.</strong><br>
+        L'objectif de BAWES WORLD est de réunir progressivement les services autour d'un compte central. La connexion unique sera mise en place après l'intégration et les vérifications de sécurité nécessaires.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© <span id="year">2026</span> BAWES WORLD. Tous droits réservés.<br>Un projet de l'univers BAWES.</div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
