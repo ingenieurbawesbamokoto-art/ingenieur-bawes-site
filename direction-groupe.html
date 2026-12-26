@@ -573,20 +573,40 @@ const totals = {
 };
 
 registrations.forEach(reg => {
-  const total = getTotal(reg);
+  const coursePrice = getCoursePrice(reg);
+  const modulesPrice = Number(reg.total_modules || 0);
   const paid = Number(reg.amount_paid || 0);
 
-  const currency = (
-    reg.currency ||
-    reg.modules_currency ||
-    "USD"
+  const courseCurrency = (
+    reg.currency || "USD"
   ).toUpperCase();
 
-  if (totals[currency]) {
-    totals[currency].expected += total;
-    totals[currency].paid += paid;
-    totals[currency].balance += Math.max(0, total - paid);
+  const modulesCurrency = (
+    reg.modules_currency || courseCurrency
+  ).toUpperCase();
+
+  const paymentCurrency = (
+    reg.payment_currency || courseCurrency
+  ).toUpperCase();
+
+  if (totals[courseCurrency]) {
+    totals[courseCurrency].expected += coursePrice;
   }
+
+  if (totals[modulesCurrency]) {
+    totals[modulesCurrency].expected += modulesPrice;
+  }
+
+  if (totals[paymentCurrency]) {
+    totals[paymentCurrency].paid += paid;
+  }
+});
+
+["USD", "CDF"].forEach(currency => {
+  totals[currency].balance = Math.max(
+    0,
+    totals[currency].expected - totals[currency].paid
+  );
 });
 
 document.getElementById("statRegistrations").textContent =
