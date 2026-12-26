@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a35">
+<title>Espace apprenant | BAWES DIGITAL ACADEMY</title>
+<meta name="description" content="Espace personnel des apprenants de BAWES DIGITAL ACADEMY">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#101a35;--blue:#172747;--gold:#e7a928;--bg:#f3f5fa;--muted:#69758c;--line:#e4e8f0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#1c2942}
+button,input{font:inherit}
+.hidden{display:none!important}
+.top{background:linear-gradient(120deg,var(--navy),var(--blue));color:#fff;padding:20px 16px;border-bottom:4px solid var(--gold)}
+.topin{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;border:2px solid var(--gold);border-radius:13px;display:grid;place-items:center;color:var(--gold);font-size:21px;font-weight:900}
+.brand h1{font-size:18px;margin:0}
+.brand p{font-size:10px;letter-spacing:1.2px;margin:5px 0 0;color:#d6deed}
+.logout{background:#fff;color:var(--navy);border:0;border-radius:9px;padding:10px 13px;font-weight:bold;cursor:pointer}
+main{max-width:1100px;margin:24px auto;padding:0 15px 40px}
+.welcome{background:#fff;border-radius:16px;padding:20px;margin-bottom:18px;border-left:5px solid var(--gold);box-shadow:0 5px 18px #1727470a}
+.welcome h2{margin:0 0 6px;color:var(--navy);font-size:22px}
+.muted{color:var(--muted);font-size:14px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;min-width:0;box-shadow:0 5px 18px #17274708}
+.card h3{margin:0 0 13px;color:var(--navy);font-size:17px}
+.stat{font-size:27px;font-weight:800;color:var(--navy)}
+.item{padding:12px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0;padding-top:0}
+.item strong{display:block;color:var(--navy);margin-bottom:5px}
+.pill{display:inline-block;background:#edf2fb;color:#29436f;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:bold;margin:3px 4px 0 0}
+.empty{padding:13px;background:#f7f8fb;border-radius:9px;color:var(--muted);font-size:13px;line-height:1.5}
+.profileline{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.profileline:last-child{border-bottom:0}
+.profileline span:first-child{color:var(--muted)}
+.notice{margin:0 0 15px;padding:12px 14px;border-radius:9px;background:#fff8e8;color:#735313;font-size:13px;line-height:1.5}
+.msg{margin:15px 0;padding:12px;border-radius:9px;font-size:14px;line-height:1.5}
+.error{background:#fff0f0;color:#8c2222}
+.success{background:#edf9ef;color:#1d6a31}
+.loading{color:var(--muted);font-size:14px;padding:10px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.topin{align-items:flex-start}.brand h1{font-size:16px}.logout{padding:9px;font-size:12px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topin">
+    <div class="brand">
+      <div class="logo">BG</div>
+      <div><h1>BAWES DIGITAL ACADEMY</h1><p>APPRENDRE • PRATIQUER • RÉUSSIR</p></div>
+    </div>
+    <button class="logout" id="logoutBtn" type="button">Déconnexion</button>
+  </div>
+</header>
+
+<main>
+  <div id="globalMessage" class="msg hidden" role="status" aria-live="polite"></div>
+  <section class="welcome">
+    <h2>Bienvenue dans ton espace apprenant</h2>
+    <div class="muted" id="welcomeText">Chargement de ton compte…</div>
+  </section>
+
+  <div class="notice">
+    Tes informations sont chargées depuis Supabase. Leur visibilité dépend des autorisations de sécurité de ton compte.
+  </div>
+
+  <section class="grid">
+    <article class="card">
+      <h3>Mon profil</h3>
+      <div id="profileBox" class="loading">Chargement du profil…</div>
+    </article>
+    <article class="card">
+      <h3>Ma progression</h3>
+      <div class="stat" id="progressStat">—</div>
+      <div class="muted" id="progressText">Calcul en cours…</div>
+    </article>
+    <article class="card">
+      <h3>Mes formations</h3>
+      <div id="coursesBox" class="loading">Chargement des formations…</div>
+    </article>
+    <article class="card">
+      <h3>Mes modules</h3>
+      <div id="modulesBox" class="loading">Chargement des modules…</div>
+    </article>
+    <article class="card">
+      <h3>Mes leçons et vidéos</h3>
+      <div id="lessonsBox" class="loading">Chargement des leçons…</div>
+    </article>
+    <article class="card">
+      <h3>Mes résultats</h3>
+      <div id="gradesBox" class="loading">Chargement des résultats…</div>
+    </article>
+    <article class="card">
+      <h3>Mes paiements</h3>
+      <div class="empty">
+        L'historique personnel des paiements sera activé après la liaison sécurisée entre ton compte apprenant, sa demande d'inscription et les paiements correspondants.
+      </div>
+    </article>
+  </section>
+</main>
+<footer>© BAWES GROUP — BAWES DIGITAL ACADEMY</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  const SUPABASE_URL = "https://roxtrumhnfvkjrspeyol.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_n4gkHNv7XbQt4ivMwVDylA_c_xpyjT1";
+  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  const $ = id => document.getElementById(id);
+  const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+  const showMessage = (text, type="error") => {
+    $("globalMessage").textContent = text;
+    $("globalMessage").className = "msg " + type;
+  };
+  const showEmpty = (text) => `<div class="empty">${escapeHTML(text)}</div>`;
+  const money = (amount, currency) => {
+    const n = Number(amount);
+    return Number.isFinite(n) ? `${n.toLocaleString("fr-FR",{maximumFractionDigits:2})} ${escapeHTML(currency || "")}` : "—";
+  };
+
+  async function loadDashboard(){
+    const {data:{session}, error:sessionError} = await client.auth.getSession();
+    if(sessionError) throw sessionError;
+    if(!session || !session.user){
+      window.location.replace("connexion-apprenant.html");
+      return;
+    }
+
+    const user = session.user;
+    const userId = user.id;
+
+    const {data:profile, error:profileError} = await client
+      .from("profiles")
+      .select("id,full_name,phone,role,created_at")
+      .eq("id", userId)
+      .maybeSingle();
+
+    if(profileError) throw profileError;
+
+    const displayName = profile?.full_name || user.user_metadata?.full_name || user.email || user.phone || "Apprenant";
+    $("welcomeText").textContent = `Bonjour ${displayName}. Voici le résumé de ton espace personnel.`;
+    $("profileBox").innerHTML = profile ? `
+      <div class="profileline"><span>Nom complet</span><strong>${escapeHTML(profile.full_name)}</strong></div>
+      <div class="profileline"><span>Téléphone</span><strong>${escapeHTML(profile.phone || "Non renseigné")}</strong></div>
+      <div class="profileline"><span>Adresse e-mail</span><strong>${escapeHTML(user.email || "Non renseignée")}</strong></div>
+      <div class="profileline"><span>Rôle</span><strong>${escapeHTML(profile.role)}</strong></div>
+    ` : showEmpty("Aucun profil associé à ce compte n'a été trouvé dans la table profiles. Contacte la Direction de BAWES.");
+
+    const {data:enrollments, error:enrollError} = await client
+      .from("enrollments")
+      .select("id,course_id,status,progress,enrolled_at")
+      .eq("apprentice_id", userId)
+      .order("enrolled_at",{ascending:false});
+    if(enrollError) throw enrollError;
+
+    const rows = enrollments || [];
+    const courseIds = [...new Set(rows.map(r=>r.course_id).filter(Boolean))];
+
+    if(!rows.length){
+      $("coursesBox").innerHTML = showEmpty("Aucune inscription à une formation n'est encore associée à ce compte.");
+      $("modulesBox").innerHTML = showEmpty("Tes modules apparaîtront après ton inscription à une formation.");
+      $("lessonsBox").innerHTML = showEmpty("Tes leçons apparaîtront lorsque tu seras inscrit à une formation approuvée.");
+      $("progressStat").textContent = "0 %";
+      $("progressText").textContent = "Aucune formation inscrite.";
+    } else {
+      const {data:courses,error:coursesError} = await client
+        .from("courses").select("id,title,description,currency,price,module_price")
+        .in("id",courseIds);
+      if(coursesError) throw coursesError;
+      const courseMap = new Map((courses||[]).map(c=>[c.id,c]));
+
+      $("coursesBox").innerHTML = rows.map(en=>{
+        const c = courseMap.get(en.course_id);
+        return `<div class="item">
+          <strong>${escapeHTML(c?.title || "Formation")}</strong>
+          <span class="pill">${escapeHTML(en.status || "Statut inconnu")}</span>
+          <span class="pill">${Math.max(0,Math.min(100,Number(en.progress)||0))}%</span>
+          <div class="muted">${c ? `Tarif affiché : ${money(c.price,c.currency)}` : "Détails de la formation non disponibles."}</div>
+        </div>`;
+      }).join("");
+
+      const progressValues = rows.map(r=>Math.max(0,Math.min(100,Number(r.progress)||0)));
+      const average = Math.round(progressValues.reduce((a,b)=>a+b,0)/progressValues.length);
+      $("progressStat").textContent = average + " %";
+      $("progressText").textContent = `Progression moyenne sur ${rows.length} formation(s).`;
+
+      const {data:modules,error:modulesError} = await client
+        .from("course_modules")
+        .select("id,course_id,title,description,price,currency,sort_order")
+        .in("course_id",courseIds)
+        .order("sort_order",{ascending:true});
+      if(modulesError) throw modulesError;
+      const moduleRows = modules || [];
+      $("modulesBox").innerHTML = moduleRows.length ? moduleRows.map(m=>`
+        <div class="item">
+          <strong>${escapeHTML(m.title)}</strong>
+          <div class="muted">${escapeHTML(courseMap.get(m.course_id)?.title || "Formation")}</div>
+          <span class="pill">${money(m.price,m.currency)}</span>
+        </div>`).join("") : showEmpty("Aucun module disponible pour tes formations.");
+
+      const {data:lessons,error:lessonsError} = await client
+        .from("lessons")
+        .select("id,course_id,title,content,video_url,position")
+        .in("course_id",courseIds)
+        .eq("published",true)
+        .order("position",{ascending:true});
+      if(lessonsError) throw lessonsError;
+      const lessonRows = lessons || [];
+      $("lessonsBox").innerHTML = lessonRows.length ? lessonRows.map(l=>`
+        <div class="item">
+          <strong>${escapeHTML(l.title)}</strong>
+          <div class="muted">${escapeHTML(courseMap.get(l.course_id)?.title || "Formation")}</div>
+          ${l.video_url ? `<a href="${escapeHTML(l.video_url)}" target="_blank" rel="noopener noreferrer">Ouvrir la vidéo / leçon</a>` : ""}
+        </div>`).join("") : showEmpty("Aucune leçon publiée accessible pour le moment.");
+    }
+
+    const {data:grades,error:gradesError} = await client
+      .from("grades")
+      .select("id,course_id,grade,result,comment,created_at")
+      .eq("apprentice_id",userId)
+      .order("created_at",{ascending:false});
+    if(gradesError) throw gradesError;
+
+    const gradeRows = grades || [];
+    if(!gradeRows.length){
+      $("gradesBox").innerHTML = showEmpty("Aucun résultat publié pour le moment.");
+    } else {
+      let gradeCourseMap = new Map();
+      const gradeCourseIds = [...new Set(gradeRows.map(g=>g.course_id).filter(Boolean))];
+      if(gradeCourseIds.length){
+        const {data:gradeCourses,error:gcError} = await client.from("courses").select("id,title").in("id",gradeCourseIds);
+        if(gcError) throw gcError;
+        gradeCourseMap = new Map((gradeCourses||[]).map(c=>[c.id,c.title]));
+      }
+      $("gradesBox").innerHTML = gradeRows.map(g=>`
+        <div class="item">
+          <strong>${escapeHTML(gradeCourseMap.get(g.course_id) || "Formation")}</strong>
+          <span class="pill">${g.grade === null ? "Note non précisée" : escapeHTML(g.grade)}</span>
+          ${g.result ? `<div class="muted">${escapeHTML(g.result)}</div>` : ""}
+          ${g.comment ? `<div class="muted">${escapeHTML(g.comment)}</div>` : ""}
+        </div>`).join("");
+    }
+  }
+
+  $("logoutBtn").addEventListener("click",async()=>{
+    $("logoutBtn").disabled = true;
+    const {error} = await client.auth.signOut();
+    if(error){
+      showMessage("Déconnexion impossible : " + error.message);
+      $("logoutBtn").disabled = false;
+      return;
+    }
+    window.location.replace("connexion-apprenant.html");
+  });
+
+  client.auth.onAuthStateChange((event)=>{
+    if(event === "SIGNED_OUT") window.location.replace("connexion-apprenant.html");
+  });
+
+  loadDashboard().catch(err=>{
+    console.error("Erreur espace apprenant:",err);
+    showMessage("Impossible de charger l'espace apprenant : " + (err.message || "Erreur inconnue") + ". Vérifie les autorisations Supabase ou contacte la Direction.");
+    $("profileBox").textContent = "Chargement interrompu.";
+    $("coursesBox").textContent = "Chargement interrompu.";
+    $("modulesBox").textContent = "Chargement interrompu.";
+    $("lessonsBox").textContent = "Chargement interrompu.";
+    $("gradesBox").textContent = "Chargement interrompu.";
+  });
+})();
+</script>
+</body>
+</html>
