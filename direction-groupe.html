@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -5,12 +6,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Direction | BAWES GROUP</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--n:#101a35;--b:#172747;--g:#e7a928;--l:#f4f6fb;--green:#16834a;--red:#b42318}
+:root{
+--n:#101a35;--b:#172747;--g:#e7a928;
+--l:#f4f6fb;--green:#16834a;--red:#b42318
+}
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:var(--l);color:#18233b}
 header{background:linear-gradient(135deg,var(--n),var(--b));color:#fff;padding:22px 16px;border-bottom:4px solid var(--g)}
-.wrap{max-width:1100px;margin:auto;padding:16px}
+.wrap{max-width:1200px;margin:auto;padding:16px}
 .brand{display:flex;align-items:center;gap:12px}
 .logo{display:grid;place-items:center;flex:0 0 52px;height:52px;border:2px solid var(--g);border-radius:13px;color:var(--g);font-size:23px;font-weight:bold}
 h1{font-size:25px;margin:0}
@@ -20,6 +25,7 @@ h3{color:var(--n)}
 .notice{background:#fff7df;padding:13px;border-left:4px solid var(--g);border-radius:7px;margin:12px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .card{border-top:3px solid var(--g);margin:0}
+.stat{font-size:28px;font-weight:bold;color:var(--n);margin:10px 0}
 .btn{display:inline-block;background:var(--g);border:0;padding:12px 15px;border-radius:8px;font-weight:bold;cursor:pointer;color:var(--n);text-decoration:none}
 .btn.dark{background:var(--b);color:#fff}
 .btn.light{background:#e9edf5;color:var(--n)}
@@ -30,10 +36,9 @@ label{display:block;font-weight:bold;margin:12px 0 6px}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end}
 .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .small{font-size:13px;color:#5b6578}
-.status{font-weight:bold}
 .good{color:var(--green)} .bad{color:var(--red)}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:620px}
+table{width:100%;border-collapse:collapse;min-width:720px}
 th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #e6eaf1;font-size:14px}
 th{background:#f2f4f8;color:var(--n)}
 .pill{display:inline-block;padding:5px 8px;border-radius:20px;background:#e8edf6;font-size:12px;font-weight:bold}
@@ -46,301 +51,675 @@ th{background:#f2f4f8;color:var(--n)}
 .org div{background:var(--b);color:#fff;padding:13px;border-radius:8px}
 .org div:first-child,.org div:last-child{background:var(--g);color:var(--n);font-weight:bold}
 footer{text-align:center;color:#687386;padding:20px;font-size:12px}
-@media(max-width:560px){h1{font-size:21px}.wrap{padding:12px}.panel,section{padding:15px}.btn{width:100%;text-align:center}}
+#printArea{background:white}
+.print-header{display:none}
+@media(max-width:560px){
+h1{font-size:21px}.wrap{padding:12px}.panel,section{padding:15px}
+.btn{width:100%;text-align:center}
+}
+@media print{
+body{background:white;color:black}
+header,.no-print,#loading,footer{display:none!important}
+#content{display:block!important}
+.wrap{max-width:none;padding:0}
+section,.panel,.card{box-shadow:none;border:0;margin:5px 0;padding:8px}
+.print-header{display:block;text-align:center;border-bottom:2px solid #222;padding:8px;margin-bottom:12px}
+table{width:100%;min-width:0;border-collapse:collapse}
+th,td{border:1px solid #888;padding:5px;font-size:10pt}
+th{background:#eee!important;color:#000!important}
+.print-break{break-before:page}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
+
 <body>
-<div id="loading"><h2>Vérification de votre autorisation…</h2><p id="loadmsg">Veuillez patienter.</p></div>
+<div id="loading">
+<h2>Vérification de votre autorisation…</h2>
+<p id="loadmsg">Veuillez patienter.</p>
+</div>
 
 <div id="content">
-<header><div class="wrap">
-  <div class="brand"><span class="logo">BG</span><div><h1>BAWES GROUP</h1><div>INNOVATION • EXCELLENCE • LEADERSHIP</div></div></div>
-  <p>Espace sécurisé de direction et de coordination</p>
-</div></header>
+<header>
+<div class="wrap">
+<div class="brand">
+<span class="logo">BG</span>
+<div>
+<h1>BAWES GROUP</h1>
+<div>INNOVATION • EXCELLENCE • LEADERSHIP</div>
+</div>
+</div>
+<p>Espace sécurisé de direction et de coordination</p>
+</div>
+</header>
 
 <main class="wrap">
-  <div class="panel">
-    <div class="actions"><button class="btn dark" id="logout">Se déconnecter</button><a class="btn light" href="groupe-bawes.html">Présentation du groupe</a></div>
-    <h2 id="welcome">Espace de direction</h2>
-    <p id="who"></p>
-    <div class="notice"><b>Statut institutionnel :</b> organisation en projet. Les entités et responsabilités restent à confirmer lors de la formalisation administrative et juridique.</div>
-  </div>
 
-  <section id="managementSection" class="hidden">
-    <h2>Gestion des responsables</h2>
-    <p>Réservez cette interface au Président, au Directeur général et aux administrateurs autorisés. Les invitations sont envoyées par Supabase Auth.</p>
-    <form id="inviteForm">
-      <div class="row">
-        <div><label for="inviteEmail">Adresse e-mail du responsable</label><input id="inviteEmail" type="email" placeholder="responsable@exemple.com" required></div>
-        <div><label for="inviteRole">Entité / fonction</label>
-          <select id="inviteRole" required>
-            <option value="">Choisir une responsabilité</option>
-            <option value="responsable_academy">BAWES DIGITAL ACADEMY</option>
-            <option value="responsable_studio">BAWES STUDIO</option>
-            <option value="responsable_digital_solutions">BAWES DIGITAL SOLUTIONS</option>
-            <option value="responsable_computer_technology">BAWES COMPUTER &amp; TECHNOLOGY</option>
-            <option value="responsable_telecom_networks">BAWES TELECOM &amp; NETWORKS</option>
-            <option value="responsable_communication_marketing">BAWES COMMUNICATION &amp; MARKETING</option>
-            <option value="responsable_dridt">DRIDT</option>
-          </select>
-        </div>
-        <div><button class="btn" id="inviteButton" type="submit">Inviter le responsable</button></div>
-      </div>
-    </form>
-    <p id="inviteMsg" class="small" role="status"></p>
-    <div class="actions"><button class="btn dark" id="refreshMembers" type="button">Actualiser la liste</button></div>
-    <h3>Comptes et autorisations</h3>
-    <div id="membersMsg" class="small">Chargement des responsables…</div>
-    <div class="table-wrap">
-      <table id="membersTable" class="hidden">
-        <thead><tr><th>E-mail / Identifiant</th><th>Responsabilité</th><th>Accès</th><th>Action</th></tr></thead>
-        <tbody id="membersBody"></tbody>
-      </table>
-    </div>
-  </section>
+<div class="panel no-print">
+<div class="actions">
+<button class="btn dark" id="logout">Se déconnecter</button>
+<a class="btn light" href="groupe-bawes.html">Présentation du groupe</a>
+<button class="btn light" onclick="window.location.reload()">Actualiser</button>
+</div>
+<h2 id="welcome">Espace de direction</h2>
+<p id="who"></p>
+<div class="notice">
+<b>Statut institutionnel :</b> organisation en projet.
+Les entités et responsabilités restent à confirmer lors de la formalisation administrative et juridique.
+</div>
+</div>
 
-  <section id="managerSection" class="hidden">
-    <h2 id="entityTitle">Espace de votre entité</h2>
-    <p id="entityDescription"></p>
-    <div class="notice">Votre compte est associé à cette responsabilité. Les outils opérationnels de cette entité seront ajoutés dans cet espace au fur et à mesure du développement.</div>
-  </section>
+<!-- TABLEAU DE BORD ACADEMY -->
+<section id="academySection" class="hidden">
+<div id="printArea">
+<div class="print-header">
+<h1>BAWES DIGITAL ACADEMY</h1>
+<p>FORMATION • INFORMATIQUE • TECHNOLOGIES NUMÉRIQUES</p>
+<h2 id="printTitle">Rapport du tableau de bord</h2>
+<p id="printDate"></p>
+</div>
 
-  <section id="overviewSection">
-    <h2>Structure de gouvernance proposée</h2>
-    <div class="grid">
-      <div class="card"><h3>👔 Présidence / PDG</h3><p>Vision stratégique et supervision générale.</p></div>
-      <div class="card"><h3>🏢 Direction générale</h3><p>Coordination centrale des entités et suivi des objectifs.</p></div>
-      <div class="card"><h3>📊 Administration &amp; Finance</h3><p>Administration, budgets et suivi financier.</p></div>
-      <div class="card"><h3>🤝 Développement &amp; Partenariats</h3><p>Relations commerciales et projets.</p></div>
-      <div class="card"><h3>🛡️ Conformité &amp; Contrôle</h3><p>Procédures, risques et contrôle interne.</p></div>
-      <div class="card"><h3>📣 Communication &amp; Image</h3><p>Communication institutionnelle et relations publiques.</p></div>
-    </div>
-  </section>
+<h2>Tableau de bord — BAWES DIGITAL ACADEMY</h2>
+<p id="academyInfo">Gestion des inscriptions, formations et paiements.</p>
 
-  <section id="orgSection">
-    <h2>Organigramme général proposé</h2>
-    <div class="org"><div>Présidence / PDG</div><div>Direction générale centrale</div><div>Administration • Finance • RH • Juridique • IT • Commercial • Communication • Opérations • Contrôle</div><div>Directions des entités</div></div>
-  </section>
+<div class="grid">
+<div class="card">
+<h3>Inscriptions</h3>
+<div class="stat" id="statRegistrations">0</div>
+<p>Total des demandes</p>
+</div>
+<div class="card">
+<h3>Montant attendu</h3>
+<div class="stat" id="statExpected">0</div>
+<p>Somme des formations et modules</p>
+</div>
+<div class="card">
+<h3>Montant payé</h3>
+<div class="stat" id="statPaid">0</div>
+<p>Somme enregistrée comme payée</p>
+</div>
+<div class="card">
+<h3>Solde restant</h3>
+<div class="stat" id="statBalance">0</div>
+<p>Montant restant à régler</p>
+</div>
+</div>
 
-  <section id="entitiesSection">
-    <h2>Les 7 entités envisagées</h2>
-    <ol>
-      <li>BAWES DIGITAL ACADEMY — Formation numérique</li>
-      <li>BAWES STUDIO — Production audiovisuelle et création</li>
-      <li>BAWES DIGITAL SOLUTIONS — Services numériques</li>
-      <li>BAWES COMPUTER &amp; TECHNOLOGY — Informatique et équipements</li>
-      <li>BAWES TELECOM &amp; NETWORKS — Télécommunications et réseaux</li>
-      <li>BAWES COMMUNICATION &amp; MARKETING — Communication et marketing digital</li>
-      <li>DRIDT — entité à définir et structurer</li>
-    </ol>
-    <div class="notice">Les appellations et liens juridiques restent à valider avant toute présentation comme filiales officiellement constituées.</div>
-  </section>
+<section>
+<h3>Liste des inscriptions</h3>
+<div class="no-print">
+<div class="row">
+<div>
+<label for="searchRegistration">Rechercher</label>
+<input id="searchRegistration" placeholder="Nom, WhatsApp ou formation">
+</div>
+<div>
+<label for="filterStatus">Filtrer par statut</label>
+<select id="filterStatus">
+<option value="">Tous les statuts</option>
+<option value="Nouveau">Nouveau</option>
+<option value="Contacté">Contacté</option>
+<option value="Inscrit">Inscrit</option>
+<option value="Terminé">Terminé</option>
+</select>
+</div>
+<div>
+<label for="filterPayment">Filtrer par paiement</label>
+<select id="filterPayment">
+<option value="">Tous les paiements</option>
+<option value="Non payé">Non payé</option>
+<option value="Partiellement payé">Partiellement payé</option>
+<option value="Payé">Payé</option>
+</select>
+</div>
+</div>
+
+<div class="actions no-print" style="margin:12px 0">
+<button class="btn dark" id="refreshRegistrations">Actualiser les inscriptions</button>
+<button class="btn" id="exportCSV">Exporter Excel (CSV)</button>
+</div>
+</div>
+
+<p id="registrationMsg" class="small">Chargement des inscriptions…</p>
+
+<div class="table-wrap">
+<table id="registrationTable">
+<thead>
+<tr>
+<th>Apprenant</th>
+<th>WhatsApp</th>
+<th>Formation</th>
+<th>Devise</th>
+<th>Total</th>
+<th>Payé</th>
+<th>Solde</th>
+<th>Statut</th>
+<th>Paiement</th>
+</tr>
+</thead>
+<tbody id="registrationBody"></tbody>
+</table>
+</div>
+</section>
+</div>
+</section>
+
+<!-- GESTION DES RESPONSABLES -->
+<section id="managementSection" class="hidden no-print">
+<h2>Gestion des responsables</h2>
+<p>Réservé au Président, au Directeur général et aux administrateurs autorisés.</p>
+
+<form id="inviteForm">
+<div class="row">
+<div>
+<label for="inviteEmail">Adresse e-mail du responsable</label>
+<input id="inviteEmail" type="email" placeholder="responsable@exemple.com" required>
+</div>
+<div>
+<label for="inviteRole">Entité / fonction</label>
+<select id="inviteRole" required>
+<option value="">Choisir une responsabilité</option>
+<option value="responsable_academy">BAWES DIGITAL ACADEMY</option>
+<option value="responsable_studio">BAWES STUDIO</option>
+<option value="responsable_digital_solutions">BAWES DIGITAL SOLUTIONS</option>
+<option value="responsable_computer_technology">BAWES COMPUTER & TECHNOLOGY</option>
+<option value="responsable_telecom_networks">BAWES TELECOM & NETWORKS</option>
+<option value="responsable_communication_marketing">BAWES COMMUNICATION & MARKETING</option>
+<option value="responsable_dridt">DRIDT</option>
+</select>
+</div>
+<div>
+<button class="btn" id="inviteButton" type="submit">Inviter le responsable</button>
+</div>
+</div>
+</form>
+
+<p id="inviteMsg" class="small"></p>
+<div class="actions">
+<button class="btn dark" id="refreshMembers">Actualiser la liste</button>
+</div>
+<h3>Comptes et autorisations</h3>
+<div id="membersMsg" class="small">Chargement des responsables…</div>
+<div class="table-wrap">
+<table id="membersTable" class="hidden">
+<thead><tr><th>E-mail / Identifiant</th><th>Responsabilité</th><th>Accès</th><th>Action</th></tr></thead>
+<tbody id="membersBody"></tbody>
+</table>
+</div>
+</section>
+
+<!-- ESPACE RESPONSABLE AUTRE ENTITE -->
+<section id="managerSection" class="hidden">
+<h2 id="entityTitle">Espace de votre entité</h2>
+<p id="entityDescription"></p>
+<div class="notice">Votre compte est associé à cette responsabilité. Les outils opérationnels seront ajoutés progressivement.</div>
+</section>
+
+<section id="overviewSection">
+<h2>Structure de gouvernance proposée</h2>
+<div class="grid">
+<div class="card"><h3>Présidence / PDG</h3><p>Vision stratégique et supervision générale.</p></div>
+<div class="card"><h3>Direction générale</h3><p>Coordination centrale des entités.</p></div>
+<div class="card"><h3>Administration & Finance</h3><p>Administration, budgets et suivi financier.</p></div>
+<div class="card"><h3>Développement & Partenariats</h3><p>Relations commerciales et projets.</p></div>
+<div class="card"><h3>Conformité & Contrôle</h3><p>Procédures et contrôle interne.</p></div>
+<div class="card"><h3>Communication & Image</h3><p>Communication institutionnelle.</p></div>
+</div>
+</section>
+
+<section id="orgSection">
+<h2>Organigramme général proposé</h2>
+<div class="org">
+<div>Présidence / PDG</div>
+<div>Direction générale centrale</div>
+<div>Administration • Finance • RH • Juridique • IT • Commercial • Communication • Opérations • Contrôle</div>
+<div>Directions des entités</div>
+</div>
+</section>
+
+<section id="entitiesSection">
+<h2>Les 7 entités envisagées</h2>
+<ol>
+<li>BAWES DIGITAL ACADEMY — Formation numérique</li>
+<li>BAWES STUDIO — Production audiovisuelle</li>
+<li>BAWES DIGITAL SOLUTIONS — Services numériques</li>
+<li>BAWES COMPUTER & TECHNOLOGY — Informatique et équipements</li>
+<li>BAWES TELECOM & NETWORKS — Télécommunications et réseaux</li>
+<li>BAWES COMMUNICATION & MARKETING — Communication et marketing digital</li>
+<li>DRIDT — Entité à définir</li>
+</ol>
+<div class="notice">Les appellations et liens juridiques restent à valider avant toute présentation comme filiales officiellement constituées.</div>
+</section>
+
+<!-- MODULE D'IMPRESSION -->
+<section class="no-print">
+<h2>Impression professionnelle / PDF</h2>
+<p>Choisissez les paramètres, puis utilisez le bouton Imprimer ou Enregistrer en PDF.</p>
+
+<div class="row">
+<div>
+<label for="printReport">Rapport à imprimer</label>
+<select id="printReport">
+<option value="all">Rapport complet</option>
+<option value="academy">Tableau de bord Académie</option>
+<option value="registrations">Liste des inscriptions</option>
+<option value="governance">Gouvernance et organigramme</option>
+</select>
+</div>
+
+<div>
+<label for="paperSize">Format du papier</label>
+<select id="paperSize">
+<option>A4</option>
+<option>A3</option>
+<option>A2</option>
+<option>A5</option>
+<option>A6</option>
+<option>A7</option>
+<option>A8</option>
+<option>Letter</option>
+<option>Legal</option>
+</select>
+</div>
+
+<div>
+<label for="orientation">Orientation</label>
+<select id="orientation">
+<option value="portrait">Portrait / Verticale</option>
+<option value="landscape">Paysage / Horizontale</option>
+</select>
+</div>
+
+<div>
+<label for="printMargins">Marges</label>
+<select id="printMargins">
+<option value="10mm">Normales</option>
+<option value="5mm">Étroites</option>
+<option value="20mm">Larges</option>
+<option value="0">Sans marge CSS</option>
+</select>
+</div>
+</div>
+
+<div class="actions" style="margin-top:16px">
+<button class="btn dark" id="printBtn">Imprimer</button>
+<button class="btn" id="pdfBtn">Enregistrer en PDF</button>
+</div>
+<p class="small">Le navigateur ouvrira la fenêtre d'impression : sélectionnez votre imprimante ou « Enregistrer au format PDF ». Le nombre de copies et les options avancées se règlent dans cette fenêtre.</p>
+</section>
+
 </main>
 <footer>BAWES GROUP • Espace de gouvernance</footer>
 </div>
 
 <script>
 "use strict";
+
 const SUPABASE_URL="https://roxtrumhnfvkjrspeyol.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_n4gkHNv7XbQt4ivMwVDylA_c_xpyjT1";
 const FUNCTION_URL=SUPABASE_URL+"/functions/v1/manage-bawes-members";
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 
+const PRESIDENT_ID="1dc61240-0688-4595-81d2-e3558a0697f5";
+
 const ROLE_NAMES={
-  president:"Président / PDG",
-  directeur_general:"Directeur général",
-  admin:"Administrateur",
-  responsable_academy:"Responsable — BAWES DIGITAL ACADEMY",
-  responsable_studio:"Responsable — BAWES STUDIO",
-  responsable_digital_solutions:"Responsable — BAWES DIGITAL SOLUTIONS",
-  responsable_computer_technology:"Responsable — BAWES COMPUTER & TECHNOLOGY",
-  responsable_telecom_networks:"Responsable — BAWES TELECOM & NETWORKS",
-  responsable_communication_marketing:"Responsable — BAWES COMMUNICATION & MARKETING",
-  responsable_dridt:"Responsable — DRIDT"
+president:"Président / PDG",
+directeur_general:"Directeur général",
+admin:"Administrateur",
+responsable_academy:"Responsable — BAWES DIGITAL ACADEMY",
+responsable_studio:"Responsable — BAWES STUDIO",
+responsable_digital_solutions:"Responsable — BAWES DIGITAL SOLUTIONS",
+responsable_computer_technology:"Responsable — BAWES COMPUTER & TECHNOLOGY",
+responsable_telecom_networks:"Responsable — BAWES TELECOM & NETWORKS",
+responsable_communication_marketing:"Responsable — BAWES COMMUNICATION & MARKETING",
+responsable_dridt:"Responsable — DRIDT"
 };
+
 const ENTITY_INFO={
-  responsable_academy:["BAWES DIGITAL ACADEMY","Formation numérique, informatique et intelligence artificielle."],
-  responsable_studio:["BAWES STUDIO","Production audiovisuelle, photographie et création de contenus."],
-  responsable_digital_solutions:["BAWES DIGITAL SOLUTIONS","Conception et services numériques."],
-  responsable_computer_technology:["BAWES COMPUTER & TECHNOLOGY","Informatique, équipements et assistance technologique."],
-  responsable_telecom_networks:["BAWES TELECOM & NETWORKS","Télécommunications, réseaux et infrastructures."],
-  responsable_communication_marketing:["BAWES COMMUNICATION & MARKETING","Communication institutionnelle et marketing digital."],
-  responsable_dridt:["DRIDT","Direction à définir et à structurer."]
+responsable_academy:["BAWES DIGITAL ACADEMY","Formation numérique, informatique et intelligence artificielle."],
+responsable_studio:["BAWES STUDIO","Production audiovisuelle, photographie et création de contenus."],
+responsable_digital_solutions:["BAWES DIGITAL SOLUTIONS","Conception et services numériques."],
+responsable_computer_technology:["BAWES COMPUTER & TECHNOLOGY","Informatique, équipements et assistance technologique."],
+responsable_telecom_networks:["BAWES TELECOM & NETWORKS","Télécommunications, réseaux et infrastructures."],
+responsable_communication_marketing:["BAWES COMMUNICATION & MARKETING","Communication institutionnelle et marketing digital."],
+responsable_dridt:["DRIDT","Direction à définir et à structurer."]
 };
+
 let currentSession=null;
 let currentRole=null;
+let registrations=[];
+let transactions=[];
+let courses=[];
 
 function showMessage(id,message,isError=false){
-  const el=document.getElementById(id);
-  el.textContent=message;
-  el.className=isError?"small bad":"small good";
+const el=document.getElementById(id);
+el.textContent=message;
+el.className=isError?"small bad":"small good";
 }
-function safeText(value){return String(value??"");}
 
 async function callManagementFunction(payload){
-  if(!currentSession?.access_token) throw new Error("Session expirée. Reconnectez-vous.");
-  const response=await fetch(FUNCTION_URL,{
-    method:"POST",
-    headers:{
-      "Content-Type":"application/json",
-      "Authorization":"Bearer "+currentSession.access_token,
-      "apikey":SUPABASE_ANON_KEY
-    },
-    body:JSON.stringify(payload)
-  });
-  const raw=await response.text();
-  let data={};
-  try{data=raw?JSON.parse(raw):{};}catch{data={message:raw};}
-  if(!response.ok) throw new Error(data.message||data.error||("Erreur serveur ("+response.status+")"));
-  if(data.error) throw new Error(data.error);
-  return data;
+if(!currentSession?.access_token)throw new Error("Session expirée. Reconnectez-vous.");
+const response=await fetch(FUNCTION_URL,{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"Authorization":"Bearer "+currentSession.access_token,
+"apikey":SUPABASE_ANON_KEY
+},
+body:JSON.stringify(payload)
+});
+const raw=await response.text();
+let data={};
+try{data=raw?JSON.parse(raw):{};}catch{data={message:raw};}
+if(!response.ok)throw new Error(data.message||data.error||("Erreur serveur ("+response.status+")"));
+if(data.error)throw new Error(data.error);
+return data;
 }
 
 function normalizeMembers(result){
-  if(Array.isArray(result)) return result;
-  if(Array.isArray(result.members)) return result.members;
-  if(Array.isArray(result.data)) return result.data;
-  if(Array.isArray(result.data?.members)) return result.data.members;
-  return [];
+if(Array.isArray(result))return result;
+if(Array.isArray(result.members))return result.members;
+if(Array.isArray(result.data))return result.data;
+if(Array.isArray(result.data?.members))return result.data.members;
+return [];
 }
 
 async function loadMembers(){
-  const msg=document.getElementById("membersMsg");
-  const body=document.getElementById("membersBody");
-  const table=document.getElementById("membersTable");
-  msg.textContent="Chargement des responsables…";
-  table.classList.add("hidden");
-  body.replaceChildren();
-  try{
-    const result=await callManagementFunction({action:"list"});
-    const members=normalizeMembers(result);
-    if(!members.length){
-      msg.textContent="Aucun responsable trouvé pour le moment.";
-      return;
-    }
-    members.forEach(member=>{
-      const tr=document.createElement("tr");
-      const identity=document.createElement("td");
-      identity.textContent=member.email||member.user_email||member.user_id||"Compte sans e-mail retourné";
-      const role=document.createElement("td");
-      role.textContent=ROLE_NAMES[member.role]||member.role||"Rôle non défini";
-      const status=document.createElement("td");
-      const active=member.active===true;
-      const pill=document.createElement("span");
-      pill.className="pill "+(active?"on":"off");
-      pill.textContent=active?"Actif":"Désactivé";
-      status.appendChild(pill);
-      const action=document.createElement("td");
-      const button=document.createElement("button");
-      button.type="button";
-      button.className="btn "+(active?"red":"dark");
-      button.textContent=active?"Désactiver":"Activer";
-      button.disabled=!member.user_id;
-      button.addEventListener("click",()=>toggleMember(member.user_id,!active,button));
-      action.appendChild(button);
-      tr.append(identity,role,status,action);
-      body.appendChild(tr);
-    });
-    msg.textContent=members.length+" compte(s) affiché(s).";
-    table.classList.remove("hidden");
-  }catch(error){
-    msg.textContent="Impossible de charger les responsables : "+error.message;
-    msg.className="small bad";
-  }
+const msg=document.getElementById("membersMsg");
+const body=document.getElementById("membersBody");
+const table=document.getElementById("membersTable");
+msg.textContent="Chargement des responsables…";
+table.classList.add("hidden");
+body.replaceChildren();
+try{
+const result=await callManagementFunction({action:"list"});
+const members=normalizeMembers(result);
+if(!members.length){msg.textContent="Aucun responsable trouvé.";return;}
+members.forEach(member=>{
+const tr=document.createElement("tr");
+const identity=document.createElement("td");
+identity.textContent=member.email||member.user_email||member.user_id||"Compte sans e-mail";
+const role=document.createElement("td");
+role.textContent=ROLE_NAMES[member.role]||member.role||"Rôle non défini";
+const status=document.createElement("td");
+const pill=document.createElement("span");
+const active=member.active===true;
+pill.className="pill "+(active?"on":"off");
+pill.textContent=active?"Actif":"Désactivé";
+status.appendChild(pill);
+const action=document.createElement("td");
+const button=document.createElement("button");
+button.type="button";
+button.className="btn "+(active?"red":"dark");
+button.textContent=active?"Désactiver":"Activer";
+button.disabled=!member.user_id;
+button.addEventListener("click",()=>toggleMember(member.user_id,!active,button));
+action.appendChild(button);
+tr.append(identity,role,status,action);
+body.appendChild(tr);
+});
+msg.textContent=members.length+" compte(s) affiché(s).";
+table.classList.remove("hidden");
+}catch(error){
+msg.textContent="Impossible de charger les responsables : "+error.message;
+msg.className="small bad";
+}
 }
 
 async function toggleMember(userId,active,button){
-  const confirmation=active
-    ?"Confirmer l’activation de ce compte ?"
-    :"Confirmer la désactivation de ce compte ?";
-  if(!confirm(confirmation)) return;
-  button.disabled=true;
-  try{
-    await callManagementFunction({action:"set_active",user_id:userId,active});
-    showMessage("membersMsg",active?"Compte activé.":"Compte désactivé.");
-    await loadMembers();
-  }catch(error){
-    showMessage("membersMsg","Modification impossible : "+error.message,true);
-    button.disabled=false;
-  }
+if(!confirm(active?"Confirmer l’activation ?":"Confirmer la désactivation ?"))return;
+button.disabled=true;
+try{
+await callManagementFunction({action:"set_active",user_id:userId,active});
+showMessage("membersMsg",active?"Compte activé.":"Compte désactivé.");
+await loadMembers();
+}catch(error){
+showMessage("membersMsg","Modification impossible : "+error.message,true);
+button.disabled=false;
+}
 }
 
 document.getElementById("inviteForm").addEventListener("submit",async event=>{
-  event.preventDefault();
-  const email=document.getElementById("inviteEmail").value.trim();
-  const role=document.getElementById("inviteRole").value;
-  const button=document.getElementById("inviteButton");
-  if(!email||!role) return;
-  button.disabled=true;
-  showMessage("inviteMsg","Envoi de l’invitation…");
-  try{
-    await callManagementFunction({action:"invite",email,role});
-    showMessage("inviteMsg","Invitation traitée pour "+email+". Vérifiez la boîte e-mail du responsable.");
-    document.getElementById("inviteForm").reset();
-    await loadMembers();
-  }catch(error){
-    showMessage("inviteMsg","Échec de l’invitation : "+error.message,true);
-  }finally{
-    button.disabled=false;
-  }
+event.preventDefault();
+const email=document.getElementById("inviteEmail").value.trim();
+const role=document.getElementById("inviteRole").value;
+const button=document.getElementById("inviteButton");
+if(!email||!role)return;
+button.disabled=true;
+showMessage("inviteMsg","Envoi de l’invitation…");
+try{
+await callManagementFunction({action:"invite",email,role});
+showMessage("inviteMsg","Invitation traitée pour "+email+". Vérifiez sa boîte e-mail.");
+document.getElementById("inviteForm").reset();
+await loadMembers();
+}catch(error){
+showMessage("inviteMsg","Échec : "+error.message,true);
+}finally{button.disabled=false;}
 });
 
 document.getElementById("refreshMembers").addEventListener("click",loadMembers);
 
+function money(value,currency){
+return Number(value||0).toLocaleString("fr-FR",{minimumFractionDigits:0,maximumFractionDigits:2})+" "+(currency||"USD");
+}
+
+function getTotal(reg){
+return Number(reg.total_modules||0)+Number(reg.course_price||0);
+}
+
+function getPaymentStatus(reg){
+const total=getTotal(reg);
+const paid=Number(reg.amount_paid||0);
+if(paid<=0)return "Non payé";
+if(paid>=total)return "Payé";
+return "Partiellement payé";
+}
+
+function renderRegistrations(){
+const body=document.getElementById("registrationBody");
+body.replaceChildren();
+
+const search=document.getElementById("searchRegistration").value.toLowerCase();
+const statusFilter=document.getElementById("filterStatus").value;
+const paymentFilter=document.getElementById("filterPayment").value;
+
+const filtered=registrations.filter(reg=>{
+const text=[reg.full_name,reg.whatsapp,reg.desired_course].join(" ").toLowerCase();
+return (!search||text.includes(search))&&
+(!statusFilter||reg.status===statusFilter)&&
+(!paymentFilter||getPaymentStatus(reg)===paymentFilter);
+});
+
+filtered.forEach(reg=>{
+const tr=document.createElement("tr");
+const total=getTotal(reg);
+const paid=Number(reg.amount_paid||0);
+const balance=Math.max(0,total-paid);
+const currency=reg.currency||reg.payment_currency||"USD";
+
+[
+reg.full_name,
+reg.whatsapp,
+reg.desired_course,
+currency,
+money(total,currency),
+money(paid,reg.payment_currency||currency),
+money(balance,currency),
+reg.status||"Nouveau",
+getPaymentStatus(reg)
+].forEach(value=>{
+const td=document.createElement("td");
+td.textContent=value??"";
+tr.appendChild(td);
+});
+body.appendChild(tr);
+});
+
+document.getElementById("registrationMsg").textContent=
+filtered.length+" inscription(s) affichée(s) sur "+registrations.length+".";
+
+const totals={expected:0,paid:0,balance:0};
+registrations.forEach(reg=>{
+const total=getTotal(reg);
+const paid=Number(reg.amount_paid||0);
+totals.expected+=total;
+totals.paid+=paid;
+totals.balance+=Math.max(0,total-paid);
+});
+
+document.getElementById("statRegistrations").textContent=registrations.length;
+document.getElementById("statExpected").textContent=money(totals.expected,"USD");
+document.getElementById("statPaid").textContent=money(totals.paid,"USD");
+document.getElementById("statBalance").textContent=money(totals.balance,"USD");
+}
+
+async function loadAcademyData(){
+const msg=document.getElementById("registrationMsg");
+msg.textContent="Chargement des inscriptions…";
+try{
+const {data,error}=await sb
+.from("registration_requests")
+.select("*")
+.order("created_at",{ascending:false});
+if(error)throw error;
+registrations=data||[];
+renderRegistrations();
+msg.textContent=registrations.length+" inscription(s) chargée(s).";
+}catch(error){
+msg.textContent="Erreur de chargement des inscriptions : "+error.message;
+msg.className="small bad";
+}
+}
+
+document.getElementById("refreshRegistrations").addEventListener("click",loadAcademyData);
+document.getElementById("searchRegistration").addEventListener("input",renderRegistrations);
+document.getElementById("filterStatus").addEventListener("change",renderRegistrations);
+document.getElementById("filterPayment").addEventListener("change",renderRegistrations);
+
+document.getElementById("exportCSV").addEventListener("click",()=>{
+const rows=[["Apprenant","WhatsApp","Formation","Devise","Total","Payé","Solde","Statut","Paiement"]];
+registrations.forEach(reg=>{
+const total=getTotal(reg);
+const paid=Number(reg.amount_paid||0);
+rows.push([
+reg.full_name,reg.whatsapp,reg.desired_course,
+reg.currency||"USD",total,paid,Math.max(0,total-paid),
+reg.status||"Nouveau",getPaymentStatus(reg)
+]);
+});
+const csv="\uFEFF"+rows.map(row=>row.map(value=>'"'+String(value??"").replace(/"/g,'""')+'"').join(";")).join("\r\n");
+const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="BAWES_DIGITAL_ACADEMY_INSCRIPTIONS.csv";
+a.click();
+URL.revokeObjectURL(url);
+});
+
+document.getElementById("printReport").addEventListener("change",()=>{
+const choice=document.getElementById("printReport").value;
+document.getElementById("printTitle").textContent=
+choice==="registrations"?"Liste des inscriptions":
+choice==="governance"?"Rapport de gouvernance":"Rapport du tableau de bord";
+});
+
+function printWithSettings(savePDF){
+const size=document.getElementById("paperSize").value;
+const orientation=document.getElementById("orientation").value;
+const margins=document.getElementById("printMargins").value;
+const choice=document.getElementById("printReport").value;
+
+let style=document.getElementById("dynamicPrintStyle");
+if(!style){
+style=document.createElement("style");
+style.id="dynamicPrintStyle";
+document.head.appendChild(style);
+}
+style.textContent="@page{size:"+size+" "+orientation+";margin:"+margins+"}";
+
+document.getElementById("printDate").textContent=
+"Édité le "+new Date().toLocaleString("fr-FR");
+
+document.getElementById("academySection").style.display=
+choice==="governance"?"none":"block";
+document.getElementById("overviewSection").style.display=
+choice==="academy"||choice==="registrations"?"none":"block";
+document.getElementById("orgSection").style.display=
+choice==="academy"||choice==="registrations"?"none":"block";
+document.getElementById("entitiesSection").style.display=
+choice==="academy"||choice==="registrations"?"none":"block";
+
+window.print();
+
+document.getElementById("academySection").style.display="";
+document.getElementById("overviewSection").style.display="";
+document.getElementById("orgSection").style.display="";
+document.getElementById("entitiesSection").style.display="";
+}
+
+document.getElementById("printBtn").addEventListener("click",()=>printWithSettings(false));
+document.getElementById("pdfBtn").addEventListener("click",()=>printWithSettings(true));
+
 (async()=>{
-  const loading=document.getElementById("loading");
-  const msg=document.getElementById("loadmsg");
-  try{
-    const {data,error}=await sb.auth.getSession();
-    if(error) throw error;
-    currentSession=data.session;
-    if(!currentSession){location.replace("connexion-groupe.html");return;}
+const loading=document.getElementById("loading");
+const msg=document.getElementById("loadmsg");
+try{
+const {data,error}=await sb.auth.getSession();
+if(error)throw error;
+currentSession=data.session;
+if(!currentSession){location.replace("connexion-groupe.html");return;}
 
-    const {data:member,error:memberError}=await sb
-      .from("bawes_group_members")
-      .select("role,active")
-      .eq("user_id",currentSession.user.id)
-      .eq("active",true)
-      .maybeSingle();
+const {data:member,error:memberError}=await sb
+.from("bawes_group_members")
+.select("role,active")
+.eq("user_id",currentSession.user.id)
+.eq("active",true)
+.maybeSingle();
 
-    if(memberError) throw memberError;
-    if(!member||member.active!==true){
-      msg.textContent="Accès refusé : votre compte ne possède pas d’autorisation active pour BAWES GROUP.";
-      return;
-    }
+if(memberError)throw memberError;
+if(!member||member.active!==true){
+msg.textContent="Accès refusé : votre compte ne possède pas d’autorisation active.";
+return;
+}
 
-    currentRole=member.role;
-    document.getElementById("who").textContent="Connecté : "+(currentSession.user.email||"")+" — Fonction : "+(ROLE_NAMES[currentRole]||currentRole);
+currentRole=member.role;
+document.getElementById("who").textContent=
+"Connecté : "+(currentSession.user.email||"")+" — Fonction : "+(ROLE_NAMES[currentRole]||currentRole);
 
-    const isManagement=["president","directeur_general","admin"].includes(currentRole);
-    if(isManagement){
-      document.getElementById("managementSection").classList.remove("hidden");
-      document.getElementById("welcome").textContent="Bienvenue dans l’espace de direction";
-      await loadMembers();
-    }else if(ENTITY_INFO[currentRole]){
-      document.getElementById("managerSection").classList.remove("hidden");
-      document.getElementById("overviewSection").classList.add("hidden");
-      document.getElementById("orgSection").classList.add("hidden");
-      document.getElementById("entitiesSection").classList.add("hidden");
-      document.getElementById("entityTitle").textContent=ENTITY_INFO[currentRole][0];
-      document.getElementById("entityDescription").textContent=ENTITY_INFO[currentRole][1];
-      document.getElementById("welcome").textContent="Bienvenue dans votre espace responsable";
-    }else{
-      msg.textContent="Accès refusé : le rôle de votre compte n’est pas reconnu.";
-      return;
-    }
+const isManagement=["president","directeur_general","admin"].includes(currentRole);
+if(isManagement){
+document.getElementById("managementSection").classList.remove("hidden");
+document.getElementById("welcome").textContent="Bienvenue dans l’espace de direction";
+}else if(ENTITY_INFO[currentRole]){
+document.getElementById("managerSection").classList.remove("hidden");
+document.getElementById("overviewSection").classList.add("hidden");
+document.getElementById("orgSection").classList.add("hidden");
+document.getElementById("entitiesSection").classList.add("hidden");
+document.getElementById("entityTitle").textContent=ENTITY_INFO[currentRole][0];
+document.getElementById("entityDescription").textContent=ENTITY_INFO[currentRole][1];
+document.getElementById("welcome").textContent="Bienvenue dans votre espace responsable";
+}else{
+msg.textContent="Accès refusé : rôle non reconnu.";
+return;
+}
 
-    loading.style.display="none";
-    document.getElementById("content").style.display="block";
-  }catch(error){
-    msg.textContent="Vérification impossible : "+(error.message||"erreur inconnue")+". Vérifiez Internet et les autorisations Supabase, puis rechargez la page.";
-  }
+if(currentRole==="responsable_academy"||currentSession.user.id===PRESIDENT_ID){
+document.getElementById("academySection").classList.remove("hidden");
+await loadAcademyData();
+}
+
+loading.style.display="none";
+document.getElementById("content").style.display="block";
+}catch(error){
+msg.textContent="Vérification impossible : "+(error.message||"erreur inconnue")+". Vérifiez Internet et les autorisations Supabase.";
+}
 })();
 
 document.getElementById("logout").addEventListener("click",async()=>{
-  const {error}=await sb.auth.signOut();
-  if(error){alert("Erreur de déconnexion : "+error.message);return;}
-  location.replace("connexion-groupe.html");
+const {error}=await sb.auth.signOut();
+if(error){alert("Erreur de déconnexion : "+error.message);return;}
+location.replace("connexion-groupe.html");
 });
 </script>
 </body>
