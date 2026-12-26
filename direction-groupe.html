@@ -660,8 +660,13 @@ async function loadAcademyData(){
     registrations = data || [];
     renderRegistrations();
 
-    msg.textContent =
-      registrations.length + " inscription(s) chargée(s).";
+    msg.className = "small good";
+msg.textContent =
+  registrations.length + " inscription(s) chargée(s). " +
+  "Formations récupérées : " + courses.length + ". " +
+  courses.map(c =>
+    c.title + " (" + c.price + " " + c.currency + ")"
+  ).join(" | ");
 
   } catch(error) {
     msg.textContent = "Erreur de chargement : " + error.message;
