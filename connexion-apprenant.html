@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Connexion et inscription Apprenant | BAWES DIGITAL ACADEMY</title>
 <meta name="description" content="Connexion et inscription sécurisées des apprenants de BAWES DIGITAL ACADEMY">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/intlTelInput.min.js"></script>
 <style>
 :root{--navy:#101a35;--blue:#172747;--gold:#e7a928}
 *{box-sizing:border-box}
@@ -21,6 +23,7 @@ h2{margin:0 0 8px;color:var(--navy)}
 label{display:block;font-size:14px;font-weight:bold;margin:15px 0 7px}
 input,select{width:100%;padding:13px 14px;border:1px solid #ccd2df;border-radius:9px;font-size:16px;background:#fff;color:#17233c}
 input:focus,select:focus{outline:2px solid #e7a92855;border-color:var(--gold)}
+.iti{width:100%}.iti input{width:100%}.choice{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0 14px}.choice label{display:flex;align-items:center;gap:7px;margin:4px 0;font-weight:normal}.choice input{width:auto}
 button{width:100%;margin-top:14px;border:0;border-radius:9px;background:var(--gold);color:var(--navy);font-weight:bold;font-size:16px;padding:14px;cursor:pointer}
 button:disabled{opacity:.6;cursor:wait}
 .secondary{background:var(--blue);color:white}
@@ -79,7 +82,7 @@ button:disabled{opacity:.6;cursor:wait}
 
   <section id="registerSection" class="hidden">
     <h2>Créer un compte apprenant</h2>
-    <p class="sub">Remplissez vos informations, choisissez une formation et sélectionnez les modules souhaités. Votre inscription sera enregistrée en attente de validation.</p>
+    <p class="sub">Remplissez toutes vos informations, choisissez votre formation et vos modules. Un code de vérification sera envoyé par e-mail ou SMS. Votre compte s'ouvrira après vérification.</p>
     <form id="registerForm">
       <div class="grid">
         <div>
@@ -126,9 +129,21 @@ button:disabled{opacity:.6;cursor:wait}
       <p class="hint" id="moduleHint">Sélectionnez au moins un module. Les modules doivent appartenir à la formation choisie.</p>
 
       <hr class="sectionline">
-      <label for="registerIdentifier">Adresse e-mail ou numéro de téléphone</label>
-      <input id="registerIdentifier" type="text" autocomplete="username" placeholder="nom@exemple.com ou +243..." required>
-      <p class="hint">L'e-mail est recommandé. L'inscription par téléphone dépend de l'activation du fournisseur SMS dans Supabase.</p>
+      <label>Recevoir mon code de vérification par</label>
+      <div class="choice">
+        <label><input type="radio" name="verificationMethod" value="email" checked> E-mail</label>
+        <label><input type="radio" name="verificationMethod" value="phone"> SMS / Téléphone</label>
+      </div>
+      <div id="emailContactBox">
+        <label for="registerEmail">Adresse e-mail</label>
+        <input id="registerEmail" type="email" autocomplete="email" placeholder="nom@exemple.com">
+      </div>
+      <div id="phoneContactBox" class="hidden">
+        <label for="registerPhone">Numéro de téléphone</label>
+        <input id="registerPhone" type="tel" autocomplete="tel" placeholder="Votre numéro de téléphone">
+        <p class="hint">Choisissez votre pays dans la liste pour utiliser son indicatif international. Le numéro sera enregistré au format international.</p>
+      </div>
+      <p class="hint">Vous devez avoir accès à l'adresse e-mail ou au numéro choisi pour recevoir le code.</p>
 
       <div class="grid">
         <div>
@@ -141,17 +156,17 @@ button:disabled{opacity:.6;cursor:wait}
         </div>
       </div>
       <p class="hint">Le mot de passe doit contenir au moins 8 caractères.</p>
-      <button id="registerBtn" type="submit">Créer mon compte et envoyer l'inscription</button>
+      <button id="registerBtn" type="submit">Créer mon compte et envoyer le formulaire</button>
     </form>
   </section>
 
   <section id="otpSection" class="hidden">
-    <h2>Vérification du téléphone</h2>
-    <p class="sub">Un code de vérification a été envoyé par SMS. Saisissez-le pour terminer la création de votre compte.</p>
+    <h2>Vérification de votre compte</h2>
+    <p class="sub" id="otpDescription">Un code de vérification vous a été envoyé. Saisissez-le pour terminer la création de votre compte.</p>
     <form id="otpForm">
-      <label for="otpCode">Code reçu par SMS</label>
+      <label for="otpCode">Code de vérification</label>
       <input id="otpCode" inputmode="numeric" autocomplete="one-time-code" required>
-      <button id="verifyOtpBtn" type="submit">Vérifier et terminer l'inscription</button>
+      <button id="verifyOtpBtn" type="submit">Vérifier et ouvrir mon compte</button>
     </form>
     <button id="backToRegisterBtn" class="secondary" type="button">Retour</button>
   </section>
@@ -173,6 +188,9 @@ const identifierInput = $("identifier");
 const passwordInput = $("password");
 const message = $("message");
 let pendingPhone = "";
+let pendingEmail = "";
+let pendingOtpType = "sms";
+let phoneInputWidget = null;
 let coursesCache = [];
 let modulesCache = [];
 
@@ -195,6 +213,28 @@ $("showRegisterBtn").addEventListener("click", async () => {
   await chargerFormations();
 });
 $("backToRegisterBtn").addEventListener("click", () => afficherSection("registerSection"));
+
+// Sélecteur international : pays et indicatifs téléphoniques du monde entier.
+if(window.intlTelInput){
+  phoneInputWidget = window.intlTelInput($("registerPhone"), {
+    initialCountry: "cd",
+    separateDialCode: true,
+    nationalMode: true,
+    allowDropdown: true,
+    autoPlaceholder: "aggressive",
+    preferredCountries: ["cd","cg","ao","ug","rw","bi","zm","fr","be","us","ca"],
+    utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/utils.js"
+  });
+}
+function actualiserMethodeVerification(){
+  const method = document.querySelector('input[name="verificationMethod"]:checked')?.value || "email";
+  $("emailContactBox").classList.toggle("hidden", method !== "email");
+  $("phoneContactBox").classList.toggle("hidden", method !== "phone");
+  $("registerEmail").required = method === "email";
+  $("registerPhone").required = method === "phone";
+}
+document.querySelectorAll('input[name="verificationMethod"]').forEach(el=>el.addEventListener("change",actualiserMethodeVerification));
+actualiserMethodeVerification();
 
 async function chargerFormations(){
   const select = $("courseSelect");
@@ -367,7 +407,21 @@ $("registerForm").addEventListener("submit",async function(e){
   const sex=$("sex").value;
   const birthDate=$("birthDate").value;
   const birthPlace=$("birthPlace").value.trim();
-  const identifier=$("registerIdentifier").value.trim();
+  const method=document.querySelector('input[name="verificationMethod"]:checked')?.value || "email";
+  const email=$("registerEmail").value.trim().toLowerCase();
+  let phone="";
+  if(method==="phone"){
+    if(!phoneInputWidget){afficherMessage("Le sélecteur international n'a pas pu se charger. Vérifiez votre connexion Internet puis rechargez la page.","error");return;}
+    try{ if(phoneInputWidget.promise) await phoneInputWidget.promise; }catch(_){
+      afficherMessage("Impossible de charger la validation internationale du numéro. Rechargez la page.","error");return;
+    }
+    phone=phoneInputWidget.getNumber();
+    if(!phoneInputWidget.isValidNumber()){
+      afficherMessage("Entrez un numéro de téléphone valide pour le pays sélectionné.","error");
+      $("registerPhone").focus();return;
+    }
+  }
+  const identifier=method==="email"?email:phone;
   const password=$("registerPassword").value;
   const confirmPassword=$("confirmPassword").value;
   const courseId=$("courseSelect").value;
@@ -375,44 +429,40 @@ $("registerForm").addEventListener("submit",async function(e){
 
   if(!courseId){afficherMessage("Choisissez une formation.","error");return;}
   if(!moduleIds.length){afficherMessage("Sélectionnez au moins un module.","error");return;}
+  if(method==="email" && !estUnEmail(email)){afficherMessage("Entrez une adresse e-mail valide.","error");return;}
   if(password.length<8){afficherMessage("Le mot de passe doit contenir au moins 8 caractères.","error");return;}
   if(password!==confirmPassword){afficherMessage("Les deux mots de passe ne correspondent pas.","error");return;}
-  if(!estUnEmail(identifier) && !/^\+?[0-9]{8,15}$/.test(normaliserTelephone(identifier))){
-    afficherMessage("Entrez une adresse e-mail valide ou un numéro international (ex. +243…).","error");return;
-  }
 
   const registerBtn=$("registerBtn");
-  registerBtn.disabled=true;registerBtn.textContent="Création du compte…";
+  registerBtn.disabled=true;registerBtn.textContent="Envoi du code de vérification…";
   sauvegarderInscriptionEnAttente(courseId,moduleIds);
   const metadata={last_name:lastName,post_name:postName,first_name:firstName,
     full_name:[lastName,postName,firstName].filter(Boolean).join(" "),
-    sex,birth_date:birthDate,birth_place:birthPlace,phone:estUnEmail(identifier)?"":normaliserTelephone(identifier)};
+    sex,birth_date:birthDate,birth_place:birthPlace,phone:method==="phone"?phone:""};
   try{
-    const signupData=estUnEmail(identifier)
-      ? {email:identifier,password,options:{data:metadata,emailRedirectTo:"https://ingenieurbawesbamokoto-art.github.io/ingenieur-bawes-site/connexion-apprenant.html"}}
-      : {phone:normaliserTelephone(identifier),password,options:{data:metadata}};
+    const signupData=method==="email"
+      ? {email,password,options:{data:metadata}}
+      : {phone,password,options:{data:metadata}};
     const {data,error}=await client.auth.signUp(signupData);
     if(error) throw error;
-    if(estUnEmail(identifier)){
-      if(data.session && data.user){
-        await finaliserInscription(data.user,courseId,moduleIds);
-      }else{
-        afficherMessage("Compte créé. Consultez votre e-mail et confirmez l'adresse. Ensuite, revenez ici et connectez-vous avec votre e-mail et votre mot de passe : votre demande de formation sera finalisée automatiquement sur cet appareil.","success");
-        afficherSection("loginSection");
-      }
-    }else{
-      if(data.session && data.user){
-        await finaliserInscription(data.user,courseId,moduleIds);
-      }else{
-        pendingPhone=normaliserTelephone(identifier);
-        afficherSection("otpSection");
-        afficherMessage("Un code SMS a été demandé. Vérifiez votre téléphone.","info");
-      }
+    if(data.session && data.user){
+      await finaliserInscription(data.user,courseId,moduleIds);
+      return;
     }
+    if(method==="email"){
+      pendingEmail=email;pendingPhone="";pendingOtpType="signup";
+      $("otpDescription").textContent="Un code de confirmation a été envoyé à "+email+". Consultez aussi vos courriers indésirables, puis saisissez le code reçu.";
+    }else{
+      pendingPhone=phone;pendingEmail="";pendingOtpType="sms";
+      $("otpDescription").textContent="Un code SMS a été envoyé au "+phone+". Saisissez le code reçu pour activer votre compte.";
+    }
+    afficherSection("otpSection");
+    afficherMessage("Code envoyé. Votre compte sera ouvert après la vérification.","success");
   }catch(err){
-    afficherMessage("Inscription impossible : "+(err.message||"Vérifiez les informations et la configuration Supabase."),"error");
+    const detail=err.message||"Vérifiez les informations et la configuration Supabase.";
+    afficherMessage("Inscription impossible : "+detail+( /already registered|already exists|user exists/i.test(detail)?" Ce compte existe peut-être déjà : utilisez l'onglet Se connecter.":""),"error");
   }finally{
-    registerBtn.disabled=false;registerBtn.textContent="Créer mon compte et envoyer l'inscription";
+    registerBtn.disabled=false;registerBtn.textContent="Créer mon compte et envoyer le formulaire";
   }
 });
 
@@ -420,16 +470,19 @@ $("otpForm").addEventListener("submit",async function(e){
   e.preventDefault();
   const code=$("otpCode").value.trim();
   const button=$("verifyOtpBtn");
-  if(!pendingPhone || !code){afficherMessage("Saisissez le code reçu par SMS.","error");return;}
+  if((!pendingPhone && !pendingEmail) || !code){afficherMessage("Saisissez le code de vérification reçu.","error");return;}
   button.disabled=true;button.textContent="Vérification…";
   try{
-    const {data,error}=await client.auth.verifyOtp({phone:pendingPhone,token:code,type:"sms"});
+    const otpArgs=pendingEmail
+      ? {email:pendingEmail,token:code,type:"signup"}
+      : {phone:pendingPhone,token:code,type:"sms"};
+    const {data,error}=await client.auth.verifyOtp(otpArgs);
     if(error) throw error;
     const pending=lireInscriptionEnAttente();
     if(!pending) throw new Error("Les choix de formation ne sont plus disponibles. Recommencez l'inscription.");
     await finaliserInscription(data.user,pending.courseId,pending.moduleIds);
   }catch(err){afficherMessage("Vérification impossible : "+(err.message||"Code invalide ou expiré."),"error");}
-  finally{button.disabled=false;button.textContent="Vérifier et terminer l'inscription";}
+  finally{button.disabled=false;button.textContent="Vérifier et ouvrir mon compte";}
 });
 </script>
 </body>
