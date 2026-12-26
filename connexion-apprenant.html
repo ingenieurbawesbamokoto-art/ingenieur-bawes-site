@@ -76,7 +76,7 @@ button:disabled{opacity:.6;cursor:wait}
   </section>
   <section id="registerSection" class="hidden">
     <h2>Créer un compte apprenant</h2>
-    <p class="sub">Remplissez toutes vos informations, choisissez votre formation et vos modules. Un code de vérification sera envoyé par e-mail ou SMS. Votre compte s'ouvrira après vérification.</p>
+    <p class="sub">Remplissez toutes vos informations, choisissez votre formation et vos modules. Pour le moment, le code de vérification est envoyé par e-mail. L'inscription par SMS sera activée ultérieurement.</p>
     <form id="registerForm">
       <div class="grid">
         <div><label for="lastName">Nom</label><input id="lastName" autocomplete="family-name" required></div>
@@ -97,7 +97,7 @@ button:disabled{opacity:.6;cursor:wait}
       <label>Recevoir mon code de vérification par</label>
       <div class="choice">
         <label><input type="radio" name="verificationMethod" value="email" checked> E-mail</label>
-        <label><input type="radio" name="verificationMethod" value="phone"> SMS / Téléphone</label>
+        <label title="Envoi SMS temporairement indisponible"><input type="radio" name="verificationMethod" value="phone" disabled> SMS / Téléphone (bientôt disponible)</label>
       </div>
       <div id="emailContactBox"><label for="registerEmail">Adresse e-mail</label><input id="registerEmail" type="email" autocomplete="email" placeholder="nom@exemple.com"></div>
       <div id="phoneContactBox" class="hidden">
@@ -105,7 +105,7 @@ button:disabled{opacity:.6;cursor:wait}
         <input id="registerPhone" type="tel" autocomplete="tel" placeholder="Votre numéro de téléphone">
         <p class="hint">Choisissez votre pays. Pour la RDC (+243), vous pouvez saisir le numéro avec ou sans le zéro initial : 812345678 ou 0812345678.</p>
       </div>
-      <p class="hint">Vous devez avoir accès à l'adresse e-mail ou au numéro choisi pour recevoir le code.</p>
+      <p class="hint" id="verificationHint">L’e-mail est actuellement la seule méthode de vérification disponible. L’option SMS restera visible et sera activée lorsque le service d’envoi sera configuré.</p>
       <div class="grid">
         <div><label for="registerPassword">Mot de passe</label><input id="registerPassword" type="password" autocomplete="new-password" minlength="8" required></div>
         <div><label for="confirmPassword">Confirmer le mot de passe</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></div>
@@ -180,7 +180,7 @@ function actualiserMethodeVerification(){
  const method=document.querySelector('input[name="verificationMethod"]:checked')?.value||"email";
  $("emailContactBox").classList.toggle("hidden",method!=="email");
  $("phoneContactBox").classList.toggle("hidden",method!=="phone");
- $("registerEmail").required=method==="email";$("registerPhone").required=method==="phone"
+ $("registerEmail").required=method==="email";$("registerPhone").required=false
 }
 document.querySelectorAll('input[name="verificationMethod"]').forEach(el=>el.addEventListener("change",actualiserMethodeVerification));
 actualiserMethodeVerification();
@@ -269,6 +269,7 @@ $("registerForm").addEventListener("submit",async function(e){
  const lastName=$("lastName").value.trim(),postName=$("postName").value.trim(),firstName=$("firstName").value.trim();
  const sex=$("sex").value,birthDate=$("birthDate").value,birthPlace=$("birthPlace").value.trim();
  const method=document.querySelector('input[name="verificationMethod"]:checked')?.value||"email";
+ if(method==="phone"){afficherMessage("La vérification par SMS n’est pas encore disponible. Choisissez E-mail pour créer votre compte. Nous activerons le téléphone dès que le service SMS sera configuré.","info");return}
  const email=$("registerEmail").value.trim().toLowerCase();let phone="";
  if(method==="phone"){
   try{phone=await obtenirTelephoneInternational()}
