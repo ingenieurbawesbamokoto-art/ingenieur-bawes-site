@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Connexion Apprenant | BAWES DIGITAL ACADEMY</title>
-<meta name="description" content="Connexion sécurisée des apprenants de BAWES DIGITAL ACADEMY">
+<title>Connexion et inscription Apprenant | BAWES DIGITAL ACADEMY</title>
+<meta name="description" content="Connexion et inscription sécurisées des apprenants de BAWES DIGITAL ACADEMY">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--navy:#101a35;--blue:#172747;--gold:#e7a928}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;background:linear-gradient(135deg,#0b1227,#172747 65%,#26395d);font-family:Arial,sans-serif;color:#17233c}
-.panel{width:100%;max-width:450px;background:#fff;border-radius:20px;padding:30px 24px;box-shadow:0 20px 60px #0005;border-top:5px solid var(--gold)}
+.panel{width:100%;max-width:560px;background:#fff;border-radius:20px;padding:30px 24px;box-shadow:0 20px 60px #0005;border-top:5px solid var(--gold)}
 .brand{display:flex;align-items:center;gap:13px;margin-bottom:24px}
 .logo{width:58px;height:58px;flex:0 0 58px;border:2px solid var(--gold);border-radius:14px;background:var(--navy);display:grid;place-items:center;overflow:hidden}
 .logo img{width:100%;height:100%;object-fit:contain}
@@ -19,18 +19,31 @@ body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:c
 h2{margin:0 0 8px;color:var(--navy)}
 .sub{color:#68738a;font-size:14px;line-height:1.5;margin:0 0 22px}
 label{display:block;font-size:14px;font-weight:bold;margin:15px 0 7px}
-input{width:100%;padding:13px 14px;border:1px solid #ccd2df;border-radius:9px;font-size:16px}
-input:focus{outline:2px solid #e7a92855;border-color:var(--gold)}
+input,select{width:100%;padding:13px 14px;border:1px solid #ccd2df;border-radius:9px;font-size:16px;background:#fff;color:#17233c}
+input:focus,select:focus{outline:2px solid #e7a92855;border-color:var(--gold)}
 button{width:100%;margin-top:14px;border:0;border-radius:9px;background:var(--gold);color:var(--navy);font-weight:bold;font-size:16px;padding:14px;cursor:pointer}
 button:disabled{opacity:.6;cursor:wait}
 .secondary{background:var(--blue);color:white}
+.light{background:#eef1f6;color:var(--navy)}
 .msg{display:none;margin-top:16px;padding:12px;border-radius:8px;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
 .error{display:block;background:#fff0f0;color:#8c2222}
 .success{display:block;background:#edf9ef;color:#1d6a31}
+.info{display:block;background:#eef4ff;color:#244675}
 .back{display:block;text-align:center;margin-top:20px;color:var(--blue);font-size:14px;text-decoration:none}
 .back:hover{text-decoration:underline}
 .hint{font-size:12px;color:#69758b;line-height:1.5;margin:9px 0 0}
 .hidden{display:none!important}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.checklist{border:1px solid #ccd2df;border-radius:9px;padding:10px;max-height:220px;overflow:auto;margin-top:8px}
+.module-option{display:flex;align-items:flex-start;gap:9px;padding:9px 2px;border-bottom:1px solid #edf0f5;font-size:14px;line-height:1.4}
+.module-option:last-child{border-bottom:0}
+.module-option input{width:18px;height:18px;flex:0 0 18px;margin:1px 0 0;accent-color:var(--gold)}
+.sectionline{border:0;border-top:1px solid #e8ebf1;margin:22px 0}
+.switch{display:flex;gap:8px;margin-bottom:20px}
+.switch button{margin:0;padding:12px 8px;font-size:14px}
+.switch button.active{background:var(--gold);color:var(--navy)}
+.switch button:not(.active){background:#eef1f6;color:var(--blue)}
+@media(max-width:520px){.panel{padding:24px 18px}.grid{grid-template-columns:1fr}.brand h1{font-size:17px}}
 </style>
 </head>
 <body>
@@ -43,6 +56,11 @@ button:disabled{opacity:.6;cursor:wait}
       <h1>BAWES DIGITAL ACADEMY</h1>
       <p>APPRENDRE • PRATIQUER • RÉUSSIR</p>
     </div>
+  </div>
+
+  <div class="switch" aria-label="Choisir une action">
+    <button id="showLoginBtn" class="active" type="button">Se connecter</button>
+    <button id="showRegisterBtn" type="button">Créer un compte / S'inscrire</button>
   </div>
 
   <section id="loginSection">
@@ -59,6 +77,85 @@ button:disabled{opacity:.6;cursor:wait}
     <p class="hint">Pour une réinitialisation, saisissez votre adresse e-mail dans le champ ci-dessus.</p>
   </section>
 
+  <section id="registerSection" class="hidden">
+    <h2>Créer un compte apprenant</h2>
+    <p class="sub">Remplissez vos informations, choisissez une formation et sélectionnez les modules souhaités. Votre inscription sera enregistrée en attente de validation.</p>
+    <form id="registerForm">
+      <div class="grid">
+        <div>
+          <label for="lastName">Nom</label>
+          <input id="lastName" autocomplete="family-name" required>
+        </div>
+        <div>
+          <label for="postName">Post-nom</label>
+          <input id="postName" required>
+        </div>
+        <div>
+          <label for="firstName">Prénom</label>
+          <input id="firstName" autocomplete="given-name" required>
+        </div>
+        <div>
+          <label for="sex">Sexe</label>
+          <select id="sex" required>
+            <option value="">Choisir</option>
+            <option value="Masculin">Masculin</option>
+            <option value="Féminin">Féminin</option>
+          </select>
+        </div>
+        <div>
+          <label for="birthDate">Date de naissance</label>
+          <input id="birthDate" type="date" required>
+        </div>
+        <div>
+          <label for="birthPlace">Lieu de naissance</label>
+          <input id="birthPlace" required>
+        </div>
+      </div>
+
+      <hr class="sectionline">
+      <label for="courseSelect">Formation souhaitée</label>
+      <select id="courseSelect" required>
+        <option value="">Chargement des formations…</option>
+      </select>
+      <p class="hint" id="courseHint">Seules les formations publiées par l'Académie sont affichées.</p>
+
+      <label>Modules à suivre</label>
+      <div id="modulesList" class="checklist">
+        <p class="hint">Choisissez d'abord une formation.</p>
+      </div>
+      <p class="hint" id="moduleHint">Sélectionnez au moins un module. Les modules doivent appartenir à la formation choisie.</p>
+
+      <hr class="sectionline">
+      <label for="registerIdentifier">Adresse e-mail ou numéro de téléphone</label>
+      <input id="registerIdentifier" type="text" autocomplete="username" placeholder="nom@exemple.com ou +243..." required>
+      <p class="hint">L'e-mail est recommandé. L'inscription par téléphone dépend de l'activation du fournisseur SMS dans Supabase.</p>
+
+      <div class="grid">
+        <div>
+          <label for="registerPassword">Mot de passe</label>
+          <input id="registerPassword" type="password" autocomplete="new-password" minlength="8" required>
+        </div>
+        <div>
+          <label for="confirmPassword">Confirmer le mot de passe</label>
+          <input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+        </div>
+      </div>
+      <p class="hint">Le mot de passe doit contenir au moins 8 caractères.</p>
+      <button id="registerBtn" type="submit">Créer mon compte et envoyer l'inscription</button>
+    </form>
+  </section>
+
+  <section id="otpSection" class="hidden">
+    <h2>Vérification du téléphone</h2>
+    <p class="sub">Un code de vérification a été envoyé par SMS. Saisissez-le pour terminer la création de votre compte.</p>
+    <form id="otpForm">
+      <label for="otpCode">Code reçu par SMS</label>
+      <input id="otpCode" inputmode="numeric" autocomplete="one-time-code" required>
+      <button id="verifyOtpBtn" type="submit">Vérifier et terminer l'inscription</button>
+    </form>
+    <button id="backToRegisterBtn" class="secondary" type="button">Retour</button>
+  </section>
+
   <div id="message" class="msg" role="status" aria-live="polite"></div>
   <a class="back" href="groupe-bawes.html">← Retour à la présentation de BAWES GROUP</a>
 </main>
@@ -68,51 +165,176 @@ const SUPABASE_URL = "https://roxtrumhnfvkjrspeyol.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_n4gkHNv7XbQt4ivMwVDylA_c_xpyjT1";
 const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-const form = document.getElementById("loginForm");
-const submitBtn = document.getElementById("submitBtn");
-const forgotBtn = document.getElementById("forgotBtn");
-const identifierInput = document.getElementById("identifier");
-const passwordInput = document.getElementById("password");
-const message = document.getElementById("message");
+const $ = id => document.getElementById(id);
+const form = $("loginForm");
+const submitBtn = $("submitBtn");
+const forgotBtn = $("forgotBtn");
+const identifierInput = $("identifier");
+const passwordInput = $("password");
+const message = $("message");
+let pendingPhone = "";
+let coursesCache = [];
+let modulesCache = [];
 
 function afficherMessage(texte, type){
   message.textContent = texte;
   message.className = "msg " + type;
 }
-function estUnEmail(value){
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+function effacerMessage(){ message.textContent = ""; message.className = "msg"; }
+function estUnEmail(value){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value); }
+function normaliserTelephone(value){ return value.replace(/[\s().-]/g, ""); }
+function afficherSection(section){
+  ["loginSection","registerSection","otpSection"].forEach(id => $(id).classList.toggle("hidden", id !== section));
+  $("showLoginBtn").classList.toggle("active", section === "loginSection");
+  $("showRegisterBtn").classList.toggle("active", section === "registerSection");
+  effacerMessage();
 }
-function normaliserTelephone(value){
-  return value.replace(/[\s().-]/g, "");
+$("showLoginBtn").addEventListener("click", () => afficherSection("loginSection"));
+$("showRegisterBtn").addEventListener("click", async () => {
+  afficherSection("registerSection");
+  await chargerFormations();
+});
+$("backToRegisterBtn").addEventListener("click", () => afficherSection("registerSection"));
+
+async function chargerFormations(){
+  const select = $("courseSelect");
+  if(coursesCache.length){
+    remplirFormations();
+    return;
+  }
+  select.innerHTML = '<option value="">Chargement des formations…</option>';
+  try{
+    const {data,error} = await client.from("courses")
+      .select("id,title,description,price,currency,module_price")
+      .eq("published",true).order("title");
+    if(error) throw error;
+    coursesCache = data || [];
+    remplirFormations();
+  }catch(err){
+    select.innerHTML = '<option value="">Formations indisponibles</option>';
+    afficherMessage("Impossible de charger les formations : " + (err.message || "Vérifiez les autorisations de lecture."), "error");
+  }
+}
+function remplirFormations(){
+  const select = $("courseSelect");
+  select.innerHTML = '<option value="">Choisir une formation</option>';
+  coursesCache.forEach(course => {
+    const option = document.createElement("option");
+    option.value = course.id;
+    option.textContent = course.title + (course.price != null ? " — " + course.price + " " + (course.currency || "USD") : "");
+    select.appendChild(option);
+  });
+  if(!coursesCache.length){
+    select.innerHTML = '<option value="">Aucune formation publiée pour le moment</option>';
+    $("courseHint").textContent = "La Direction doit publier au moins une formation avant les inscriptions.";
+  }
+}
+$("courseSelect").addEventListener("change", chargerModules);
+
+async function chargerModules(){
+  const courseId = $("courseSelect").value;
+  const container = $("modulesList");
+  container.innerHTML = '<p class="hint">Chargement des modules…</p>';
+  modulesCache = [];
+  if(!courseId){
+    container.innerHTML = '<p class="hint">Choisissez d’abord une formation.</p>';
+    return;
+  }
+  try{
+    const {data,error} = await client.from("course_modules")
+      .select("id,title,description,price,currency,sort_order")
+      .eq("course_id",courseId).order("sort_order");
+    if(error) throw error;
+    modulesCache = data || [];
+    container.innerHTML = "";
+    if(!modulesCache.length){
+      container.innerHTML = '<p class="hint">Aucun module n’est encore associé à cette formation. Contactez la Direction de l’Académie.</p>';
+      return;
+    }
+    modulesCache.forEach(module => {
+      const label = document.createElement("label");
+      label.className = "module-option";
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.name = "selectedModules";
+      checkbox.value = module.id;
+      const description = document.createElement("span");
+      description.textContent = module.title + (module.price != null ? " — " + module.price + " " + (module.currency || "USD") : "") + (module.description ? " : " + module.description : "");
+      label.append(checkbox,description);
+      container.appendChild(label);
+    });
+  }catch(err){
+    container.innerHTML = '<p class="hint">Impossible de charger les modules.</p>';
+    afficherMessage("Erreur de chargement des modules : " + (err.message || "Vérifiez les autorisations Supabase."), "error");
+  }
+}
+function modulesSelectionnes(){
+  return Array.from(document.querySelectorAll('input[name="selectedModules"]:checked')).map(input => input.value);
+}
+function lireInscriptionEnAttente(){
+  try{return JSON.parse(localStorage.getItem("bawes_pending_enrollment") || "null");}
+  catch(_){return null;}
+}
+function sauvegarderInscriptionEnAttente(courseId,moduleIds){
+  localStorage.setItem("bawes_pending_enrollment",JSON.stringify({courseId,moduleIds}));
+}
+async function finaliserInscription(user, courseId, moduleIds){
+  if(!user) throw new Error("Compte créé, mais session utilisateur absente. Connectez-vous pour terminer l'inscription.");
+  if(!courseId || !Array.isArray(moduleIds) || !moduleIds.length) throw new Error("La formation ou les modules sélectionnés sont manquants.");
+  const {data:existing,error:findError} = await client.from("enrollments")
+    .select("id,status").eq("apprentice_id",user.id).eq("course_id",courseId).maybeSingle();
+  if(findError) throw findError;
+  let enrollmentId;
+  if(existing){
+    enrollmentId = existing.id;
+  }else{
+    const {data:enrollment,error} = await client.from("enrollments")
+      .insert({apprentice_id:user.id,course_id:courseId,status:"pending",progress:0})
+      .select("id").single();
+    if(error) throw error;
+    enrollmentId = enrollment.id;
+  }
+  const validIds = modulesCache.length ? modulesCache.map(m=>m.id) : moduleIds;
+  const selectedIds = moduleIds.filter(id=>validIds.includes(id));
+  if(!selectedIds.length) throw new Error("Aucun module sélectionné valide n'a été trouvé pour cette formation.");
+  const {data:alreadyLinked,error:linkedError} = await client.from("enrollment_modules")
+    .select("module_id").eq("enrollment_id",enrollmentId);
+  if(linkedError) throw linkedError;
+  const linkedIds = new Set((alreadyLinked || []).map(row=>row.module_id));
+  const rows = selectedIds.filter(id=>!linkedIds.has(id)).map(module_id=>({enrollment_id:enrollmentId,module_id}));
+  if(rows.length){
+    const {error:moduleError} = await client.from("enrollment_modules").insert(rows);
+    if(moduleError) throw moduleError;
+  }
+  localStorage.removeItem("bawes_pending_enrollment");
+  afficherMessage("Votre compte est créé et votre demande d'inscription est enregistrée en attente de validation. Ouverture de votre espace…","success");
+  setTimeout(()=>window.location.href="espace-apprenant.html",1200);
 }
 
 form.addEventListener("submit", async function(e){
   e.preventDefault();
   const identifier = identifierInput.value.trim();
   const password = passwordInput.value;
-
-  if(!identifier){
-    afficherMessage("Entre ton adresse e-mail ou ton numéro de téléphone.", "error");
-    return;
-  }
-
+  if(!identifier){afficherMessage("Entrez votre e-mail ou votre numéro de téléphone.","error");return;}
   const loginData = estUnEmail(identifier)
-    ? {email: identifier, password}
-    : {phone: normaliserTelephone(identifier), password};
-
+    ? {email:identifier,password}
+    : {phone:normaliserTelephone(identifier),password};
   submitBtn.disabled = true;
   submitBtn.textContent = "Connexion en cours…";
-  message.className = "msg";
-
+  effacerMessage();
   try{
-    const {data, error} = await client.auth.signInWithPassword(loginData);
+    const {data,error} = await client.auth.signInWithPassword(loginData);
     if(error) throw error;
     if(!data.session || !data.user) throw new Error("La session de connexion n'a pas été créée.");
-
-    afficherMessage("Connexion réussie. Ouverture de votre espace apprenant…", "success");
+    const pending = lireInscriptionEnAttente();
+    if(pending){
+      await finaliserInscription(data.user,pending.courseId,pending.moduleIds);
+      return;
+    }
+    afficherMessage("Connexion réussie. Ouverture de votre espace apprenant…","success");
     window.location.href = "espace-apprenant.html";
   }catch(err){
-    afficherMessage("Connexion impossible : " + (err.message || "Vérifiez vos identifiants."), "error");
+    afficherMessage("Connexion impossible : " + (err.message || "Vérifiez vos identifiants."),"error");
   }finally{
     submitBtn.disabled = false;
     submitBtn.textContent = "Se connecter";
@@ -121,29 +343,93 @@ form.addEventListener("submit", async function(e){
 
 forgotBtn.addEventListener("click", async function(){
   const identifier = identifierInput.value.trim();
-
   if(!identifier || !estUnEmail(identifier)){
-    afficherMessage("Pour réinitialiser le mot de passe, entre d'abord l'adresse e-mail de ton compte.", "error");
-    identifierInput.focus();
-    return;
+    afficherMessage("Pour réinitialiser le mot de passe, entrez d'abord l'adresse e-mail de votre compte.","error");
+    identifierInput.focus();return;
   }
-
-  forgotBtn.disabled = true;
-  forgotBtn.textContent = "Envoi en cours…";
-  message.className = "msg";
-
+  forgotBtn.disabled = true;forgotBtn.textContent = "Envoi en cours…";effacerMessage();
   try{
-    const {error} = await client.auth.resetPasswordForEmail(identifier, {
-      redirectTo: "https://ingenieurbawesbamokoto-art.github.io/ingenieur-bawes-site/connexion-apprenant.html"
+    const {error} = await client.auth.resetPasswordForEmail(identifier,{
+      redirectTo:"https://ingenieurbawesbamokoto-art.github.io/ingenieur-bawes-site/connexion-apprenant.html"
     });
     if(error) throw error;
-    afficherMessage("Si cette adresse est enregistrée, un lien de réinitialisation sera envoyé. Vérifie aussi les courriers indésirables.", "success");
-  }catch(err){
-    afficherMessage("Erreur : " + (err.message || "Envoi impossible."), "error");
-  }finally{
-    forgotBtn.disabled = false;
-    forgotBtn.textContent = "Mot de passe oublié ?";
+    afficherMessage("Si cette adresse est enregistrée, un lien de réinitialisation sera envoyé. Vérifiez aussi les courriers indésirables.","success");
+  }catch(err){afficherMessage("Erreur : "+(err.message||"Envoi impossible."),"error");}
+  finally{forgotBtn.disabled=false;forgotBtn.textContent="Mot de passe oublié ?";}
+});
+
+$("registerForm").addEventListener("submit",async function(e){
+  e.preventDefault();
+  effacerMessage();
+  const lastName=$("lastName").value.trim();
+  const postName=$("postName").value.trim();
+  const firstName=$("firstName").value.trim();
+  const sex=$("sex").value;
+  const birthDate=$("birthDate").value;
+  const birthPlace=$("birthPlace").value.trim();
+  const identifier=$("registerIdentifier").value.trim();
+  const password=$("registerPassword").value;
+  const confirmPassword=$("confirmPassword").value;
+  const courseId=$("courseSelect").value;
+  const moduleIds=modulesSelectionnes();
+
+  if(!courseId){afficherMessage("Choisissez une formation.","error");return;}
+  if(!moduleIds.length){afficherMessage("Sélectionnez au moins un module.","error");return;}
+  if(password.length<8){afficherMessage("Le mot de passe doit contenir au moins 8 caractères.","error");return;}
+  if(password!==confirmPassword){afficherMessage("Les deux mots de passe ne correspondent pas.","error");return;}
+  if(!estUnEmail(identifier) && !/^\+?[0-9]{8,15}$/.test(normaliserTelephone(identifier))){
+    afficherMessage("Entrez une adresse e-mail valide ou un numéro international (ex. +243…).","error");return;
   }
+
+  const registerBtn=$("registerBtn");
+  registerBtn.disabled=true;registerBtn.textContent="Création du compte…";
+  sauvegarderInscriptionEnAttente(courseId,moduleIds);
+  const metadata={last_name:lastName,post_name:postName,first_name:firstName,
+    full_name:[lastName,postName,firstName].filter(Boolean).join(" "),
+    sex,birth_date:birthDate,birth_place:birthPlace,phone:estUnEmail(identifier)?"":normaliserTelephone(identifier)};
+  try{
+    const signupData=estUnEmail(identifier)
+      ? {email:identifier,password,options:{data:metadata,emailRedirectTo:"https://ingenieurbawesbamokoto-art.github.io/ingenieur-bawes-site/connexion-apprenant.html"}}
+      : {phone:normaliserTelephone(identifier),password,options:{data:metadata}};
+    const {data,error}=await client.auth.signUp(signupData);
+    if(error) throw error;
+    if(estUnEmail(identifier)){
+      if(data.session && data.user){
+        await finaliserInscription(data.user,courseId,moduleIds);
+      }else{
+        afficherMessage("Compte créé. Consultez votre e-mail et confirmez l'adresse. Ensuite, revenez ici et connectez-vous avec votre e-mail et votre mot de passe : votre demande de formation sera finalisée automatiquement sur cet appareil.","success");
+        afficherSection("loginSection");
+      }
+    }else{
+      if(data.session && data.user){
+        await finaliserInscription(data.user,courseId,moduleIds);
+      }else{
+        pendingPhone=normaliserTelephone(identifier);
+        afficherSection("otpSection");
+        afficherMessage("Un code SMS a été demandé. Vérifiez votre téléphone.","info");
+      }
+    }
+  }catch(err){
+    afficherMessage("Inscription impossible : "+(err.message||"Vérifiez les informations et la configuration Supabase."),"error");
+  }finally{
+    registerBtn.disabled=false;registerBtn.textContent="Créer mon compte et envoyer l'inscription";
+  }
+});
+
+$("otpForm").addEventListener("submit",async function(e){
+  e.preventDefault();
+  const code=$("otpCode").value.trim();
+  const button=$("verifyOtpBtn");
+  if(!pendingPhone || !code){afficherMessage("Saisissez le code reçu par SMS.","error");return;}
+  button.disabled=true;button.textContent="Vérification…";
+  try{
+    const {data,error}=await client.auth.verifyOtp({phone:pendingPhone,token:code,type:"sms"});
+    if(error) throw error;
+    const pending=lireInscriptionEnAttente();
+    if(!pending) throw new Error("Les choix de formation ne sont plus disponibles. Recommencez l'inscription.");
+    await finaliserInscription(data.user,pending.courseId,pending.moduleIds);
+  }catch(err){afficherMessage("Vérification impossible : "+(err.message||"Code invalide ou expiré."),"error");}
+  finally{button.disabled=false;button.textContent="Vérifier et terminer l'inscription";}
 });
 </script>
 </body>
