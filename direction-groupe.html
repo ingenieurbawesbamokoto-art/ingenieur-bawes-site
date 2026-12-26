@@ -704,9 +704,12 @@ msg.textContent="Accès refusé : rôle non reconnu.";
 return;
 }
 
-if(currentRole==="responsable_academy"||currentSession.user.id===PRESIDENT_ID){
-document.getElementById("academySection").classList.remove("hidden");
-await loadAcademyData();
+if(
+  ["president","directeur_general","admin","responsable_academy"].includes(currentRole)
+  || currentSession.user.id===PRESIDENT_ID
+){
+  document.getElementById("academySection").classList.remove("hidden");
+  await loadAcademyData();
 }
 
 loading.style.display="none";
