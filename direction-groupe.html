@@ -574,23 +574,36 @@ document.getElementById("statBalance").textContent=money(totals.balance,"USD");
 }
 
 async function loadAcademyData(){
-const msg=document.getElementById("registrationMsg");
-msg.textContent="Chargement des inscriptions…";
-try{
-const {data,error}=await sb
-.from("registration_requests")
-.select("*")
-.order("created_at",{ascending:false});
-if(error)throw error;
-registrations=data||[];
-renderRegistrations();
-msg.textContent=registrations.length+" inscription(s) chargée(s).";
-}catch(error){
-msg.textContent="Erreur de chargement des inscriptions : "+error.message;
-msg.className="small bad";
-}
-}
+  const msg = document.getElementById("registrationMsg");
+  msg.textContent = "Chargement des formations et inscriptions…";
 
+  try {
+    const { data: courseData, error: courseError } = await sb
+      .from("courses")
+      .select("title,price,currency");
+
+    if(courseError) throw courseError;
+
+    courses = courseData || [];
+
+    const { data, error } = await sb
+      .from("registration_requests")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if(error) throw error;
+
+    registrations = data || [];
+    renderRegistrations();
+
+    msg.textContent =
+      registrations.length + " inscription(s) chargée(s).";
+
+  } catch(error) {
+    msg.textContent = "Erreur de chargement : " + error.message;
+    msg.className = "small bad";
+  }
+}
 document.getElementById("refreshRegistrations").addEventListener("click",loadAcademyData);
 document.getElementById("searchRegistration").addEventListener("input",renderRegistrations);
 document.getElementById("filterStatus").addEventListener("change",renderRegistrations);
