@@ -644,6 +644,9 @@ async function loadAcademyData(){
     if(courseError) throw courseError;
 
     courses = courseData || [];
+    msg.textContent = "Formations chargées : " +
+  courses.length + " — " +
+  courses.map(c => c.title + " (" + c.price + " " + c.currency + ")").join(" | ");
 
     const { data, error } = await sb
       .from("registration_requests")
