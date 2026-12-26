@@ -503,8 +503,17 @@ function money(value,currency){
 return Number(value||0).toLocaleString("fr-FR",{minimumFractionDigits:0,maximumFractionDigits:2})+" "+(currency||"USD");
 }
 
+function getCoursePrice(reg){
+  const course = courses.find(c =>
+    (c.title || "").trim().toLowerCase() ===
+    (reg.desired_course || "").trim().toLowerCase()
+  );
+
+  return course ? Number(course.price || 0) : 0;
+}
+
 function getTotal(reg){
-return Number(reg.total_modules||0)+Number(reg.course_price||0);
+  return getCoursePrice(reg) + Number(reg.total_modules || 0);
 }
 
 function getPaymentStatus(reg){
