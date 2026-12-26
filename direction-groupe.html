@@ -644,6 +644,8 @@ async function loadAcademyData(){
     if(courseError) throw courseError;
 
     courses = courseData || [];
+
+    console.log("FORMATIONS CHARGÉES :", courses);
     msg.textContent = "Formations chargées : " +
   courses.length + " — " +
   courses.map(c => c.title + " (" + c.price + " " + c.currency + ")").join(" | ");
