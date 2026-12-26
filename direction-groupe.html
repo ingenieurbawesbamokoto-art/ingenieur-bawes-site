@@ -504,9 +504,16 @@ return Number(value||0).toLocaleString("fr-FR",{minimumFractionDigits:0,maximumF
 }
 
 function getCoursePrice(reg){
+  const title = (reg.desired_course || "")
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ");
+
   const course = courses.find(c =>
-    (c.title || "").trim().toLowerCase() ===
-    (reg.desired_course || "").trim().toLowerCase()
+    (c.title || "")
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, " ") === title
   );
 
   return course ? Number(course.price || 0) : 0;
