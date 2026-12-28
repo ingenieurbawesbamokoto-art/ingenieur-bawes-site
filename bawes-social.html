@@ -106,8 +106,12 @@ main{margin:10px auto;padding:9px}
 <textarea id="bio" maxlength="500"></textarea>
 <label for="avatarUrl">URL de la photo de profil</label>
 <input id="avatarUrl" type="url" placeholder="https://...">
+<label for="avatarFile">Ou choisir une photo de profil</label>
+<input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp">
 <label for="coverUrl">URL de la couverture</label>
 <input id="coverUrl" type="url" placeholder="https://...">
+<label for="coverFile">Ou choisir une photo de couverture</label>
+<input id="coverFile" type="file" accept="image/jpeg,image/png,image/webp">
 <button id="saveButton" type="submit">Enregistrer mon profil</button>
 </form>
 </div>
@@ -259,6 +263,54 @@ $("status").classList.add("hidden");
 $("workspace").classList.remove("hidden");
 await loadFeed();
 }
+
+async function uploadProfileImage(file,kind){
+if(!currentUserId)throw new Error("Utilisateur non connecté.");
+if(!["image/jpeg","image/png","image/webp"].includes(file.type))
+throw new Error("Format refusé. Utilise JPG, PNG ou WebP.");
+if(file.size>5242880)throw new Error("Image trop volumineuse : maximum 5 Mo.");
+
+const extension={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"}[file.type];
+const path=currentUserId+"/"+kind+"-"+Date.now()+"."+extension;
+const storage=client.storage.from("bawes-social-media");
+const uploaded=await storage.upload(path,file,{contentType:file.type,upsert:false});
+if(uploaded.error)throw uploaded.error;
+
+const result=storage.getPublicUrl(path);
+if(!result.data?.publicUrl)throw new Error("URL publique indisponible.");
+return result.data.publicUrl;
+}
+
+$("avatarFile").addEventListener("change",async event=>{
+const file=event.target.files?.[0];
+if(!file)return;
+try{
+status("Téléchargement de la photo de profil...");
+const url=await uploadProfileImage(file,"avatar");
+$("avatarUrl").value=url;
+$("avatarPreview").src=url;
+$("avatarPreview").style.visibility="visible";
+status("Photo de profil téléchargée. Clique sur Enregistrer mon profil.");
+}catch(error){
+status("Erreur photo de profil : "+error.message);
+event.target.value="";
+}
+});
+
+$("coverFile").addEventListener("change",async event=>{
+const file=event.target.files?.[0];
+if(!file)return;
+try{
+status("Téléchargement de la couverture...");
+const url=await uploadProfileImage(file,"cover");
+$("coverUrl").value=url;
+$("coverPreview").style.backgroundImage="url("+JSON.stringify(url)+")";
+status("Couverture téléchargée. Clique sur Enregistrer mon profil.");
+}catch(error){
+status("Erreur couverture : "+error.message);
+event.target.value="";
+}
+});
 
 $("profileForm").addEventListener("submit",async event=>{
 event.preventDefault();
