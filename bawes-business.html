@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BAWES BUSINESS</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--gold:#e6b84b;--bg:#08111f;--panel:#142238;--muted:#aab6c8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
+header{background:#101d30;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #34445a}
+.logo{font-size:23px;font-weight:bold;color:var(--gold)}
+main{max-width:900px;margin:25px auto;padding:15px}
+.panel{background:var(--panel);padding:22px;border-radius:15px;margin-bottom:18px;border:1px solid #29394e}
+h1,h2{margin-top:0}
+h1{color:var(--gold)}
+p{color:var(--muted);line-height:1.6}
+label{display:block;margin-top:13px;font-size:14px}
+input,textarea,select{width:100%;padding:13px;margin-top:7px;border-radius:8px;border:1px solid #35465d;background:#091525;color:white;font-size:15px}
+textarea{min-height:110px;resize:vertical}
+button,.btn{border:0;border-radius:8px;padding:12px 18px;background:var(--gold);color:#111;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+.secondary{background:#26364b;color:white}
+.hidden{display:none!important}
+#status{background:#1c2b40;padding:13px;border-radius:8px;margin-bottom:15px;white-space:pre-wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.service{background:#0c192b;border:1px solid #35465d;padding:18px;border-radius:12px}
+.service h3{color:var(--gold)}
+footer{text-align:center;color:#718096;padding:25px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">BAWES BUSINESS</div>
+<a class="btn secondary" href="bawes-world.html">BAWES WORLD</a>
+</header>
+
+<main>
+<div id="status">Chargement de BAWES BUSINESS...</div>
+
+<section id="login" class="panel hidden">
+<h1>Bienvenue dans BAWES BUSINESS</h1>
+<p>Connecte-toi avec ton compte central BAWES WORLD pour accéder à ton espace professionnel.</p>
+<a class="btn" href="bawes-world.html">Se connecter</a>
+</section>
+
+<section id="locked" class="panel hidden">
+<h1>Accès professionnel non activé</h1>
+<p>Ton compte ne possède pas encore l'autorisation BAWES BUSINESS.</p>
+<p>Tu peux demander l'activation à l'administration BAWES. L'accès sera disponible après validation.</p>
+<a class="btn" href="bawes-world.html">Retour à BAWES WORLD</a>
+</section>
+
+<section id="workspace" class="hidden">
+<div class="panel">
+<h1>Mon espace professionnel</h1>
+<p>Bienvenue dans BAWES BUSINESS. Cet espace est réservé aux comptes autorisés.</p>
+<div id="accountInfo"></div>
+</div>
+
+<div class="panel">
+<h2>Services BAWES BUSINESS</h2>
+<div class="grid">
+<div class="service">
+<h3>Mon entreprise</h3>
+<p>Présentation et informations professionnelles.</p>
+</div>
+<div class="service">
+<h3>Mes produits</h3>
+<p>Espace prévu pour la gestion du catalogue commercial.</p>
+</div>
+<div class="service">
+<h3>Mes clients</h3>
+<p>Espace prévu pour le suivi de la clientèle.</p>
+</div>
+<div class="service">
+<h3>Mes activités</h3>
+<p>Espace prévu pour le suivi des opérations professionnelles.</p>
+</div>
+</div>
+</div>
+
+<div class="panel">
+<h2>Demande d'activation</h2>
+<p>Si tu souhaites accéder à d'autres fonctions professionnelles, contacte l'administration BAWES.</p>
+<a class="btn" href="bawes-world.html">Retour au portail central</a>
+</div>
+
+<button class="secondary" id="logoutButton">Déconnexion</button>
+</section>
+</main>
+
+<footer>BAWES WORLD · BAWES BUSINESS · Tous droits réservés</footer>
+
+<script>
+const SUPABASE_URL="https://roxtrumhnfvkjrspeyol.supabase.co";
+const SUPABASE_KEY="sb_publishable_n4gkHNv7XbQt4ivMwVDylA_c_xpyjT1";
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const $=id=>document.getElementById(id);
+
+function status(text){
+$("status").textContent=text;
+$("status").classList.remove("hidden");
+}
+
+function hideAll(){
+["login","locked","workspace"].forEach(id=>$(id).classList.add("hidden"));
+}
+
+async function loadBusiness(user){
+hideAll();
+status("Vérification du compte et des autorisations BUSINESS...");
+
+const access=await client.from("user_service_access")
+.select("business_enabled")
+.eq("user_id",user.id)
+.maybeSingle();
+
+if(access.error){
+status("Impossible de vérifier les autorisations : "+access.error.message);
+return;
+}
+
+if(!access.data||access.data.business_enabled!==true){
+status("Accès BAWES BUSINESS non activé.");
+$("locked").classList.remove("hidden");
+return;
+}
+
+const profile=await client.from("profiles")
+.select("full_name,email,matricule,role")
+.eq("id",user.id)
+.maybeSingle();
+
+if(profile.error){
+status("Erreur de lecture du compte : "+profile.error.message);
+return;
+}
+
+$("accountInfo").textContent="Compte : "+(profile.data?.full_name||user.email||"Membre BAWES");
+$("status").classList.add("hidden");
+$("workspace").classList.remove("hidden");
+}
+
+client.auth.onAuthStateChange((event,session)=>{
+if(session?.user){
+setTimeout(()=>loadBusiness(session.user),0);
+}else{
+hideAll();
+$("login").classList.remove("hidden");
+status("Connecte-toi avec ton compte BAWES WORLD.");
+}
+});
+
+(async()=>{
+const {data,error}=await client.auth.getSession();
+if(error){
+status("Erreur de session : "+error.message);
+return;
+}
+if(data.session?.user){
+await loadBusiness(data.session.user);
+}else{
+hideAll();
+$("login").classList.remove("hidden");
+status("Connecte-toi avec ton compte BAWES WORLD.");
+}
+})();
+
+$("logoutButton").addEventListener("click",async()=>{
+await client.auth.signOut();
+location.href="bawes-world.html";
+});
+</script>
+</body>
+</html>

@@ -1,123 +1,190 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#081426">
-  <meta name="description" content="BAWES WORLD : le portail central de BAWES ACADEMY, BAWES SOCIAL et BAWES BUSINESS.">
-  <title>BAWES WORLD — Un seul univers, plusieurs possibilités</title>
-  <style>
-    :root{color-scheme:dark;--bg:#081426;--panel:#122641;--panel2:#192f4d;--gold:#f4bd42;--white:#fff;--muted:#c8d3e2;--line:#314967;--green:#65d6a2}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:radial-gradient(ellipse at top,#18375c 0,#081426 55%);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
-    a{color:inherit}
-    .wrap{width:min(1120px,calc(100% - 32px));margin:auto}
-    header{padding:22px 0;border-bottom:1px solid #ffffff20;background:#081426bb}
-    .top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-    .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-    .mark{width:46px;height:46px;border:2px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:18px;letter-spacing:-1px}
-    .brand strong{display:block;font-size:21px;letter-spacing:1.5px}
-    .brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:2px}
-    nav{display:flex;gap:8px;flex-wrap:wrap}
-    nav a{text-decoration:none;color:var(--muted);font-size:14px;padding:8px 11px;border-radius:8px}
-    nav a:hover{background:var(--panel2);color:var(--gold)}
-    .hero{text-align:center;padding:76px 0 55px}
-    .eyebrow{display:inline-block;border:1px solid #8e6c2b;background:#f4bd4215;color:#ffe2a0;border-radius:99px;padding:6px 13px;font-size:12px;font-weight:bold;letter-spacing:1.4px}
-    h1{font-size:clamp(38px,7vw,68px);line-height:1.05;margin:20px 0 12px;letter-spacing:1px}
-    h1 span{color:var(--gold)}
-    .hero p{max-width:720px;margin:0 auto;color:var(--muted);font-size:clamp(16px,2.5vw,19px)}
-    .hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
-    .btn{display:inline-block;text-decoration:none;font-weight:bold;border-radius:10px;padding:12px 19px;border:1px solid var(--gold);background:var(--gold);color:#101b2c}
-    .btn.secondary{background:transparent;color:var(--gold)}
-    section{padding:42px 0}
-    .section-head{text-align:center;margin-bottom:25px}
-    .section-head h2{font-size:clamp(25px,4vw,34px);margin:0 0 7px;color:var(--gold)}
-    .section-head p{color:var(--muted);margin:0 auto;max-width:720px}
-    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-    .card{background:linear-gradient(155deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:25px;display:flex;flex-direction:column;min-height:300px;box-shadow:0 15px 35px #0003}
-    .icon{width:52px;height:52px;display:grid;place-items:center;border-radius:14px;background:#f4bd4218;color:var(--gold);font-size:27px;margin-bottom:16px}
-    .card h3{margin:0 0 8px;font-size:22px}
-    .card p{color:var(--muted);margin:0 0 18px}
-    .status{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--green);font-weight:bold;margin-bottom:10px}
-    .card .btn{margin-top:auto;text-align:center}
-    .card .btn.disabled{background:#26384f;border-color:#3c506a;color:#aeb9c8;cursor:default}
-    .promise{border:1px solid var(--line);background:#0d1d33;border-radius:16px;padding:22px;text-align:center;color:var(--muted)}
-    .promise strong{color:var(--gold)}
-    footer{border-top:1px solid #ffffff20;padding:25px 0;color:#9eacc0;text-align:center;font-size:13px}
-    @media(max-width:760px){.grid{grid-template-columns:1fr}.card{min-height:0}.hero{padding:55px 0 35px}.top{justify-content:center}nav{justify-content:center}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>BAWES WORLD — Mon compte</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#081426;--panel:#122641;--gold:#f4bd42;--white:#fff;--muted:#bdcada;--line:#314967;--green:#65d6a2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#18375c,#081426 65%);color:var(--white);font-family:Arial,sans-serif;line-height:1.6}
+header{padding:18px;border-bottom:1px solid #ffffff25}.wrap{width:min(1000px,calc(100% - 28px));margin:auto}
+.brand{display:flex;align-items:center;gap:12px;color:var(--gold);font-weight:900;font-size:23px;letter-spacing:2px;text-decoration:none}.brand img{width:52px;height:52px;object-fit:contain;border-radius:50%;border:2px solid var(--gold)}
+main{padding:35px 0 60px}.hero{text-align:center;margin-bottom:28px}.hero h1{font-size:clamp(34px,7vw,55px);margin:5px}.hero span{color:var(--gold)}.hero p{color:var(--muted)}
+.panel,.service{background:linear-gradient(145deg,#192f4d,#10223a);border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0}
+.tabs,.actions{display:flex;gap:10px;flex-wrap:wrap}.tabs button{flex:1}
+button,.btn{border:1px solid var(--gold);background:var(--gold);color:#111c2c;padding:12px 16px;border-radius:9px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary,.btn.secondary{background:transparent;color:var(--gold)}
+input{width:100%;padding:13px;margin:6px 0 15px;border:1px solid var(--line);border-radius:8px;background:#081426;color:white;font-size:16px}
+label{display:block;color:var(--muted);font-size:14px}
+.hidden{display:none!important}.message{padding:12px;border-radius:8px;margin:12px 0;background:#203650;white-space:pre-wrap}.success{color:#8af0bc}.error{color:#ffaaaa}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.service h3{color:var(--gold);margin-top:0}.service p{color:var(--muted)}
+.status{color:var(--green);font-size:13px;font-weight:bold}.locked{opacity:.65}
+footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid #ffffff20}
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#071426">
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
 </head>
 <body>
-  <header>
-    <div class="wrap top">
-      <a class="brand" href="bawes-world.html" aria-label="BAWES WORLD accueil">
-        <span class="mark">BW</span>
-        <span><strong>BAWES WORLD</strong><small>UN SEUL UNIVERS</small></span>
-      </a>
-      <nav aria-label="Navigation principale">
-        <a href="#services">Nos espaces</a>
-        <a href="#vision">Notre vision</a>
-        <a href="index.html">Site Academy actuel</a>
-      </nav>
-    </div>
-  </header>
+<header><div class="wrap"><a class="brand" href="bawes-world.html"><img src="assets/icons/bawes-social-logo.png" alt="Logo officiel BAWES"><span>BAWES WORLD</span></a></div></header>
+<main class="wrap">
+<section class="hero">
+<div>UN SEUL COMPTE • PLUSIEURS POSSIBILITÉS</div>
+<h1>Bienvenue dans <span>BAWES WORLD</span></h1>
+<p>Un compte central pour accéder à BAWES ACADEMY, BAWES SOCIAL et BAWES BUSINESS.</p>
+</section>
 
-  <main>
-    <section class="hero wrap">
-      <span class="eyebrow">BIENVENUE DANS L'UNIVERS BAWES</span>
-      <h1>BAWES <span>WORLD</span></h1>
-      <p>Un portail central pour apprendre, partager, créer et développer vos projets. Trois espaces complémentaires réunis autour d'une même vision numérique.</p>
-      <div class="hero-actions">
-        <a class="btn" href="#services">Découvrir nos espaces</a>
-        <a class="btn secondary" href="index.html">Visiter BAWES ACADEMY</a>
-      </div>
-    </section>
+<section id="authPanel" class="panel">
+<div class="tabs">
+<button id="loginTab" type="button">Connexion</button>
+<button id="registerTab" class="secondary" type="button">Créer un compte</button>
+</div>
+<form id="loginForm">
+<h2>Connexion à mon compte</h2>
+<label for="loginEmail">Adresse e-mail</label>
+<input id="loginEmail" type="email" autocomplete="email" required>
+<label for="loginPassword">Mot de passe</label>
+<input id="loginPassword" type="password" autocomplete="current-password" required>
+<button type="submit">Se connecter</button>
+</form>
+<form id="registerForm" class="hidden">
+<h2>Créer mon compte BAWES</h2>
+<label for="fullName">Nom complet</label>
+<input id="fullName" autocomplete="name" required>
+<label for="phone">Téléphone (facultatif)</label>
+<input id="phone" type="tel" autocomplete="tel">
+<label for="registerEmail">Adresse e-mail</label>
+<input id="registerEmail" type="email" autocomplete="email" required>
+<label for="registerPassword">Créer un mot de passe (8 caractères minimum)</label>
+<input id="registerPassword" type="password" minlength="8" autocomplete="new-password" required>
+<button type="submit">Créer mon compte</button>
+</form>
+<div id="authMessage" class="message hidden" role="status" aria-live="polite"></div>
+</section>
 
-    <section id="services" class="wrap">
-      <div class="section-head">
-        <h2>Explorez BAWES WORLD</h2>
-        <p>Chaque espace a sa mission. Les services en préparation seront activés progressivement après leur développement et leurs tests.</p>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <div class="icon" aria-hidden="true">🎓</div>
-          <div class="status">Espace existant</div>
-          <h3>BAWES ACADEMY</h3>
-          <p>Découvrez les formations en informatique, bureautique, développement web et intelligence artificielle. Consultez le site actuel et les possibilités d'inscription.</p>
-          <a class="btn" href="index.html">Découvrir l'Academy</a>
-          <a class="btn secondary" href="boutique.html">Voir les inscriptions</a>
-        </article>
-        <article class="card">
-          <div class="icon" aria-hidden="true">🌐</div>
-          <div class="status">En préparation</div>
-          <h3>BAWES SOCIAL</h3>
-          <p>Le futur espace communautaire : profils, recherche de personnes, abonnements, publications, photos, vidéos, stories, groupes et messagerie.</p>
-          <span class="btn disabled" aria-disabled="true">Bientôt disponible</span>
-        </article>
-        <article class="card">
-          <div class="icon" aria-hidden="true">💼</div>
-          <div class="status">En préparation</div>
-          <h3>BAWES BUSINESS</h3>
-          <p>Le futur espace dédié aux annonces, partenaires, campagnes publicitaires, créateurs et outils de gestion des activités commerciales.</p>
-          <span class="btn disabled" aria-disabled="true">Bientôt disponible</span>
-        </article>
-      </div>
-    </section>
+<section id="accountPanel" class="hidden">
+<div class="panel">
+<div class="status">COMPTE CONNECTÉ</div>
+<h2 id="welcome">Mon compte BAWES</h2>
+<p id="accountEmail"></p>
+<div class="actions"><button id="refreshBtn" type="button" class="secondary">Actualiser mes accès</button><button id="logoutBtn" type="button">Déconnexion</button></div>
+<div id="accountMessage" class="message hidden" role="status"></div>
+</div>
+<h2>Mes espaces BAWES</h2>
+<div class="grid">
+<article class="service">
+<h3>🎓 BAWES ACADEMY</h3>
+<p>Formations, apprentissage et espace apprenant.</p>
+<div id="academyStatus" class="status">Vérification...</div>
+<a id="academyLink" class="btn" href="index.html">Ouvrir Academy</a>
+</article>
+<article class="service">
+<h3>🌐 BAWES SOCIAL</h3>
+<p>Profil communautaire, publications et échanges.</p>
+<div id="socialStatus" class="status">Vérification...</div>
+<a id="socialLink" class="btn" href="bawes-social.html">Ouvrir Social</a>
+</article>
+<article class="service">
+<h3>💼 BAWES BUSINESS</h3>
+<p>Activités commerciales, annonces et publicité.</p>
+<div id="businessStatus" class="status">Vérification...</div>
+<a id="businessLink" class="btn" href="bawes-business.html">Ouvrir Business</a>
+</article>
+</div>
+</section>
+</main>
+<footer>© <span id="year"></span> BAWES WORLD — Un seul univers, plusieurs possibilités.</footer>
 
-    <section id="vision" class="wrap">
-      <div class="promise">
-        <strong>UNE SEULE IDENTITÉ, PLUSIEURS POSSIBILITÉS.</strong><br>
-        L'objectif de BAWES WORLD est de réunir progressivement les services autour d'un compte central. La connexion unique sera mise en place après l'intégration et les vérifications de sécurité nécessaires.
-      </div>
-    </section>
-  </main>
+<script>
+const SUPABASE_URL="https://roxtrumhnfvkjrspeyol.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_n4gkHNv7XbQt4ivMwVDylA_c_xpyjT1";
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const $=id=>document.getElementById(id);
+$("year").textContent=new Date().getFullYear();
 
-  <footer>
-    <div class="wrap">© <span id="year">2026</span> BAWES WORLD. Tous droits réservés.<br>Un projet de l'univers BAWES.</div>
-  </footer>
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+function showMessage(id,text,type=""){
+ const el=$(id);el.textContent=text;el.className="message "+type;
+}
+function clearMessage(id){$(id).textContent="";$(id).className="message hidden"}
+function showTab(tab){
+ $("loginForm").classList.toggle("hidden",tab!=="login");
+ $("registerForm").classList.toggle("hidden",tab!=="register");
+ $("loginTab").classList.toggle("secondary",tab!=="login");
+ $("registerTab").classList.toggle("secondary",tab!=="register");
+ clearMessage("authMessage");
+}
+$("loginTab").onclick=()=>showTab("login");
+$("registerTab").onclick=()=>showTab("register");
+
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();clearMessage("authMessage");
+ const email=$("loginEmail").value.trim(),password=$("loginPassword").value;
+ const {error}=await client.auth.signInWithPassword({email,password});
+ if(error)showMessage("authMessage",error.message,"error");
+});
+$("registerForm").addEventListener("submit",async e=>{
+ e.preventDefault();clearMessage("authMessage");
+ const full_name=$("fullName").value.trim();
+ const email=$("registerEmail").value.trim();
+ const password=$("registerPassword").value;
+ if(!full_name){showMessage("authMessage","Veuillez saisir votre nom complet.","error");return}
+ const {data,error}=await client.auth.signUp({
+  email,password,
+  options:{data:{full_name,phone:$("phone").value.trim()||null}}
+ });
+ if(error){showMessage("authMessage",error.message,"error");return}
+ if(data.session){await loadAccount(data.user)}
+ else showMessage("authMessage","Votre demande de création est enregistrée. Vérifiez votre boîte e-mail et confirmez votre adresse avant de vous connecter.","success");
+});
+async function loadAccount(user){
+ if(!user){$("authPanel").classList.remove("hidden");$("accountPanel").classList.add("hidden");return}
+ $("authPanel").classList.add("hidden");$("accountPanel").classList.remove("hidden");
+ $("accountEmail").textContent=user.email||"";
+ $("welcome").textContent="Bienvenue "+(user.user_metadata?.full_name||"dans votre espace BAWES");
+ ["academyStatus","socialStatus","businessStatus"].forEach(id=>$(id).textContent="Vérification...");
+ clearMessage("accountMessage");
+ const [profileResult,accessResult,socialResult]=await Promise.all([
+  client.from("profiles").select("full_name,role,matricule").eq("id",user.id).maybeSingle(),
+  client.from("user_service_access").select("academy_enabled,social_enabled,business_enabled").eq("user_id",user.id).maybeSingle(),
+  client.from("social_profiles").select("user_id").eq("user_id",user.id).maybeSingle()
+ ]);
+ if(profileResult.error||accessResult.error){
+  showMessage("accountMessage","Impossible de lire les autorisations du compte. Réessayez après actualisation.","error");return;
+ }
+ const p=profileResult.data,a=accessResult.data;
+ if(p?.full_name)$("welcome").textContent="Bienvenue "+p.full_name;
+ if(p?.matricule)$("accountEmail").textContent=(user.email||"")+" • Matricule : "+p.matricule;
+ setService("academy",!!a?.academy_enabled,"index.html");
+ setService("social",!!a?.social_enabled&&!!socialResult.data,"bawes-social.html");
+ setService("business",!!a?.business_enabled,"bawes-business.html");
+ if(!a)showMessage("accountMessage","Les autorisations de ce compte ne sont pas encore initialisées. Contactez l'administration.","error");
+}
+function setService(name,enabled,url){
+ const status=$(name+"Status"),link=$(name+"Link");
+ status.textContent=enabled?"ACCÈS AUTORISÉ":"ACCÈS NON ACTIVÉ";
+ link.href=url;link.classList.toggle("locked",!enabled);
+ link.setAttribute("aria-disabled",String(!enabled));
+ link.onclick=e=>{if(!enabled){e.preventDefault();showMessage("accountMessage","Cet espace n'est pas encore autorisé pour votre compte.","error")}};
+}
+$("refreshBtn").onclick=async()=>{const {data}=await client.auth.getUser();if(data.user)await loadAccount(data.user)};
+$("logoutBtn").onclick=async()=>{const {error}=await client.auth.signOut();if(error)showMessage("accountMessage",error.message,"error")};
+client.auth.onAuthStateChange((event,session)=>{
+ if(session?.user){setTimeout(()=>loadAccount(session.user),0)}
+ else loadAccount(null);
+});
+(async()=>{const {data}=await client.auth.getSession();await loadAccount(data.session?.user||null)})();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.error("Erreur PWA :", error));
+  });
+}
+</script>
 </body>
 </html>
