@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BAWES SOCIAL</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--gold:#e6b84b;--bg:#08111f;--panel:#142238;--muted:#aab6c8;--line:#29394e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
+header{background:#101d30;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:bold;color:var(--gold)}.logo img{width:52px;height:52px;object-fit:contain;border-radius:50%;border:2px solid var(--gold)}
+main{max-width:850px;margin:22px auto;padding:12px}
+.panel,.post{background:var(--panel);padding:20px;border-radius:14px;margin-bottom:17px;border:1px solid var(--line)}
+h1,h2,h3{margin-top:0}
+h1,h2{color:var(--gold)}
+p{color:var(--muted);line-height:1.6}
+label{display:block;margin-top:12px;font-size:14px}
+input,textarea,select{width:100%;padding:12px;margin-top:7px;border-radius:8px;border:1px solid #35465d;background:#091525;color:white;font-size:15px}
+textarea{min-height:90px;resize:vertical}
+button,.btn{border:0;border-radius:8px;padding:11px 16px;background:var(--gold);color:#111;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#26364b;color:white}
+.danger{background:#713b46;color:white}
+#status{background:#1c2b40;padding:13px;border-radius:8px;margin-bottom:15px;white-space:pre-wrap}
+.hidden{display:none!important}
+.cover{height:170px;background:#26364b center/cover no-repeat;border-radius:10px}
+.avatar{width:100px;height:100px;border-radius:50%;border:4px solid var(--panel);object-fit:cover;background:#34445a;margin:-45px 0 0 18px;position:relative}
+.profile-name{font-size:23px;margin:12px 0 5px}
+.username{color:var(--gold)}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.post-head{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.post-avatar{width:43px;height:43px;border-radius:50%;object-fit:cover;background:#34445a}
+.post-author{font-weight:bold}
+.post-date{font-size:12px;color:var(--muted);margin-top:5px}
+.post-content{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;margin:12px 0}
+.post-media{display:block;max-width:100%;max-height:430px;object-fit:contain;border-radius:10px;margin:12px auto}
+.media-upload-panel{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#0d1a2b}
+.media-hint{font-size:13px;margin:9px 0}
+.media-preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.media-preview-item{min-width:0;padding:8px;background:#091525;border:1px solid var(--line);border-radius:9px}
+.media-preview-item img,.media-preview-item video{width:100%;max-height:180px;object-fit:contain;border-radius:6px}
+.media-preview-item audio{width:100%;max-width:100%}
+.media-preview-item small{display:block;overflow-wrap:anywhere;color:var(--muted);margin-top:6px}
+.media-preview-item button{margin-top:8px;padding:7px 10px}
+
+.post-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.post-actions button{padding:9px 13px}
+.like-active{background:#a83f55;color:white}
+.comment-list{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
+.comment{padding:9px 0;border-bottom:1px solid #29394e}
+.comment strong{color:var(--gold)}
+.comment small{color:var(--muted)}
+.comment-form{display:flex;gap:8px;margin-top:12px}
+.comment-form input{margin:0;min-width:0}
+.comment-form button{white-space:nowrap}
+.feed-empty{text-align:center;padding:28px;color:var(--muted)}
+footer{text-align:center;color:#718096;padding:25px;font-size:13px}
+@media(max-width:520px){
+main{margin:10px auto;padding:9px}
+.panel,.post{padding:15px}
+.logo{font-size:20px}
+.comment-form{flex-direction:column}
+.comment-form button{width:100%}
+}
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#071426">
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+</head>
+<body>
+<header>
+<div class="logo"><img src="assets/icons/bawes-social-logo.png" alt="Logo officiel BAWES SOCIAL"><span>BAWES SOCIAL</span></div>
+<nav class="nav">
+<a class="btn secondary" href="bawes-world.html">BAWES WORLD</a>
+<button class="secondary" id="logoutButton">Déconnexion</button>
+</nav>
+</header>
+
+<main>
+<div id="status">Chargement de BAWES SOCIAL...</div>
+
+<section id="login" class="panel hidden">
+<h1>Bienvenue sur BAWES SOCIAL</h1>
+<p>Crée ton compte ou connecte-toi directement.</p>
+<div class="panel">
+<h2>Créer votre compte</h2>
+<p>Rejoignez notre communauté !</p>
+<form id="socialSignupForm">
+<label>Nom</label>
+<input id="signupLastName" placeholder="Votre nom" autocomplete="family-name" required>
+
+<label>Post-nom</label>
+<input id="signupPostName" placeholder="Votre post-nom" required>
+
+<label>Prénom</label>
+<input id="signupFirstName" placeholder="Votre prénom" autocomplete="given-name" required>
+
+<label>Date de naissance</label>
+<div style="display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:8px">
+<input id="signupBirthDay" type="number" min="1" max="31" placeholder="Jour" required>
+<select id="signupBirthMonth" required>
+<option value="">Mois</option>
+<option value="01">Janvier</option><option value="02">Février</option>
+<option value="03">Mars</option><option value="04">Avril</option>
+<option value="05">Mai</option><option value="06">Juin</option>
+<option value="07">Juillet</option><option value="08">Août</option>
+<option value="09">Septembre</option><option value="10">Octobre</option>
+<option value="11">Novembre</option><option value="12">Décembre</option>
+</select>
+<input id="signupBirthYear" type="number" min="1900" max="2026" placeholder="Année" required>
+</div>
+
+<label>Téléphone ou adresse e-mail</label>
+<input id="signupContact" type="text" placeholder="+243... ou exemple@email.com" autocomplete="username" required>
+
+<label>Mot de passe</label>
+<input id="signupPassword" type="password" minlength="8" placeholder="Créer un mot de passe" autocomplete="new-password" required>
+
+<label>Confirmer le mot de passe</label>
+<input id="signupPasswordConfirm" type="password" minlength="8" placeholder="Confirmer le mot de passe" autocomplete="new-password" required>
+
+<p style="color:var(--gold)">Votre date de naissance restera privée par défaut.</p>
+<button type="submit">S'INSCRIRE</button>
+</form>
+</div>
+<div class="panel">
+<h2>Vérification OTP</h2>
+<form id="socialOtpForm">
+<label>Code reçu par email ou SMS</label>
+<input id="socialOtpCode" inputmode="numeric" autocomplete="one-time-code" required>
+<button type="submit">Vérifier mon compte</button>
+</form>
+</div>
+<div class="panel">
+<h2>Déjà membre ? Connexion</h2>
+<form id="socialLoginForm">
+<label>Email ou téléphone international</label><input id="socialLoginContact" required>
+<label>Mot de passe</label><input id="socialLoginPassword" type="password" required>
+<button type="submit">Se connecter</button>
+</form>
+</div>
+</section>
+
+<section id="locked" class="panel hidden">
+<h1>Accès non activé</h1>
+<p>L'accès à BAWES SOCIAL n'est pas activé pour ce compte.</p>
+<a class="btn" href="bawes-world.html">Retour à BAWES WORLD</a>
+</section>
+
+<section id="workspace" class="hidden">
+
+<div class="panel">
+<div id="coverPreview" class="cover"></div>
+<img id="avatarPreview" class="avatar" alt="Photo de profil">
+<h2 id="profileName" class="profile-name">Membre BAWES</h2>
+<div id="profileUsername" class="username"></div>
+<p id="profileBio">Bienvenue dans ton espace social.</p>
+</div>
+
+<div class="panel">
+<h2>Modifier mon profil</h2>
+<form id="profileForm">
+<label for="displayName">Nom affiché</label>
+<input id="displayName" maxlength="100" required>
+<label for="username">Nom d'utilisateur</label>
+<input id="username" maxlength="30" pattern="[A-Za-z0-9_]{3,30}" placeholder="Exemple : bawes_etana">
+<label for="bio">Biographie</label>
+<textarea id="bio" maxlength="500"></textarea>
+<label for="avatarUrl">URL de la photo de profil</label>
+<input id="avatarUrl" type="url" placeholder="https://...">
+<label for="avatarFile">Ou choisir une photo de profil</label>
+<input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp">
+<label for="coverUrl">URL de la couverture</label>
+<input id="coverUrl" type="url" placeholder="https://...">
+<label for="coverFile">Ou choisir une photo de couverture</label>
+<input id="coverFile" type="file" accept="image/jpeg,image/png,image/webp">
+<button id="saveButton" type="submit">Enregistrer mon profil</button>
+</form>
+</div>
+
+<div class="panel">
+<h2>Membres et abonnements</h2>
+<label for="memberSearch">Rechercher un membre</label>
+<input id="memberSearch" type="search" maxlength="100" placeholder="Nom affiché ou nom d'utilisateur...">
+<button id="searchMembersButton" type="button">Rechercher</button>
+<div id="memberSearchResults" aria-live="polite">
+<p>Recherche des membres de BAWES SOCIAL.</p>
+</div>
+<hr>
+<h3>Demandes d'abonnement reçues</h3>
+<button id="refreshFollowRequestsButton" class="secondary" type="button">Actualiser les demandes</button>
+<div id="followRequests" aria-live="polite">
+<p>Aucune demande chargée.</p>
+</div>
+<h3>Mes abonnements</h3>
+<div id="myFollows" aria-live="polite">
+<p>Chargement des abonnements...</p>
+</div>
+</div>
+
+<div class="panel">
+<h2>Créer une publication</h2>
+<form id="postForm">
+<label for="postContent">Que veux-tu partager ?</label>
+<textarea id="postContent" maxlength="5000" placeholder="Exprime-toi avec la communauté BAWES..." required></textarea>
+<label for="postMedia">Lien d'un média (facultatif)</label>
+<input id="postMedia" type="url" placeholder="https://...">
+
+<div class="media-upload-panel">
+<h3>Ajouter des photos, vidéos ou musiques</h3>
+<label for="postFiles">Choisir depuis la galerie ou les fichiers</label>
+<input id="postFiles" type="file" accept="image/*,video/*,audio/*" multiple>
+<label for="postCamera">Prendre une photo ou filmer</label>
+<input id="postCamera" type="file" accept="image/*,video/*" capture="environment">
+<label for="postOutputFormat">Format souhaité pour le fichier final</label>
+<select id="postOutputFormat">
+<option value="original">Conserver le format original</option>
+<option value="image/jpeg">Photo JPG</option>
+<option value="image/png">Photo PNG</option>
+<option value="image/webp">Photo WebP</option>
+<option value="video/mp4">Vidéo MP4</option>
+<option value="video/webm">Vidéo WebM</option>
+<option value="audio/mpeg">Musique MP3</option>
+<option value="audio/mp4">Musique M4A</option>
+<option value="audio/wav">Musique WAV</option>
+<option value="audio/flac">Musique FLAC</option>
+</select>
+<p class="media-hint">Les fichiers seront vérifiés avant publication. La conversion sera activée avec le service de traitement multimédia.</p>
+<div id="postMediaPreview" class="media-preview" aria-live="polite">
+<p>Aucun fichier sélectionné.</p>
+</div>
+</div>
+<label for="postVisibility">Qui peut voir cette publication ?</label>
+<select id="postVisibility">
+<option value="public">Tout le monde (public)</option>
+<option value="followers">Mes abonnés</option>
+<option value="private">Moi uniquement</option>
+</select>
+<button id="publishButton" type="submit">Publier</button>
+</form>
+</div>
+
+<div class="panel">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+<h2 style="margin:0">Fil d'actualité</h2>
+<button id="refreshButton" class="secondary">Actualiser</button>
+</div>
+<p>Découvre les publications de la communauté BAWES.</p>
+<div id="feed"><div class="feed-empty">Chargement des publications...</div></div>
+</div>
+
+</section>
+</main>
+
+<footer>BAWES WORLD · BAWES SOCIAL · Tous droits réservés</footer>
+
+<script>
+const SUPABASE_URL="https://xmkrwjppjonasaqnhakd.supabase.co";
+const SUPABASE_KEY="sb_publishable_Z98oz2LWwsC2j5fG1rU4Qw_oNbEPRqH";
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+
+const selectedPostFiles=[];
+let postFileCounter=0;
+
+function renderPostMediaPreview(){
+ const preview=$("postMediaPreview");
+ preview.replaceChildren();
+
+ if(!selectedPostFiles.length){
+  const empty=document.createElement("p");
+  empty.textContent="Aucun fichier sélectionné.";
+  preview.appendChild(empty);
+  return;
+ }
+
+ selectedPostFiles.forEach(item=>{
+  const card=document.createElement("div");
+  card.className="media-preview-item";
+
+  let media;
+  if(item.file.type.startsWith("image/")){
+   media=document.createElement("img");
+   media.alt=item.file.name;
+   media.src=item.url;
+  }else if(item.file.type.startsWith("video/")){
+   media=document.createElement("video");
+   media.src=item.url;
+   media.controls=true;
+   media.preload="metadata";
+  }else if(item.file.type.startsWith("audio/")){
+   media=document.createElement("audio");
+   media.src=item.url;
+   media.controls=true;
+   media.preload="metadata";
+  }
+
+  if(media)card.appendChild(media);
+
+  const info=document.createElement("small");
+  info.textContent=item.file.name+" · "+(item.file.size/1048576).toFixed(2)+" Mo";
+  card.appendChild(info);
+
+  const remove=document.createElement("button");
+  remove.type="button";
+  remove.className="danger";
+  remove.textContent="Retirer";
+  remove.addEventListener("click",()=>{
+   URL.revokeObjectURL(item.url);
+   const index=selectedPostFiles.findIndex(x=>x.id===item.id);
+   if(index!==-1)selectedPostFiles.splice(index,1);
+   renderPostMediaPreview();
+  });
+  card.appendChild(remove);
+  preview.appendChild(card);
+ });
+}
+
+function addPostMediaFiles(fileList){
+ for(const file of fileList){
+  let maxSize;
+
+  if(file.type.startsWith("image/"))maxSize=50*1024*1024;
+  else if(file.type.startsWith("video/")||file.type.startsWith("audio/"))maxSize=1024*1024*1024;
+  else{
+   status("Format non pris en charge : "+file.name);
+   continue;
+  }
+
+  if(file.size>maxSize){
+   status("Fichier trop volumineux : "+file.name);
+   continue;
+  }
+
+  const duplicate=selectedPostFiles.some(x=>
+   x.file.name===file.name &&
+   x.file.size===file.size &&
+   x.file.lastModified===file.lastModified
+  );
+  if(duplicate)continue;
+
+  const item={
+   id:++postFileCounter,
+   file,
+   url:URL.createObjectURL(file)
+  };
+  selectedPostFiles.push(item);
+
+  if(file.type.startsWith("video/")){
+   const probe=document.createElement("video");
+   probe.preload="metadata";
+   probe.src=item.url;
+   probe.onloadedmetadata=()=>{
+    if(Number.isFinite(probe.duration)&&probe.duration>39599){
+     URL.revokeObjectURL(item.url);
+     const index=selectedPostFiles.findIndex(x=>x.id===item.id);
+     if(index!==-1)selectedPostFiles.splice(index,1);
+     status("Vidéo refusée : durée maximale 10 h 59 min 59 s.");
+     renderPostMediaPreview();
+    }
+    probe.removeAttribute("src");
+    probe.load();
+   };
+   probe.onerror=()=>{
+    status("Impossible de vérifier la durée de : "+file.name);
+   };
+  }
+ }
+ renderPostMediaPreview();
+}
+
+$("postFiles").addEventListener("change",event=>{
+ addPostMediaFiles(event.target.files);
+ event.target.value="";
+});
+
+$("postCamera").addEventListener("change",event=>{
+ addPostMediaFiles(event.target.files);
+ event.target.value="";
+});
+
+$("postOutputFormat").addEventListener("change",()=>{
+ const choice=$("postOutputFormat");
+ const hint=document.querySelector(".media-hint");
+ if(hint){
+  hint.textContent="Format choisi : "+choice.options[choice.selectedIndex].text+
+   ". La conversion automatique sera ajoutée avec le service de traitement multimédia.";
+ }
+});
+
+
+let currentUserId=null;
+let currentProfile=null;
+let feedBusy=false;
+let feedLoadGeneration=0;
+let profileLoadingPromise=null;
+let profileLoadingUserId=null;
+let profileLoadGeneration=0;
+
+function status(message){
+$("status").textContent=message;
+$("status").classList.remove("hidden");
+}
+function hideAll(){
+["login","locked","workspace"].forEach(id=>$(id).classList.add("hidden"));
+}
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+function safeUrl(value){
+try{
+const url=new URL(value);
+return url.protocol==="https:"?url.href:"";
+}catch(e){return "";}
+}
+function dateText(value){
+const date=new Date(value);
+return Number.isNaN(date.getTime())?"":date.toLocaleString("fr-FR");
+}
+function renderProfile(profile){
+currentProfile=profile;
+$("profileName").textContent=profile.display_name||"Membre BAWES";
+$("profileUsername").textContent=profile.username?"@"+profile.username:"";
+$("profileBio").textContent=profile.bio||"Bienvenue dans ton espace social.";
+const avatar=safeUrl(profile.avatar_url);
+$("avatarPreview").src=avatar;
+$("avatarPreview").style.visibility=avatar?"visible":"hidden";
+const cover=safeUrl(profile.cover_url);
+$("coverPreview").style.backgroundImage=cover?"url("+JSON.stringify(cover)+")":"none";
+}
+function showLocked(){
+hideAll();
+$("locked").classList.remove("hidden");
+}
+async function loadProfileInternal(user){
+    if(!user)return;
+
+    const generation=profileLoadGeneration;
+    const isCurrent=()=>generation===profileLoadGeneration&&currentUserId===user.id;
+
+    if(currentUserId===user.id&&!$("workspace").classList.contains("hidden"))return;
+
+    hideAll();
+    status("Vérification de ton compte et de tes autorisations...");
+
+    const access=await client.from("user_service_access")
+        .select("social_enabled")
+        .eq("user_id",user.id)
+        .maybeSingle();
+
+    if(!isCurrent())return;
+    if(access.error){
+        status("Erreur de vérification : "+access.error.message);
+        return;
+    }
+    if(!access.data||access.data.social_enabled!==true){
+        status("Accès BAWES SOCIAL non activé.");
+        showLocked();
+        return;
+    }
+
+    const account=await client.from("profiles")
+        .select("full_name")
+        .eq("id",user.id)
+        .maybeSingle();
+
+    if(!isCurrent())return;
+    if(account.error){
+        status("Erreur de lecture du compte : "+account.error.message);
+        return;
+    }
+
+    let result=await client.from("social_profiles")
+        .select("user_id,username,display_name,bio,avatar_url,cover_url")
+        .eq("user_id",user.id)
+        .maybeSingle();
+
+    if(!isCurrent())return;
+    if(result.error){
+        status("Erreur de lecture du profil : "+result.error.message);
+        return;
+    }
+
+    let profile=result.data;
+    if(!profile){
+        const name=account.data?.full_name||user.user_metadata?.full_name||"Membre BAWES";
+        const inserted=await client.from("social_profiles")
+            .insert({user_id:user.id,display_name:name})
+            .select("user_id,username,display_name,bio,avatar_url,cover_url")
+            .single();
+
+        if(!isCurrent())return;
+        if(inserted.error){
+            status("Impossible de créer le profil : "+inserted.error.message);
+            return;
+        }
+        profile=inserted.data;
+    }
+
+    if(!isCurrent())return;
+
+    $("displayName").value=profile.display_name||"";
+    $("username").value=profile.username||"";
+    $("bio").value=profile.bio||"";
+    $("avatarUrl").value=profile.avatar_url||"";
+    $("coverUrl").value=profile.cover_url||"";
+    renderProfile(profile);
+
+    $("status").classList.add("hidden");
+    $("workspace").classList.remove("hidden");
+
+    await loadFeed();
+    if(!isCurrent())return;
+
+    await loadFollowData();
+    if(!isCurrent())return;
+}
+async function loadProfile(user){
+    if(!user)return;
+
+    if(currentUserId===user.id&&!$("workspace").classList.contains("hidden"))return;
+
+    if(profileLoadingPromise&&profileLoadingUserId===user.id){
+        return profileLoadingPromise;
+    }
+
+    if(profileLoadingPromise){
+        profileLoadGeneration++;
+        profileLoadingPromise=null;
+        profileLoadingUserId=null;
+    }
+
+    currentUserId=user.id;
+    const requestPromise=loadProfileInternal(user);
+    profileLoadingUserId=user.id;
+    profileLoadingPromise=requestPromise;
+
+    try{
+        return await requestPromise;
+    }finally{
+        if(profileLoadingPromise===requestPromise){
+            profileLoadingPromise=null;
+            profileLoadingUserId=null;
+        }
+    }
+}
+async function uploadProfileImage(file,kind){
+if(!currentUserId)throw new Error("Utilisateur non connecté.");
+if(!["image/jpeg","image/png","image/webp"].includes(file.type))
+throw new Error("Format refusé. Utilise JPG, PNG ou WebP.");
+if(file.size>5242880)throw new Error("Image trop volumineuse : maximum 5 Mo.");
+
+const extension={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"}[file.type];
+const path=currentUserId+"/"+kind+"-"+Date.now()+"."+extension;
+const storage=client.storage.from("bawes-social-media");
+const uploaded=await storage.upload(path,file,{contentType:file.type,upsert:false});
+if(uploaded.error)throw uploaded.error;
+
+const result=storage.getPublicUrl(path);
+if(!result.data?.publicUrl)throw new Error("URL publique indisponible.");
+return result.data.publicUrl;
+}
+
+$("avatarFile").addEventListener("change",async event=>{
+const file=event.target.files?.[0];
+if(!file)return;
+try{
+status("Téléchargement de la photo de profil...");
+const url=await uploadProfileImage(file,"avatar");
+$("avatarUrl").value=url;
+$("avatarPreview").src=url;
+$("avatarPreview").style.visibility="visible";
+status("Photo de profil téléchargée. Clique sur Enregistrer mon profil.");
+}catch(error){
+status("Erreur photo de profil : "+error.message);
+event.target.value="";
+}
+});
+
+$("coverFile").addEventListener("change",async event=>{
+const file=event.target.files?.[0];
+if(!file)return;
+try{
+status("Téléchargement de la couverture...");
+const url=await uploadProfileImage(file,"cover");
+$("coverUrl").value=url;
+$("coverPreview").style.backgroundImage="url("+JSON.stringify(url)+")";
+status("Couverture téléchargée. Clique sur Enregistrer mon profil.");
+}catch(error){
+status("Erreur couverture : "+error.message);
+event.target.value="";
+}
+});
+
+$("profileForm").addEventListener("submit",async event=>{
+event.preventDefault();
+const button=$("saveButton");
+button.disabled=true;
+button.textContent="Enregistrement...";
+
+const {data:{user},error:authError}=await client.auth.getUser();
+if(authError||!user||user.id!==currentUserId){
+status("Session expirée. Reconnecte-toi.");
+button.disabled=false;
+button.textContent="Enregistrer mon profil";
+return;
+}
+
+const username=$("username").value.trim();
+if(username&&!/^[A-Za-z0-9_]{3,30}$/.test(username)){
+status("Le pseudo doit contenir 3 à 30 caractères : lettres, chiffres ou _.");
+button.disabled=false;
+button.textContent="Enregistrer mon profil";
+return;
+}
+
+const values={
+display_name:$("displayName").value.trim(),
+username:username||null,
+bio:$("bio").value.trim()||null,
+avatar_url:$("avatarUrl").value.trim()||null,
+cover_url:$("coverUrl").value.trim()||null,
+updated_at:new Date().toISOString()
+};
+
+if(!values.display_name){
+status("Le nom affiché est obligatoire.");
+button.disabled=false;
+button.textContent="Enregistrer mon profil";
+return;
+}
+
+const result=await client.from("social_profiles")
+.update(values)
+.eq("user_id",user.id)
+.select("user_id,username,display_name,bio,avatar_url,cover_url")
+.single();
+
+if(result.error){
+status("Erreur d'enregistrement : "+result.error.message);
+}else{
+renderProfile(result.data);
+status("Profil BAWES SOCIAL enregistré avec succès.");
+}
+
+button.disabled=false;
+button.textContent="Enregistrer mon profil";
+});
+
+$("postForm").addEventListener("submit",async event=>{
+event.preventDefault();
+
+if(selectedPostFiles.length){
+ status("Téléversement multimédia pas encore activé. Retire les fichiers sélectionnés ou attends l'activation de cette fonction.");
+ return;
+}
+
+const button=$("publishButton");
+const content=$("postContent").value.trim();
+const mediaInput=$("postMedia").value.trim();
+const media=mediaInput?safeUrl(mediaInput):null;
+
+if(!content){
+status("Écris un message avant de publier.");
+return;
+}
+if(mediaInput&&!media){
+status("Le lien de l'image doit commencer par https://.");
+return;
+}
+
+button.disabled=true;
+button.textContent="Publication...";
+
+const {data:{user},error:authError}=await client.auth.getUser();
+if(authError||!user||user.id!==currentUserId){
+status("Session expirée. Reconnecte-toi.");
+button.disabled=false;
+button.textContent="Publier";
+return;
+}
+
+const result=await client.from("social_posts").insert({
+author_id:user.id,
+content,
+media_url:media,
+visibility:$("postVisibility").value
+});
+
+if(result.error){
+status("Impossible de publier : "+result.error.message);
+}else{
+$("postContent").value="";
+$("postMedia").value="";
+status("Publication enregistrée.");
+await loadFeed();
+}
+
+button.disabled=false;
+button.textContent="Publier";
+});
+
+async function loadFeed(){
+const generation=++feedLoadGeneration;
+const feedUserId=currentUserId;
+if(!feedUserId)return;
+feedBusy=true;
+$("feed").innerHTML='<div class="feed-empty">Chargement des publications...</div>';
+
+try{
+const result=await client.from("social_posts")
+.select("id,author_id,content,media_url,visibility,created_at")
+.order("created_at",{ascending:false})
+.limit(50);
+if(generation!==feedLoadGeneration||currentUserId!==feedUserId)return;
+
+if(result.error){
+$("feed").textContent="Erreur de chargement : "+result.error.message;
+return;
+}
+
+const posts=result.data||[];
+if(!posts.length){
+$("feed").innerHTML='<div class="feed-empty">Aucune publication pour le moment. Sois le premier à partager quelque chose !</div>';
+return;
+}
+
+const postIds=posts.map(p=>p.id);
+const authorIds=[...new Set(posts.map(p=>p.author_id))];
+
+const [profilesResult,likesResult,commentsResult]=await Promise.all([
+client.from("social_profiles")
+.select("user_id,display_name,username,avatar_url")
+.in("user_id",authorIds),
+client.from("social_likes")
+.select("post_id,user_id")
+.in("post_id",postIds),
+client.from("social_comments")
+.select("id,post_id,author_id,content,created_at")
+.in("post_id",postIds)
+.order("created_at",{ascending:true})
+]);
+if(generation!==feedLoadGeneration||currentUserId!==feedUserId)return;
+
+if(profilesResult.error||likesResult.error||commentsResult.error){
+const error=profilesResult.error||likesResult.error||commentsResult.error;
+$("feed").textContent="Erreur de lecture du fil : "+error.message;
+return;
+}
+
+const profiles=new Map((profilesResult.data||[]).map(p=>[p.user_id,p]));
+const likes=likesResult.data||[];
+const comments=commentsResult.data||[];
+const commentAuthors=[...new Set(comments.map(c=>c.author_id))];
+let commentProfiles=new Map();
+
+if(commentAuthors.length){
+const cp=await client.from("social_profiles")
+.select("user_id,display_name,username")
+.in("user_id",commentAuthors);
+            if(generation!==feedLoadGeneration||currentUserId!==feedUserId)return;
+if(!cp.error){
+commentProfiles=new Map((cp.data||[]).map(p=>[p.user_id,p]));
+}
+}
+
+$("feed").innerHTML=posts.map(post=>{
+const profile=profiles.get(post.author_id)||{};
+const name=profile.display_name||"Membre BAWES";
+const username=profile.username?"@"+profile.username:"";
+const avatar=safeUrl(profile.avatar_url);
+const media=safeUrl(post.media_url);
+const postLikes=likes.filter(l=>l.post_id===post.id);
+const liked=postLikes.some(l=>l.user_id===feedUserId);
+const postComments=comments.filter(c=>c.post_id===post.id);
+
+const commentsHTML=postComments.map(comment=>{
+const author=commentProfiles.get(comment.author_id)||{};
+return `<div class="comment"><strong>${escapeHTML(author.display_name||"Membre BAWES")}</strong><p>${escapeHTML(comment.content)}</p><small>${escapeHTML(dateText(comment.created_at))}</small></div>`;
+}).join("");
+
+const visibilityLabel={
+public:"Public",
+followers:"Abonnés",
+private:"Privé"
+}[post.visibility]||"Publication";
+
+return `
+<article class="post" data-post="${escapeHTML(post.id)}">
+<div class="post-head">
+<img class="post-avatar" src="${escapeHTML(avatar)}" alt="">
+<div>
+<div class="post-author">${escapeHTML(name)} <span class="username">${escapeHTML(username)}</span></div>
+<div class="post-date">${escapeHTML(dateText(post.created_at))} · ${visibilityLabel}</div>
+</div>
+</div>
+<div class="post-content">${escapeHTML(post.content)}</div>
+${media?`<img class="post-media" src="${escapeHTML(media)}" alt="Image de publication" loading="lazy">`:""}
+<div class="post-actions">
+<button class="${liked?"like-active":"secondary"}" data-action="like">${liked?"♥ Aimé":"♡ J'aime"} · ${postLikes.length}</button>
+<button class="secondary" data-action="focus-comment">Commenter · ${postComments.length}</button>
+</div>
+<div class="comment-list">${commentsHTML||'<p>Aucun commentaire pour le moment.</p>'}</div>
+<form class="comment-form">
+<input name="comment" maxlength="2000" placeholder="Écrire un commentaire..." required>
+<button type="submit">Envoyer</button>
+</form>
+</article>`;
+}).join("");
+
+$("feed").querySelectorAll(".post").forEach(card=>{
+const postId=card.dataset.post;
+card.querySelector('[data-action="like"]').addEventListener("click",()=>toggleLike(postId));
+card.querySelector('[data-action="focus-comment"]').addEventListener("click",()=>{
+card.querySelector('input[name="comment"]').focus();
+});
+card.querySelector(".comment-form").addEventListener("submit",event=>addComment(event,postId));
+});
+
+}catch(error){
+if(generation===feedLoadGeneration&&currentUserId===feedUserId)$("feed").textContent="Une erreur est survenue : "+error.message;
+}finally{
+if(generation===feedLoadGeneration)feedBusy=false;
+}
+}
+
+async function toggleLike(postId){
+const button=$("feed").querySelector(`[data-post="${postId}"] [data-action="like"]`);
+if(button)button.disabled=true;
+
+const existing=await client.from("social_likes")
+.select("id")
+.eq("post_id",postId)
+.eq("user_id",currentUserId)
+.maybeSingle();
+
+if(existing.error){
+status("Erreur de vérification du J'aime : "+existing.error.message);
+}else if(existing.data){
+const removed=await client.from("social_likes")
+.delete()
+.eq("id",existing.data.id);
+if(removed.error)status("Impossible de retirer le J'aime : "+removed.error.message);
+}else{
+const inserted=await client.from("social_likes").insert({
+post_id:postId,
+user_id:currentUserId
+});
+if(inserted.error)status("Impossible d'aimer cette publication : "+inserted.error.message);
+}
+await loadFeed();
+}
+
+async function addComment(event,postId){
+event.preventDefault();
+const form=event.currentTarget;
+const input=form.querySelector('input[name="comment"]');
+const content=input.value.trim();
+if(!content)return;
+
+const button=form.querySelector("button");
+button.disabled=true;
+button.textContent="Envoi...";
+
+const result=await client.from("social_comments").insert({
+post_id:postId,
+author_id:currentUserId,
+content
+});
+
+if(result.error){
+status("Impossible d'ajouter le commentaire : "+result.error.message);
+}else{
+input.value="";
+await loadFeed();
+}
+
+button.disabled=false;
+button.textContent="Envoyer";
+}
+
+
+let followRows = [];
+let followProfiles = {};
+
+function memberLabel(profile){
+ return escapeHTML(profile?.display_name || profile?.username || "Membre BAWES");
+}
+
+function followButton(action,id,label,disabled=false){
+ return '<button type="button" data-follow-action="'+action+'" data-user="'+escapeHTML(id)+'" '+(disabled?'disabled':'')+'>'+label+'</button>';
+}
+
+async function loadFollowData(){
+const userId=currentUserId;
+const generation=profileLoadGeneration;
+const isCurrent=()=>generation===profileLoadGeneration&&currentUserId===userId;
+if(!userId)return;
+
+ $("followRequests").textContent="Chargement des demandes...";
+ $("myFollows").textContent="Chargement des abonnements...";
+
+ const [outgoing,incoming]=await Promise.all([
+  client.from("social_follows")
+   .select("follower_id,followed_id,status,created_at")
+   .eq("follower_id",userId),
+  client.from("social_follows")
+   .select("follower_id,followed_id,status,created_at")
+   .eq("followed_id",userId)
+ ]);
+if(!isCurrent())return;
+
+ if(outgoing.error || incoming.error){
+  const error=outgoing.error||incoming.error;
+  $("followRequests").textContent="Erreur : "+error.message;
+  $("myFollows").textContent="Impossible de charger les abonnements.";
+  return;
+ }
+
+ followRows=[...(outgoing.data||[]),...(incoming.data||[])];
+ const ids=[...new Set(followRows.map(row =>
+  row.follower_id===userId ? row.followed_id : row.follower_id
+ ))];
+
+ followProfiles={};
+ if(ids.length){
+  const profiles=await client.from("social_profiles")
+   .select("user_id,username,display_name,avatar_url")
+   .in("user_id",ids);
+                if(!isCurrent())return;
+  if(profiles.error){
+   status("Erreur de lecture des profils liés : "+profiles.error.message);
+  }else{
+   for(const profile of profiles.data||[]){
+    followProfiles[profile.user_id]=profile;
+   }
+  }
+ }
+
+ const requests=followRows.filter(row =>
+  row.followed_id===userId && row.status==="pending"
+ );
+
+ $("followRequests").innerHTML=requests.length
+  ? requests.map(row=>{
+     const profile=followProfiles[row.follower_id];
+     return '<div class="follow-card"><strong>'+memberLabel(profile)+'</strong> '+
+      (profile?.username?'@'+escapeHTML(profile.username):'')+
+      '<div>'+followButton("accept",row.follower_id,"Accepter")+
+      followButton("reject",row.follower_id,"Refuser")+'</div></div>';
+    }).join("")
+  : '<p>Aucune demande en attente.</p>';
+
+ const following=followRows.filter(row =>
+  row.follower_id===userId &&
+  ["accepted","pending","rejected"].includes(row.status)
+ );
+
+ $("myFollows").innerHTML=following.length
+  ? following.map(row=>{
+      const profile=followProfiles[row.followed_id];
+      const pending=row.status==="pending";
+      const rejected=row.status==="rejected";
+      const label=rejected?"Demande refusée":
+        pending?"Demande en attente":"Abonnement actif";
+      const action=rejected
+        ? followButton("retry",row.followed_id,"Renvoyer la demande")
+        : followButton("unfollow",row.followed_id,
+          pending?"Annuler la demande":"Se désabonner");
+      return '<div class="follow-card"><strong>'+memberLabel(profile)+'</strong> '+
+      (profile?.username?'@'+escapeHTML(profile.username):'')+
+      '<p>'+label+'</p>'+action+'</div>';
+    }).join("")
+  : '<p>Tu ne suis encore aucun membre.</p>';
+}
+
+async function searchMembers(){
+ const term=$("memberSearch").value.trim().replace(/[%_]/g," ");
+ if(term.length<2){
+  $("memberSearchResults").textContent="Saisis au moins deux caractères.";
+  return;
+ }
+
+ $("memberSearchResults").textContent="Recherche en cours...";
+
+ const [names,usernames]=await Promise.all([
+  client.from("social_profiles")
+   .select("user_id,username,display_name,avatar_url")
+   .ilike("display_name","%"+term+"%")
+   .neq("user_id",currentUserId).limit(20),
+  client.from("social_profiles")
+   .select("user_id,username,display_name,avatar_url")
+   .ilike("username","%"+term+"%")
+   .neq("user_id",currentUserId).limit(20)
+ ]);
+
+ if(names.error || usernames.error){
+  $("memberSearchResults").textContent=
+   "Erreur de recherche : "+(names.error||usernames.error).message;
+  return;
+ }
+
+ const members=[...(names.data||[]),...(usernames.data||[])];
+ const unique=[...new Map(members.map(member=>[member.user_id,member])).values()];
+
+ if(!unique.length){
+  $("memberSearchResults").textContent="Aucun membre visible trouvé.";
+  return;
+ }
+
+ $("memberSearchResults").innerHTML=unique.map(member=>{
+  const relation=followRows.find(row =>
+   (row.follower_id===currentUserId && row.followed_id===member.user_id) ||
+   (row.follower_id===member.user_id && row.followed_id===currentUserId)
+  );
+
+  let action="";
+  if(!relation){
+   action=followButton("follow",member.user_id,"Suivre");
+  }else if(relation.follower_id===currentUserId){
+   action=relation.status==="pending"
+    ? followButton("unfollow",member.user_id,"Annuler la demande")
+    : relation.status==="accepted"
+     ? followButton("unfollow",member.user_id,"Se désabonner")
+     : followButton("retry",member.user_id,"Renvoyer la demande");
+  }else{
+   action=relation.status==="accepted"
+    ? followButton("none",member.user_id,"Abonnement réciproque",true)
+    : relation.status==="pending"
+     ? followButton("none",member.user_id,"Demande reçue",true)
+     : followButton("none",member.user_id,"Non disponible",true);
+  }
+
+  return '<div class="follow-card"><strong>'+memberLabel(member)+'</strong> '+
+   (member.username?'@'+escapeHTML(member.username):'')+
+   '<div>'+action+'</div></div>';
+ }).join("");
+}
+
+async function handleFollowAction(event){
+ const button=event.target.closest("button[data-follow-action]");
+ if(!button || button.disabled)return;
+
+ const action=button.dataset.followAction;
+ const target=button.dataset.user;
+ if(!target || !currentUserId)return;
+
+ const originalLabel=button.textContent;
+ button.disabled=true;
+ button.textContent="Patiente...";
+
+ try{
+  let result;
+
+  if(action==="follow"){
+   result=await client.from("social_follows").insert({
+    follower_id:currentUserId,followed_id:target
+   });
+  }else if(action==="unfollow"){
+   result=await client.rpc("social_unfollow",{target_user:target});
+  }else if(action==="retry"){
+   result=await client.rpc("social_retry_follow_request",{target_user:target});
+  }else if(action==="accept" || action==="reject"){
+   result=await client.rpc("social_respond_to_follow_request",{
+    requester_id:target,
+    decision:action==="accept"?"accepted":"rejected"
+   });
+  }else{
+   return;
+  }
+
+  if(result?.error){
+   status("Action impossible : "+result.error.message);
+  }else if(action==="retry" && result.data!==true){
+   status("Aucune demande refusée à relancer.");
+  }else{
+   status(action==="retry"?"Demande renvoyée.":"Action effectuée.");
+  }
+
+  await loadFollowData();
+  if($("memberSearch").value.trim().length>=2)await searchMembers();
+
+ }catch(error){
+  status("Erreur inattendue : "+(error?.message||String(error)));
+ }finally{
+  if(button.isConnected){
+   button.disabled=false;
+   button.textContent=originalLabel;
+  }
+ }
+}
+
+$("searchMembersButton").addEventListener("click",searchMembers);
+$("memberSearch").addEventListener("keydown",event=>{
+ if(event.key==="Enter"){
+  event.preventDefault();
+  searchMembers();
+ }
+});
+$("refreshFollowRequestsButton").addEventListener("click",loadFollowData);
+$("memberSearchResults").addEventListener("click",handleFollowAction);
+$("followRequests").addEventListener("click",handleFollowAction);
+$("myFollows").addEventListener("click",handleFollowAction);
+
+$("refreshButton").addEventListener("click",loadFeed);
+
+
+let pendingSignupContact = "";
+let pendingSignupMethod = "";
+
+async function handleSocialSignup(event) {
+    event.preventDefault();
+
+    const contact = $("signupContact").value.trim();
+    const password = $("signupPassword").value;
+    const confirmation = $("signupPasswordConfirm").value;
+
+    if (password.length < 8) return status("Mot de passe : 8 caractères minimum.");
+    if (password !== confirmation) return status("Les mots de passe ne correspondent pas.");
+
+    const day = Number($("signupBirthDay").value);
+    const month = Number($("signupBirthMonth").value);
+    const year = Number($("signupBirthYear").value);
+    const birth = new Date(Date.UTC(year, month - 1, day));
+
+    if (!day || !month || !year ||
+        birth.getUTCFullYear() !== year ||
+        birth.getUTCMonth() !== month - 1 ||
+        birth.getUTCDate() !== day ||
+        birth > new Date()) {
+        return status("Vérifie la date de naissance : jour, mois et année.");
+    }
+
+    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+    const isPhone = /^\+[1-9]\d{7,14}$/.test(contact);
+
+    if (!isEmail && !isPhone) {
+        return status("Entre un email valide ou un téléphone international au format +indicatif.");
+    }
+
+    const lastName = $("signupLastName").value.trim();
+    const postName = $("signupPostName").value.trim();
+    const firstName = $("signupFirstName").value.trim();
+    const fullName = [lastName, postName, firstName].join(" ");
+
+    const metadata = {
+        full_name: fullName,
+        last_name: lastName,
+        post_name: postName,
+        first_name: firstName,
+        birth_date: `${year}-${String(month).padStart(2,"0")}-${String(day).padStart(2,"0")}`,
+        phone: isPhone ? contact : ""
+    };
+
+    status("Création du compte BAWES SOCIAL...");
+
+    const credentials = {
+        password,
+        options: { data: metadata }
+    };
+
+    if (isEmail) credentials.email = contact.toLowerCase();
+    else credentials.phone = contact;
+
+    const { data, error } = await client.auth.signUp(credentials);
+
+    if (error) return status("Erreur d'inscription : " + error.message);
+    if (!data.user) return status("Création du compte non confirmée.");
+
+    pendingSignupContact = isEmail ? contact.toLowerCase() : contact;
+    pendingSignupMethod = isEmail ? "email" : "phone";
+
+    status(isEmail
+        ? "Compte créé. Consulte ton email et saisis le code OTP reçu."
+        : "Demande de création envoyée. L'envoi du SMS nécessite un fournisseur SMS configuré.");
+}
+
+async function handleSocialOtp(event) {
+    event.preventDefault();
+
+    if (!pendingSignupContact) {
+        return status("Crée d'abord ton compte sur cet appareil.");
+    }
+
+    const token = $("socialOtpCode").value.trim();
+    if (!/^\d{6}$/.test(token)) return status("Le code OTP doit contenir 6 chiffres.");
+
+    const args = {
+        token,
+        type: pendingSignupMethod === "email" ? "signup" : "sms"
+    };
+
+    if (pendingSignupMethod === "email") args.email = pendingSignupContact;
+    else args.phone = pendingSignupContact;
+
+    const { data, error } = await client.auth.verifyOtp(args);
+    if (error) return status("Erreur de vérification : " + error.message);
+
+    pendingSignupContact = "";
+    pendingSignupMethod = "";
+    $("socialOtpCode").value = "";
+
+    if (data.user) await loadProfile(data.user);
+    else status("Code vérifié. Tu peux maintenant te connecter.");
+}
+
+async function handleSocialLogin(event) {
+    event.preventDefault();
+
+    const contact = $("socialLoginContact").value.trim();
+    const password = $("socialLoginPassword").value;
+
+    const credentials = contact.includes("@")
+        ? { email: contact.toLowerCase(), password }
+        : { phone: contact, password };
+
+    if (credentials.phone && !/^\+[1-9]\d{7,14}$/.test(credentials.phone)) {
+        return status("Téléphone au format international requis : +indicatif...");
+    }
+
+    status("Connexion à BAWES SOCIAL...");
+    const { data, error } = await client.auth.signInWithPassword(credentials);
+
+    if (error) return status("Erreur de connexion : " + error.message);
+    if (data.user) await loadProfile(data.user);
+}
+
+$("socialSignupForm").addEventListener("submit", handleSocialSignup);
+$("socialOtpForm").addEventListener("submit", handleSocialOtp);
+$("socialLoginForm").addEventListener("submit", handleSocialLogin);
+
+$("logoutButton").addEventListener("click",async()=>{
+    profileLoadGeneration++;
+    feedLoadGeneration++;
+    feedBusy=false;
+    currentUserId=null;
+    currentProfile=null;
+    profileLoadingPromise=null;
+    profileLoadingUserId=null;
+
+    await client.auth.signOut();
+    hideAll();
+    $("login").classList.remove("hidden");
+    status("Déconnexion de BAWES SOCIAL réussie.");
+});
+
+client.auth.onAuthStateChange((event,session)=>{
+    if(session?.user){
+        if(currentUserId!==session.user.id){
+            profileLoadGeneration++;
+    feedLoadGeneration++;
+    feedBusy=false;
+            currentUserId=session.user.id;
+            currentProfile=null;
+            profileLoadingPromise=null;
+            profileLoadingUserId=null;
+        }
+        setTimeout(()=>loadProfile(session.user),0);
+    }else{
+        profileLoadGeneration++;
+    feedLoadGeneration++;
+    feedBusy=false;
+        currentUserId=null;
+        currentProfile=null;
+        profileLoadingPromise=null;
+        profileLoadingUserId=null;
+        hideAll();
+        $("login").classList.remove("hidden");
+        status("Connecte-toi à BAWES SOCIAL.");
+    }
+});
+
+(async()=>{
+const {data,error}=await client.auth.getSession();
+if(error){
+status("Erreur de session : "+error.message);
+return;
+}
+if(data.session?.user){
+await loadProfile(data.session.user);
+}else{
+hideAll();
+$("login").classList.remove("hidden");
+status("Connecte-toi à BAWES SOCIAL.");
+}
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.error("Erreur PWA :", error));
+  });
+}
+</script>
+</body>
+</html>
